@@ -33,8 +33,11 @@ from masry_eval.jobs import (  # noqa: E402
 )
 
 SYSTEM = "habibi_tts"
-CKPT = "hf://SWivid/Habibi-TTS/Specialized/EGY/model_100000.safetensors"
-VOCAB = "hf://SWivid/Habibi-TTS/Specialized/EGY/vocab.txt"
+REPO = "SWivid/Habibi-TTS"
+# Pinned to the revision that was `main` when the results were generated (2026-12-13).
+REVISION = "3ad11a152851245c002156526c5e1d0b12f2b9d5"
+CKPT = "Specialized/EGY/model_100000.safetensors"
+VOCAB = "Specialized/EGY/vocab.txt"
 log = logging.getLogger("habibi")
 
 
@@ -48,12 +51,15 @@ def main() -> None:
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
     out = Path(cfg["output_dir"]) / SYSTEM
     jobs = plan_jobs(
-        read_jsonl(cfg["manifest"]), read_jsonl(cfg["refs"]), cfg["seed"],
+        read_jsonl(cfg["manifest"]),
+        read_jsonl(cfg["refs"]),
+        cfg["seed"],
         Path(cfg["derived_refs_dir"]),
     )
     man = {it["id"]: it for it in read_jsonl(cfg["manifest"])}
     if args.limit:
         jobs = jobs[: args.limit]
+
     def finished(j) -> bool:
         rec = out / f"{j.id}.json"
         return is_done(out, j.id) or (
@@ -65,28 +71,50 @@ def main() -> None:
     if not todo:
         return
 
-    from cached_path import cached_path
     from f5_tts.infer.utils_infer import load_model, load_vocoder, preprocess_ref_audio_text
     from habibi_tts.infer import utils_infer as hu
+    from huggingface_hub import hf_hub_download
     from hydra.utils import get_class
     from omegaconf import OmegaConf
 
     model_cfg = OmegaConf.load(str(files("f5_tts").joinpath("configs/F5TTS_v1_Base.yaml")))
     model_cls = get_class(f"f5_tts.model.{model_cfg.model.backbone}")
-    ckpt, vocab = str(cached_path(CKPT)), str(cached_path(VOCAB))
+    ckpt = hf_hub_download(REPO, CKPT, revision=REVISION)
+    vocab = hf_hub_download(REPO, VOCAB, revision=REVISION)
     vocoder_name = model_cfg.model.mel_spec.mel_spec_type
     dev = "cuda"
     t0 = time.perf_counter()
-    model = load_model(model_cls, model_cfg.model.arch, ckpt, mel_spec_type=vocoder_name,
-                       vocab_file=vocab, device=dev)
+    model = load_model(
+        model_cls,
+        model_cfg.model.arch,
+        ckpt,
+        mel_spec_type=vocoder_name,
+        vocab_file=vocab,
+        device=dev,
+    )
     vocoder = load_vocoder(vocoder_name=vocoder_name, device=dev)
-    params = dict(nfe_step=hu.nfe_step, cfg_strength=hu.cfg_strength,
-                  sway_sampling_coef=hu.sway_sampling_coef, speed=hu.speed,
-                  target_rms=hu.target_rms, cross_fade_duration=hu.cross_fade_duration)
-    atomic_write_json(out / "_run.json", {
-        "system": SYSTEM, "ckpt": CKPT, "vocab": VOCAB, "vocoder": vocoder_name,
-        "params": params, "dialect_id": None, "load_seconds": time.perf_counter() - t0,
-    })
+    params = dict(
+        nfe_step=hu.nfe_step,
+        cfg_strength=hu.cfg_strength,
+        sway_sampling_coef=hu.sway_sampling_coef,
+        speed=hu.speed,
+        target_rms=hu.target_rms,
+        cross_fade_duration=hu.cross_fade_duration,
+    )
+    atomic_write_json(
+        out / "_run.json",
+        {
+            "system": SYSTEM,
+            "repo": REPO,
+            "revision": REVISION,
+            "ckpt": CKPT,
+            "vocab": VOCAB,
+            "vocoder": vocoder_name,
+            "params": params,
+            "dialect_id": None,
+            "load_seconds": time.perf_counter() - t0,
+        },
+    )
 
     for n, job in enumerate(todo, 1):
         rec = {"system": SYSTEM, **job.to_dict(), "generation": params}
@@ -103,22 +131,42 @@ def main() -> None:
             torch.cuda.reset_peak_memory_stats()
             t = time.perf_counter()
             wav, sr, _ = hu.infer_process(
-                ref_audio, ref_text, job.text, model, vocoder, mel_spec_type=vocoder_name,
-                device=dev, dialect_id=None, show_info=lambda *a, **k: None, **params,
+                ref_audio,
+                ref_text,
+                job.text,
+                model,
+                vocoder,
+                mel_spec_type=vocoder_name,
+                device=dev,
+                dialect_id=None,
+                show_info=lambda *a, **k: None,
+                **params,
             )
             torch.cuda.synchronize()
             wall = time.perf_counter() - t
             atomic_write_wav(out / f"{job.id}.wav", wav, sr)
             dur = len(wav) / sr
-            rec |= {"status": "ok", "sample_rate": sr, "audio_seconds": dur,
-                    "wall_seconds": wall, "rtf": wall / dur if dur else None,
-                    "peak_alloc_mib": torch.cuda.max_memory_allocated() / 2**20}
+            rec |= {
+                "status": "ok",
+                "sample_rate": sr,
+                "audio_seconds": dur,
+                "wall_seconds": wall,
+                "rtf": wall / dur if dur else None,
+                "peak_alloc_mib": torch.cuda.max_memory_allocated() / 2**20,
+            }
         except Exception as e:
             rec |= {"status": "error", "error": repr(e), "traceback": traceback.format_exc()}
         atomic_write_json(out / f"{job.id}.json", rec)
-        log.info("[%s %d/%d] %s %s audio=%.1fs rtf=%s", SYSTEM, n, len(todo), job.id,
-                 rec["status"], rec.get("audio_seconds", 0.0),
-                 f"{rec['rtf']:.2f}" if rec.get("rtf") else "-")
+        log.info(
+            "[%s %d/%d] %s %s audio=%.1fs rtf=%s",
+            SYSTEM,
+            n,
+            len(todo),
+            job.id,
+            rec["status"],
+            rec.get("audio_seconds", 0.0),
+            f"{rec['rtf']:.2f}" if rec.get("rtf") else "-",
+        )
 
 
 if __name__ == "__main__":

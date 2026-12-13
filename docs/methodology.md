@@ -36,9 +36,15 @@ currency or phone numbers. Several readings are equally valid (e.g. `٣.٥٪` as
 المية" or "تلاتة فاصلة خمسة في المية"). Therefore, **by design**:
 
 - each normalization item has a **list of acceptable spoken variants**, taken from the blind set;
-- an output **passes** if the ASR transcript, after Arabic text normalization, exactly matches
-  **any** variant;
-- we also report the **best-variant CER** (minimum CER over the variants) as a continuous score.
+- the continuous score is the **best-variant CER**: the minimum CER over the variants, using
+  the Egyptian wav2vec2 ASR;
+- an output **passes** if its best-variant CER is ≤ 0.10, about twice the ASR's own CER on real
+  Egyptian speech. *Post-hoc:* the pre-registered criterion was an exact match against a
+  variant. It was 0 for every system, because any ASR slip anywhere in the sentence fails it,
+  so the threshold was added after seeing the results. Exact match is still reported.
+  - The pass criterion covers the whole sentence. A number that is only partly misread can
+    therefore still pass. Scoring the number span alone is future work.
+- Whisper writes digits, so it cannot score spoken forms; it is not used for this block.
 
 The only external reference is the model card's own example (`٨٥٪ → "خمسة وتمانين فالمية"`),
 which is the claim under test. It is not treated as a general rule.
@@ -108,19 +114,39 @@ and audio metrics are reported with bootstrap confidence intervals.
     tokens that appear verbatim in the transcript.
   - Ground-truth recordings are transcribed too, which gives the error floor of each ASR on
     real Egyptian speech.
-- **Normalization items:** exact match against any acceptable variant, and best-variant CER
-  (see above).
+- **Normalization items:** best-variant CER and pass rate (see above).
+- **Capping:** per-item CER and WER are capped at 1.0 in the means, because a looping Whisper
+  transcript reached CER 41.7 on a single item. Uncapped values are kept in `per_item.csv`.
 - **Speaker similarity:** cosine similarity between speaker embeddings of the output and of
-  the original, unmodified reference prompt. The model is the Seed-TTS-eval WavLM-large
-  ECAPA-TDNN if its checkpoint is available; otherwise `microsoft/wavlm-base-plus-sv`. The
-  results report which one was used.
+  the original, unmodified reference prompt.
+  - The model is the Seed-TTS-eval WavLM-large ECAPA-TDNN.
+  - The checkpoint's sha256 is verified at load. The fallback model is used only when it is
+    explicitly allowed; it was not used in this run.
 - **Naturalness:** UTMOS22-strong (the model used in the Habibi-TTS paper), UTMOSv2 and
   DNSMOS OVRL. These are English-trained predictors, so they are only indicative for Arabic.
 - **Robustness:**
-  - Hallucination: primary-ASR CER above 0.5.
+  - Unintelligible output ("hallucination" in the code): primary-ASR CER above 0.5.
+    - The headline uses only the blocks whose references are plain Arabic text read as
+      written: Habibi, FLEURS and robustness, the `common_clean` group.
+    - On the code-switch and normalization blocks, the reference contains English words or
+      spoken-form variants. There, CER > 0.5 says more about the ASR than about the audio.
   - Duration outlier: seconds per normalized character more than 2× or less than 0.5× the
     median over all synthetic outputs.
 - **Statistics:**
   - Mean with a 95% percentile bootstrap CI (2,000 resamples over items, seed 0).
   - Paired comparison of Masry against each other system on the same items: mean difference
     with a bootstrap CI, plus a two-sided Wilcoxon signed-rank test.
+  - Holm correction within each group, over the primary metrics × both comparisons.
+    - The uncapped CERs, RTF and duration outliers are descriptive and not in the family.
+    - There is no correction across groups. The headline claims come from `common_clean` and
+      `common`; per-block results are exploratory.
+  - Bootstrap resampling is over items. It ignores clustering by the 10 reference speakers,
+    so the CIs are somewhat narrow for SIM.
+  - Binary metrics use Wilcoxon on the paired 0/1 differences. That is close to, but not the
+    same as, McNemar's test.
+- **Groups:**
+  - `common`: the 256 items every system produced.
+  - `common_clean`: the 170 of those from Habibi, FLEURS and robustness.
+  - Post-hoc: `common`, `common_clean`, the CER cap and the normalization pass threshold were
+    added after the first look at the results (commit 6284e11 and later), as docs/review.md
+    records.

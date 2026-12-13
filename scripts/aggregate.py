@@ -12,7 +12,6 @@ Writes:
 from __future__ import annotations
 
 import json
-import re
 from pathlib import Path
 
 import numpy as np
@@ -45,8 +44,6 @@ METRICS = [
     "wer_whisper",
     "cer_w2v_uncapped",
     "cer_whisper_uncapped",
-    "cer_w2v_ar_only",
-    "cer_whisper_ar_only",
     "norm_exact_w2v",
     "norm_pass_w2v",
     "norm_exact_whisper",
@@ -65,8 +62,6 @@ LOWER_IS_BETTER = {
     "wer_whisper",
     "cer_w2v_uncapped",
     "cer_whisper_uncapped",
-    "cer_w2v_ar_only",
-    "cer_whisper_ar_only",
     "hallucination",
     "rtf",
 }
@@ -75,7 +70,27 @@ LOWER_IS_BETTER = {
 # would otherwise dominate a mean over 40 items; the uncapped values are kept as
 # *_uncapped columns, and "hallucination" counts the failures separately.
 CAP = 1.0
-_LATIN_WORD = re.compile(r"[A-Za-z][A-Za-z0-9.'&+-]*")
+# Paired tests are reported for every metric, but the Holm family contains only the primary
+# quality metrics; the uncapped CERs duplicate the capped ones, and rtf / duration_outlier
+# are descriptive (review finding 8, docs/review.md).
+HOLM_FAMILY = {
+    "cer_w2v",
+    "wer_w2v",
+    "cer_whisper",
+    "wer_whisper",
+    "norm_pass_w2v",
+    "en_recall_whisper",
+    "sim",
+    "utmos22",
+    "utmosv2",
+    "dnsmos_ovr",
+    "hallucination",
+}
+NO_PAIRED = {"cer_w2v_uncapped", "cer_whisper_uncapped"}
+# Blocks whose references are pure Arabic text read as written; ASR-based failure rates are
+# only meaningful here (code-switch references contain English the Egyptian ASR cannot spell,
+# normalization references are spoken-form variants).
+CLEAN_SOURCES = ("habibi_egy", "fleurs_ar_eg", "blind_robustness")
 
 
 def load_scores(scorer: str) -> dict[tuple[str, str], dict]:
@@ -84,6 +99,8 @@ def load_scores(scorer: str) -> dict[tuple[str, str], dict]:
         for line in p.read_text(encoding="utf-8").splitlines():
             if line:
                 r = json.loads(line)
+                if (p.stem, r["id"]) in d:
+                    raise ValueError(f"duplicate score row: {scorer}/{p.stem} {r['id']}")
                 d[(p.stem, r["id"])] = r
     return d
 
@@ -153,13 +170,6 @@ def build_rows() -> pd.DataFrame:
                 row[f"cer_{tag}"] = rate(cer(it["text"], hyp))
                 row[f"wer_{tag}"] = rate(wer(it["text"], hyp))
                 row[f"cer_{tag}_raw"] = rate(cer(it["text"], hyp, norm=False))
-            if it["source"] == "blind_codeswitch":
-                # Arabic-only CER: drop Latin-script words from the reference AND from the
-                # hypothesis, so English words (which the Egyptian wav2vec2 cannot spell, and
-                # Whisper in Arabic mode transliterates) do not dominate the error.
-                row[f"cer_{tag}_ar_only"] = min(
-                    CAP, rate(cer(_LATIN_WORD.sub(" ", it["text"]), _LATIN_WORD.sub(" ", hyp)))
-                )
             row[f"cer_{tag}_uncapped"] = row[f"cer_{tag}"]
             row[f"cer_{tag}"] = min(CAP, row[f"cer_{tag}"])
             row[f"wer_{tag}"] = min(CAP, row[f"wer_{tag}"])
@@ -207,7 +217,11 @@ def main() -> None:
     synth = df[df.system != "ground_truth"]
     n_sys = synth.system.nunique()
     common_ids = set(synth.groupby("id").system.nunique().loc[lambda c: c == n_sys].index)
-    groups = {"all": df, "common": df[df.id.isin(common_ids)]}
+    groups = {
+        "all": df,
+        "common": df[df.id.isin(common_ids)],
+        "common_clean": df[df.id.isin(common_ids) & df.source.isin(CLEAN_SOURCES)],
+    }
     for g, sub in df.groupby("group"):
         groups[g] = sub
     for blk in ("blind_robustness",):
@@ -241,7 +255,7 @@ def main() -> None:
         piv = {
             m: sub.pivot_table(index="id", columns="system", values=m, aggfunc="first")
             for m in metrics
-            if m in sub
+            if m in sub and m not in NO_PAIRED
         }
         for other in others:
             for m, p in piv.items():
@@ -263,8 +277,12 @@ def main() -> None:
                 )
     paired = pd.DataFrame(paired)
     if len(paired):
-        # Holm-Bonferroni within each group (family = every metric x comparison in it).
-        paired["p_holm"] = paired.groupby("group")["wilcoxon_p"].transform(holm)
+        # Holm-Bonferroni within each group over the primary metrics x both comparisons.
+        fam = paired.metric.isin(HOLM_FAMILY)
+        paired["p_holm"] = np.nan
+        paired.loc[fam, "p_holm"] = (
+            paired[fam].groupby("group")["wilcoxon_p"].transform(holm).to_numpy()
+        )
     paired.to_csv(OUT / "paired.csv", index=False)
     (OUT / "summary.json").write_text(
         json.dumps(

@@ -5,108 +5,125 @@
 - **How it was produced:** every number here comes from `results/summary.csv` and
   `results/paired.csv`, written by `bash scripts/run_all.sh score aggregate`.
 - **Setup:** see `docs/methodology.md` for the test set, prompts and metric definitions, and
-  `docs/limitations.md` for the caveats. Read both before quoting anything here.
+  `docs/limitations.md` for the caveats. Read both before quoting anything here, especially the
+  open contamination question.
+- **Revision:** this file was revised after an independent review (`docs/review.md`). Choices
+  marked *post-hoc* were made after the first look at the results.
 
 ## Systems
 
 | System | What it is | Settings |
 |---|---|---|
-| `masry` | `openbmb/VoxCPM2` @ `7936080b` + LoRA `MLOpsMENA/Masry-Speech` @ `dadd9311` | Model-card settings: cfg 1.5, 10 steps, `"، "` prefix |
+| `masry` | `openbmb/VoxCPM2` @ `7936080b` + LoRA `MLOpsMENA/Masry-Speech` @ `dadd9311` | Model-card settings: cfg 1.5, 10 steps, `"، "` prefix, `retry_badcase` |
 | `voxcpm2_base` | The same model and process with the LoRA disabled | Same settings |
-| `habibi_tts` | Habibi-TTS Specialized EGY (F5-TTS, 100k steps), habibi-tts 0.1.3 | Package defaults: nfe 32, cfg 2.0, sway −1 |
+| `habibi_tts` | Habibi-TTS Specialized EGY (F5-TTS) @ `3ad11a15`, habibi-tts 0.1.3 | Package defaults: nfe 32, cfg 2.0, sway −1 |
 | `ground_truth` | The real recordings, Habibi EGY and FLEURS ar_eg test only | — |
 
 All three systems clone the same reference prompt for each item, with the same per-item
 seed.
 - Habibi-TTS also gets the reference transcript, which F5-TTS requires.
-- Habibi-TTS was skipped for the 6 items whose reference is cropped to 2–4 s, because no
+- Habibi-TTS was skipped for the 6 items with a 2–4 s cropped reference, because no
   transcript exists for the cropped audio.
-- The **common** group is the 256 items that every system produced. Use it for cross-system
-  means.
 
-## Headline: common items (n = 256 per system)
+## Headline: plain-Arabic items (`common_clean`, n = 170 per system)
 
-Each cell is the mean with a 95% bootstrap CI (2000 resamples).
+These are the items every system produced whose reference is plain Arabic read as written:
+Habibi EGY 100, FLEURS ar_eg 40 and blind robustness 30.
+- Code-switch and normalization items are reported separately below, because ASR-based scores
+  are not reliable there.
+- Each cell is the mean with a 95% bootstrap CI.
 - ↓ means lower is better.
-- CER and WER are capped at 1.0 per item; see "Metric notes".
-- The ground-truth column covers only the 140 Habibi + FLEURS items, so treat it as a
-  reference point, not a competitor.
+- Per-item CER and WER are capped at 1.0 (*post-hoc*; this only changes Whisper means, see the
+  notes).
+- The ground-truth column covers the 140 Habibi + FLEURS items only. It shows the ASR and MOS
+  floor, not a competitor.
 
 | Metric | Ground truth (n=140) | Habibi-TTS | **Masry** | Base VoxCPM2 |
 |---|---|---|---|---|
-| CER, Egyptian wav2vec2 ↓ | 0.054 [0.047, 0.061] | **0.150** [0.128, 0.172] | 0.175 [0.153, 0.196] | 0.235 [0.209, 0.260] |
-| CER, Whisper-large-v3-turbo ↓ | 0.120 [0.099, 0.144] | **0.148** [0.128, 0.169] | 0.205 [0.182, 0.230] | 0.256 [0.228, 0.286] |
-| WER, Egyptian wav2vec2 ↓ | 0.181 [0.163, 0.199] | **0.269** [0.241, 0.296] | 0.352 [0.325, 0.379] | 0.422 [0.393, 0.451] |
-| Speaker SIM (WavLM-large ECAPA) ↑ | — | **0.738** [0.726, 0.750] | 0.677 [0.663, 0.691] | 0.714 [0.700, 0.727] |
-| UTMOS22 ↑ | 2.294 [2.234, 2.350] | **2.425** [2.377, 2.470] | 2.301 [2.246, 2.359] | 2.155 [2.104, 2.207] |
-| UTMOSv2 ↑ | 2.481 [2.400, 2.560] | **2.444** [2.396, 2.493] | 2.217 [2.161, 2.275] | 2.190 [2.132, 2.248] |
-| DNSMOS OVRL ↑ | 2.933 [2.886, 2.976] | **3.132** [3.099, 3.166] | 2.856 [2.811, 2.900] | 2.724 [2.674, 2.768] |
-| Unintelligible rate (wav2vec2 CER > 0.5) ↓ | 0.000 | **0.047** [0.023, 0.074] | 0.062 [0.035, 0.094] | 0.121 [0.082, 0.160] |
-| Duration outlier rate ↓ | — | 0.008 | 0.020 | 0.031 |
-| Generation RTF ↓ | — | **0.73** | 1.05 | 1.10 |
+| CER, Egyptian wav2vec2 ↓ | 0.054 [0.047, 0.061] | **0.052** [0.040, 0.067] | 0.087 [0.074, 0.101] | 0.151 [0.127, 0.176] |
+| CER, Whisper-large-v3-turbo ↓ | 0.120 [0.099, 0.144] | **0.058** [0.045, 0.073] | 0.127 [0.104, 0.153] | 0.171 [0.139, 0.202] |
+| WER, Egyptian wav2vec2 ↓ | 0.181 [0.163, 0.199] | **0.154** [0.134, 0.176] | 0.257 [0.233, 0.283] | 0.332 [0.301, 0.364] |
+| Speaker SIM (WavLM-large ECAPA) ↑ | — | **0.758** [0.744, 0.770] | 0.696 [0.679, 0.713] | 0.732 [0.713, 0.749] |
+| UTMOS22 ↑ | 2.294 [2.234, 2.350] | **2.363** [2.312, 2.416] | 2.237 [2.175, 2.303] | 2.097 [2.038, 2.158] |
+| UTMOSv2 ↑ | 2.481 [2.400, 2.560] | **2.455** [2.398, 2.509] | 2.232 [2.169, 2.295] | 2.187 [2.116, 2.258] |
+| DNSMOS OVRL ↑ | 2.933 [2.886, 2.976] | **3.168** [3.131, 3.205] | 2.886 [2.828, 2.943] | 2.773 [2.713, 2.831] |
+| Unintelligible rate (wav2vec2 CER > 0.5) ↓ | 0.000 | 0.006 [0.000, 0.018] | 0.006 [0.000, 0.018] | 0.047 [0.018, 0.082] |
+| Generation RTF ↓ (descriptive) | — | **0.63** | 1.04 | 1.05 |
 
-### Paired tests: Masry minus the other system on the same items (common group)
+### Paired tests: Masry minus the other system on the same 170 items
 
 - Bootstrap CI of the mean difference.
-- Wilcoxon signed-rank p-values, Holm-adjusted across all 34 tests with a defined p-value in the group (every metric × both comparisons).
+- Wilcoxon signed-rank p-values, Holm-adjusted over the 11 primary metrics × 2 comparisons in
+  this group.
 
 | Metric | vs base VoxCPM2 | Holm p | vs Habibi-TTS | Holm p |
 |---|---|---|---|---|
-| CER, wav2vec2 | **−0.060** [−0.078, −0.042] | < 1e-4 | +0.024 [+0.011, +0.039] | < 1e-4 |
-| CER, Whisper | **−0.051** [−0.075, −0.029] | < 1e-4 | +0.058 [+0.040, +0.077] | < 1e-4 |
-| WER, wav2vec2 | **−0.069** [−0.093, −0.046] | < 1e-4 | +0.084 [+0.060, +0.108] | < 1e-4 |
-| Speaker SIM | −0.037 [−0.047, −0.026] | < 1e-4 | −0.061 [−0.071, −0.051] | < 1e-4 |
-| UTMOS22 | **+0.145** [+0.092, +0.201] | < 1e-4 | −0.125 [−0.183, −0.063] | 0.004 |
-| UTMOSv2 | +0.027 [−0.042, +0.095] | 1.0 (n.s.) | −0.227 [−0.295, −0.158] | < 1e-4 |
-| DNSMOS OVRL | **+0.131** [+0.088, +0.181] | < 1e-4 | −0.277 [−0.318, −0.235] | < 1e-4 |
-| Unintelligible rate | **−0.059** [−0.098, −0.023] | 0.032 | +0.016 [−0.008, +0.043] | 1.0 (n.s.) |
+| CER, wav2vec2 | **−0.065** [−0.088, −0.043] | < 1e-4 | +0.034 [+0.020, +0.050] | < 1e-4 |
+| CER, Whisper | **−0.044** [−0.071, −0.017] | < 1e-4 | +0.068 [+0.048, +0.092] | < 1e-4 |
+| WER, wav2vec2 | **−0.075** [−0.106, −0.044] | < 1e-4 | +0.102 [+0.078, +0.128] | < 1e-4 |
+| Speaker SIM | −0.035 [−0.047, −0.023] | < 1e-4 | −0.061 [−0.073, −0.050] | < 1e-4 |
+| UTMOS22 | **+0.139** [+0.082, +0.198] | 1e-4 | −0.127 [−0.195, −0.060] | 0.023 |
+| UTMOSv2 | +0.045 [−0.038, +0.125] | 0.53 (n.s.) | −0.223 [−0.300, −0.144] | < 1e-4 |
+| DNSMOS OVRL | **+0.113** [+0.060, +0.169] | 5e-4 | −0.283 [−0.328, −0.236] | < 1e-4 |
+| Unintelligible rate | **−0.041** [−0.071, −0.012] | 0.025 | 0.000 [−0.018, +0.018] | 1.0 (n.s.) |
+
+On all 256 common items, code-switch and normalization included, the direction and
+significance of every row are the same. For example, CER wav2vec2 vs base is −0.060
+[−0.078, −0.042], and vs Habibi-TTS +0.024 [+0.011, +0.039]. See `group == "common"` in the
+CSVs.
 
 ## What this says
 
 1. **The LoRA clearly improves Egyptian intelligibility over base VoxCPM2.**
-   - It cuts CER by about a quarter (0.235 → 0.175 with the Egyptian ASR; Whisper agrees).
-   - It halves the unintelligible-output rate (12.1% → 6.2%).
-   - It raises predicted quality (UTMOS22 +0.15, DNSMOS +0.13).
-   - All of these hold after Holm correction.
-2. **Masry does not beat the specialised Habibi-TTS EGY model** on this set. Habibi-TTS:
-   - is more intelligible (CER 0.150 vs 0.175);
-   - is closer to the prompt speaker (SIM 0.738 vs 0.677);
+   - CER falls from 0.151 to 0.087 with the Egyptian ASR, and Whisper agrees.
+   - Clearly unintelligible outputs fall from 4.7% to 0.6%.
+   - Predicted quality rises: UTMOS22 +0.14 and DNSMOS +0.11. UTMOSv2 does not move
+     significantly.
+   - Caveat: Masry's training corpora are not disclosed, so overlap with the Habibi/FLEURS
+     test items cannot be ruled out (`docs/limitations.md`).
+2. **Masry does not reach the specialised Habibi-TTS EGY model** on these items. Habibi-TTS:
+   - is more intelligible (CER 0.052 vs 0.087, about the ground-truth ASR floor);
+   - is closer to the prompt speaker (SIM 0.758 vs 0.696);
    - scores higher on all three MOS predictors;
-   - is faster (RTF 0.73 vs 1.05) on this GPU.
+   - is faster (RTF 0.63 vs 1.04).
 
-   Caveat: Habibi-TTS is in-domain. The Habibi EGY test items and their prompts come from
-   the same corpus family it was trained on, though not from its training split. That
-   favours it on the `habibi_egy` block. It still leads on FLEURS and the blind blocks,
-   except the normalization block (item 5).
-3. **The LoRA costs speaker similarity.** Masry's SIM is lower than the base model's on
-   every block (−0.037 overall, all p < 1e-4 except robustness).
+   Caveats:
+   - Habibi-TTS is in-domain on the Habibi EGY block.
+   - It also leads on FLEURS (CER 0.035 vs 0.067) and blind robustness (0.094 vs 0.166).
+   - VoxCPM had the benefit of `retry_badcase` and Habibi-TTS did not.
+3. **The LoRA lowers speaker similarity relative to base**, by −0.035 on `common_clean` and
+   −0.037 on `common`, both Holm p < 1e-4.
+   - Per block:
+     - Habibi EGY −0.044 and FLEURS −0.038 (both p ≤ 1e-4);
+     - code-switch −0.040 (p = 0.005);
+     - normalization −0.029 (n.s.);
+     - robustness 0.588 vs 0.589 (a tie).
    - One explanation consistent with this is that the adapter pulls the voice toward its
-     training speakers.
-   - This matters for voice cloning, and the model card should mention it.
-4. **Code-switching is hard for all systems, and it is the hardest block to measure.**
-   - The Egyptian wav2vec2 cannot write Latin script, and Whisper in Arabic mode
-     transliterates English. So the plain CER on `blind_codeswitch` (0.36–0.43) is mostly
-     an ASR artefact.
-   - On the Arabic-only CER (English words removed from both sides) the three systems are
-     not distinguishable: Masry vs base +0.001, Holm p = 1.0.
-   - Whisper recall of the English words is low everywhere: Masry 0.19, base 0.09,
-     Habibi-TTS 0.08. Masry's lead there is not significant after correction.
-   - So the evidence neither supports nor refutes the claim that Masry handles code-switching
-     better. It needs human listening.
-5. **Numbers, dates and units (blind normalization block, n = 40).**
-   - Masry reads 17.5% of items acceptably (best-variant CER ≤ 0.10). Base and Habibi-TTS
-     each manage 7.5%.
-   - The difference is not significant (n = 40; Holm p = 1.0). All three systems are weak
-     here.
+     training speakers. That matters for voice cloning.
+4. **Code-switching is not measurable with ASR here.**
+   - Neither ASR writes English in Latin script.
+   - CER on `blind_codeswitch` is 0.36–0.43 for every system: Habibi-TTS 0.359, Masry 0.400,
+     base 0.433.
+   - Whisper recall of the English words is 0.08–0.19, and no difference survives correction.
+   - An "Arabic-only CER" in the first draft was invalid and has been withdrawn
+     (`docs/review.md` #1).
+   - Whether Masry handles code-switching better needs human listening.
+5. **Numbers, dates and units (blind normalization block, n = 40).** The card's text normalizer
+   is not published, so this tests raw digits.
+   - Masry: best-variant CER 0.308, pass rate 17.5%.
+   - Base: 0.381 and 7.5%.
+   - Habibi-TTS: 0.340 and 7.5%.
+   - Pass means best-variant CER ≤ 0.10, a *post-hoc* criterion.
+   - None of the differences is significant, and all three systems are weak on raw digits.
 6. **Robustness (blind, n = 30).**
-   - Masry beats base on CER (0.166 vs 0.294) and on unintelligible rate (3% vs 23%).
-     These are not significant after Holm with n = 30.
-   - Habibi-TTS is best (CER 0.094).
-   - The worst types for every system are short utterances (1–3 words) and repetitive
-     text; the per-type numbers are in `summary.csv` under `robustness:*`.
-7. **Clone conditions (n = 2–3 per condition)** are too small to support conclusions, so the
-   numbers are in `summary.csv` only. The one consistent pattern is that Masry's SIM drops
-   with a 2 s reference (0.31) more than the base model's does (0.50).
+   - CER: Habibi-TTS 0.094, Masry 0.166, base 0.294.
+   - Masry's unintelligible rate is 3%, against 23% for base.
+   - Masry vs base is not significant after Holm with n = 30. Habibi-TTS vs Masry is (CER
+     Holm p = 0.02).
+   - Short utterances (1–3 words) and repetitive text are the hardest types for all systems.
+     These per-type numbers are exploratory (n = 2–6).
+7. **Clone stress conditions** have n = 2–3 per condition. They are listed in `summary.csv`
+   only, and no conclusion is drawn.
 
 ## Per-block CER (Egyptian wav2vec2, capped) ↓
 
@@ -114,12 +131,9 @@ Each cell is the mean with a 95% bootstrap CI (2000 resamples).
 |---|---|---|---|---|---|
 | Habibi EGY test | 100 | 0.058 | **0.046** | 0.070 | 0.128 |
 | FLEURS ar_eg test | 40 | 0.043 | **0.035** | 0.067 | 0.104 |
-| Blind code-switch | 40 | — | **0.359** | 0.400 | 0.433 |
-| Blind normalization (best variant) | 40 | — | 0.340 | **0.308** | 0.381 |
 | Blind robustness | 30 | — | **0.094** | 0.166 | 0.294 |
-
-On FLEURS, Masry vs base is −0.037 [−0.087, −0.002], which is not significant after Holm.
-The Habibi EGY block is where the LoRA's gain is clearest (−0.057, Holm p < 1e-4).
+| Blind code-switch (ASR-limited, see 4) | 40 | — | 0.359 | 0.400 | 0.433 |
+| Blind normalization (best variant) | 40 | — | 0.340 | **0.308** | 0.381 |
 
 ## Latency and memory (Masry, `scripts/benchmark_latency.py`)
 
@@ -140,26 +154,24 @@ audio chunk from `generate_streaming`.
   mostly helps time to first audio.
 - Raw runs are in `results/latency/*.json`.
 
-## Metric notes (read before comparing with other papers)
+## Metric notes
 
 - **CER/WER** follow the Arabic normalization in `src/masry_eval/textnorm.py`.
-  - Per-item values are capped at 1.0 for the means. Whisper sometimes loops on bad audio:
-    one item reached CER 41.7. The uncapped values are in the `*_uncapped` columns of
-    `per_item.csv`.
-  - The ASR floors are in the ground-truth column. Whisper's floor on Habibi EGY (0.159) is
-    high, so the Egyptian wav2vec2 is the primary ASR.
+  - Per-item values are capped at 1.0, because Whisper sometimes loops on bad audio: one base
+    item reached CER 41.7.
+  - On `common_clean` the cap leaves the wav2vec2 means unchanged. It lowers the Whisper means
+    from 0.176 to 0.127 for Masry and from 0.455 to 0.171 for base.
+  - The uncapped values are in `per_item.csv` and `summary.csv`.
+  - Whisper's floor on Habibi EGY is high (0.159), so the Egyptian wav2vec2 is the primary ASR.
 - **SIM** is cosine similarity between WavLM-large ECAPA embeddings, using the Seed-TTS-eval
-  checkpoint: the same model family as the Habibi paper's SIM. Each output is compared with
-  the original, uncropped reference recording of its prompt speaker. Our prompts differ from
-  the paper's (cross-utterance, 10 fixed speakers), so absolute values are not comparable to
-  the paper's 0.769.
+  checkpoint (sha256 verified). It is compared with the original, uncropped reference.
+  - Our prompts are cross-utterance from 10 fixed speakers. Absolute values are therefore not
+    comparable to the Habibi paper's 0.769.
+  - The CIs ignore clustering by reference speaker.
 - **MOS predictors** were trained on English or noise-suppression data. For Arabic they are
   indicative only.
-  - Ground-truth Habibi audio scores *below* Habibi-TTS output on UTMOS22 and DNSMOS.
-  - The source recordings are noisy, real-world speech, so "higher than ground truth" does
-    not mean "better than human".
-- **Duration outlier** means seconds per normalized character are more than 2× or less than
-  0.5× the median over all synthetic outputs.
+  - Ground-truth Habibi audio scores below Habibi-TTS output, because the source recordings
+    are noisy, real-world speech.
 
 ## Reproduce
 
@@ -167,5 +179,5 @@ audio chunk from `generate_streaming`.
 bash scripts/run_all.sh testset generate gt evalenv habibi latency score aggregate
 ```
 
-Every stage resumes from per-item outputs, and the scorer model revisions are pinned in
-`scripts/score.py`.
+Every stage resumes from per-item outputs. Scorer model revisions are pinned in
+`scripts/score.py`; generated audio is not committed.

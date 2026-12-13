@@ -38,6 +38,7 @@ WHISPER = "openai/whisper-large-v3-turbo"
 WHISPER_REV = "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
 SV_FALLBACK = "microsoft/wavlm-base-plus-sv"
 SV_FALLBACK_REV = "feb593a6c23c1cc3d9510425c29b0a14d2b07b1e"
+SIM_CKPT_SHA256 = "51f07e3b94d9e0262a6a675ef5a087be3dd09e8c62e9d886827f44f82fe7f94b"
 # SIM checkpoint (Seed-TTS-eval WavLM-large ECAPA; unofficial HF mirror, sha256 of the LFS
 # object 51f07e3b94d9e0262a6a675ef5a087be3dd09e8c62e9d886827f44f82fe7f94b), loaded with
 # torch.load(weights_only=True): Dongchao/UniAudio@835f07dcf1bdf586b0f427be59e4d48d0320f00e
@@ -150,7 +151,17 @@ def sim(sink: Sink, jobs):
     checkpoint is available (SIM_CKPT env var), else microsoft/wavlm-base-plus-sv."""
     refs = _refs()
     ckpt = os.environ.get("SIM_CKPT")
+    if not ckpt and os.environ.get("SIM_ALLOW_FALLBACK") != "1":
+        raise SystemExit("SIM_CKPT is not set; set SIM_ALLOW_FALLBACK=1 to use " + SV_FALLBACK)
     if ckpt:
+        import hashlib
+
+        h = hashlib.sha256()
+        with open(ckpt, "rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 24), b""):
+                h.update(chunk)
+        if h.hexdigest() != SIM_CKPT_SHA256:
+            raise SystemExit(f"SIM checkpoint sha256 mismatch: {h.hexdigest()}")
         # f5_tts's ECAPA wrapper fetches WavLM-large via torch.hub("s3prl/s3prl") from an
         # unpinned GitHub branch. Route it to the pip-pinned s3prl instead (same entry point),
         # importing only the WavLM upstream (s3prl.hub imports modules that need removed

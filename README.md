@@ -4,15 +4,16 @@ Reproducible evaluation harness for **[MLOpsMENA/Masry-Speech](https://huggingfa
 an Egyptian-Arabic, code-switching text-to-speech LoRA adapter on top of
 [openbmb/VoxCPM2](https://huggingface.co/openbmb/VoxCPM2).
 
-> **Status:** internal, work in progress (phase A: environment, setup audit, smoke test).
-> Nothing here is a published benchmark result yet.
+> **Status:** internal. Phase B (objective benchmark) is complete: see
+> **[docs/results.md](docs/results.md)**, with the caveats in [docs/limitations.md](docs/limitations.md)
+> and the independent review in [docs/review.md](docs/review.md). Not yet published.
 
 ## What this repo does
 
 | Phase | Goal | Status |
 |---|---|---|
-| A | Reproducible environment, audit of the model-card setup, smoke test (loads? fits in 8 GB? sane audio? VRAM / latency / RTF) | in progress |
-| B | Objective benchmark: intelligibility (CER/WER via ASR), speaker similarity, MOS predictors, code-switch accuracy, comparison vs base VoxCPM2 and other Arabic TTS | planned |
+| A | Reproducible environment, audit of the model-card setup, smoke test (loads? fits in 8 GB? sane audio? VRAM / latency / RTF) | done ([setup audit](docs/setup_audit.md)) |
+| B | Objective benchmark: intelligibility (CER/WER via ASR), speaker similarity, MOS predictors, code-switch accuracy, comparison vs base VoxCPM2 and Habibi-TTS | done ([results](docs/results.md), [methodology](docs/methodology.md)) |
 | C | Blind listening test + final report | planned |
 
 ## Quick start
@@ -31,6 +32,12 @@ uv run python scripts/smoke_test.py --config configs/smoke.yaml
 
 Downloads on first run: ~4.96 GB (VoxCPM2 base) + ~75 MB (LoRA + samples).
 Results go to `results/smoke/<run_id>/` (`metrics.json`, `config.resolved.yaml`, `*.wav`).
+
+Full phase-B pipeline (resumable; memory-guarded for 16 GB hosts under WSL2):
+
+```bash
+bash scripts/run_all.sh testset generate gt evalenv habibi latency score aggregate
+```
 
 See [docs/environment.md](docs/environment.md) for the exact environment, CUDA notes, and
 how the local machine reuses an existing torch install without re-downloading.
