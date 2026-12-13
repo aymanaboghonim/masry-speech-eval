@@ -66,3 +66,14 @@ returned) and the CUDA allocations all count against the Windows commit limit (3
     check on the full file).
   - Generations made before this change used the `safe_open` path. Their weights are the same,
     because the loader equivalence check compares weights, so the outputs are unaffected.
+- **Third occurrence, 15:20Z, during SIM scoring.** The VM was not restarted this time.
+  - Windows free commit fell to 175 MB. The watchdog stopped the stage before the VM was
+    restarted.
+  - The guest page cache was at 8.1 GB: model checkpoints and audio read by earlier stages.
+
+  Fix: `scripts/drop_page_cache.py` runs `posix_fadvise(DONTNEED)` on every file we own under
+  the HF/torch/uv caches, `data/`, `results/` and the venvs. No root is needed, and the files
+  themselves are not touched.
+  - `run_all.sh` calls it before every stage, and before the watchdog would stop a stage.
+  - Measured: page cache 7.8 GB → 1.3 GB in about 2 s.
+  - No further incidents after this.
