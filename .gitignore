@@ -1,0 +1,34 @@
+# Python / tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Secrets
+.env
+*.token
+
+# Model weights / caches (never commit)
+*.safetensors
+*.pth
+*.ckpt
+*.bin
+hf_cache/
+models/
+
+# Generated audio and raw outputs (metrics JSON / reports are kept)
+results/**/*.wav
+results/**/*.flac
+results/**/*.mp3
+data/raw/
+data/cache/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

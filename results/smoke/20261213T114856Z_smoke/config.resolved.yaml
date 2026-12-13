@@ -1,0 +1,34 @@
+run_name: smoke
+seed: 1234
+model:
+  base_repo: openbmb/VoxCPM2
+  base_revision: 7936080b41163874f38610f46f438e2c0757f9fd
+  lora_repo: MLOpsMENA/Masry-Speech
+  lora_revision: main
+  lora_allow_patterns:
+  - lora_weights.safetensors
+  - lora_config.json
+  - config.json
+  - README.md
+  - audio_samples/*
+  device: cuda
+  optimize: false
+  load_denoiser: false
+generation:
+  cfg_value: 1.5
+  inference_timesteps: 10
+  normalize: false
+  max_len: 4096
+  retry_badcase: true
+warmup_text: أهلا بيك، ده اختبار تسخين قصير.
+warmup_runs: 1
+cases:
+- id: b_codeswitch_base
+  description: Same sentence, LoRA disabled (base VoxCPM2) for comparison.
+  text: هنعمل Train للـ Model ونجهز الـ Pipeline ونطلع على الـ Production
+  lora: false
+  reference: null
+  reference_max_seconds: null
+  generation: null
+output_dir: results/smoke
+sample_rate_hint: 48000

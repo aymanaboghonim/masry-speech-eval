@@ -1,0 +1,64 @@
+# Phase A smoke test: does the model load, fit in 8 GB, and produce sane audio?
+# Not a quality benchmark. Settings mirror the Masry-Speech model card example.
+run_name: smoke
+seed: 1234
+
+model:
+  base_repo: openbmb/VoxCPM2
+  base_revision: 7936080b41163874f38610f46f438e2c0757f9fd
+  lora_repo: MLOpsMENA/Masry-Speech
+  lora_revision: dadd9311a2d7694e77883f57e24f8a3aec91d302  # 2026-12-01 upload
+  device: cuda
+  optimize: false            # model card: optimize=False
+  load_denoiser: false       # model card: load_denoiser=False
+
+generation:
+  cfg_value: 1.5             # model card
+  inference_timesteps: 10    # voxcpm default
+  normalize: false           # model card
+  max_len: 4096
+  retry_badcase: true
+  text_prefix: "، "          # model card: soft onset buffer
+
+warmup_text: "أهلا بيك، ده اختبار تسخين قصير."
+warmup_runs: 1
+
+cases:
+  - id: a_short
+    description: Short everyday Egyptian sentence.
+    text: "إزيك يا صاحبي؟ عامل إيه النهارده؟ أنا كنت لسه بفكر فيك."
+
+  - id: b_codeswitch
+    description: Code-switching sentence from the announcement.
+    text: "هنعمل Train للـ Model ونجهز الـ Pipeline ونطلع على الـ Production"
+
+  - id: b_codeswitch_base
+    description: Same sentence, LoRA disabled (base VoxCPM2) for comparison.
+    text: "هنعمل Train للـ Model ونجهز الـ Pipeline ونطلع على الـ Production"
+    lora: false
+
+  - id: c_long
+    description: ~40 s paragraph (long-form stability, peak memory).
+    text: >-
+      بص يا سيدي، الموضوع ببساطة إن إحنا بقالنا فترة بنشتغل على مشروع جديد في الشركة،
+      والفكرة إن العميل لما يتصل بخدمة العملاء، يلاقي حد بيرد عليه بالمصري وبيفهمه من أول مرة.
+      في الأول كانت المشكلة إن الأنظمة القديمة كانت بتتكلم فصحى، والناس كانت بتحس إنها بتكلم روبوت.
+      فقعدنا نجمع داتا، ونسمع مكالمات حقيقية، ونشوف الناس بتتكلم إزاي فعلا.
+      وبعد كده جربنا كذا موديل، وكل مرة كنا بنلاقي حاجة ناقصة: مرة النطق مش مظبوط، ومرة الصوت فيه صفير،
+      ومرة الكلام الإنجليزي بيطلع غريب. لحد ما وصلنا لنتيجة معقولة، وده اللي هنوريه لكم النهارده،
+      وعايزين نسمع رأيكم بصراحة، سواء حلو أو وحش، عشان نحسن ونكمل.
+
+  - id: d_clone_full
+    description: Zero-shot clone from a repo audio sample (full clip).
+    text: "هنعمل Train للـ Model ونجهز الـ Pipeline ونطلع على الـ Production"
+    reference: "lora:audio_samples/sample_01.wav"
+
+  - id: d_clone_4s
+    description: Zero-shot clone from the first 4 s of the same sample (tests the 4-second claim).
+    text: "هنعمل Train للـ Model ونجهز الـ Pipeline ونطلع على الـ Production"
+    reference: "lora:audio_samples/sample_01.wav"
+    reference_max_seconds: 4.0
+
+  - id: e_numbers_raw
+    description: Digits/percent/date with normalize=false (probes the normalizer claim).
+    text: "الأسعار زادت ٨٥٪ من يوم ١٥ مارس ٢٠٢٤، والفاتورة بقت ٣٥٠ جنيه."

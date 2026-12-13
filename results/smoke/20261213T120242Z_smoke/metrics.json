@@ -1,0 +1,311 @@
+{
+  "run_id": "20261213T120242Z_smoke",
+  "environment": {
+    "timestamp_utc": "2026-12-13T12:02:42+00:00",
+    "python": "3.14.9",
+    "platform": "Linux-5.15.153.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "packages": {
+      "voxcpm": "2.0.3",
+      "torch": "2.15.0",
+      "torchaudio": "2.11.1",
+      "transformers": "5.27.1",
+      "huggingface-hub": "2.7.0",
+      "numpy": "2.5.5",
+      "soundfile": "0.14.0"
+    },
+    "torch_cuda": "13.2",
+    "cudnn": 92600,
+    "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+    "gpu_capability": [
+      8,
+      6
+    ],
+    "git_commit": null,
+    "git_dirty": true
+  },
+  "device_used_mib_before_load": 1163,
+  "cases": [
+    {
+      "id": "a_short",
+      "description": "Short everyday Egyptian sentence.",
+      "text": "إزيك يا صاحبي؟ عامل إيه النهارده؟ أنا كنت لسه بفكر فيك.",
+      "lora": true,
+      "generation": {
+        "cfg_value": 1.5,
+        "inference_timesteps": 10,
+        "normalize": false,
+        "max_len": 4096,
+        "retry_badcase": true,
+        "text_prefix": "، "
+      },
+      "reference": null,
+      "status": "ok",
+      "wav": "results/smoke/20261213T120242Z_smoke/a_short.wav",
+      "wall_seconds": 3.3501763739986927,
+      "audio_seconds": 3.04,
+      "rtf": 1.1020317019732542,
+      "gpu": {
+        "torch_allocated_mib": 5365.5234375,
+        "torch_reserved_mib": 5576.0,
+        "torch_max_allocated_mib": 5494.77880859375,
+        "torch_max_reserved_mib": 5576.0,
+        "device_used_mib": 6907,
+        "device_total_mib": 8191.5
+      },
+      "wav_stats": {
+        "finite": true,
+        "peak": 0.28619295358657837,
+        "rms": 0.0360461063683033,
+        "clipped_fraction": 0.0
+      }
+    },
+    {
+      "id": "b_codeswitch",
+      "description": "Code-switching sentence from the announcement.",
+      "text": "هنعمل Train للـ Model ونجهز الـ Pipeline ونطلع على الـ Production",
+      "lora": true,
+      "generation": {
+        "cfg_value": 1.5,
+        "inference_timesteps": 10,
+        "normalize": false,
+        "max_len": 4096,
+        "retry_badcase": true,
+        "text_prefix": "، "
+      },
+      "reference": null,
+      "status": "ok",
+      "wav": "results/smoke/20261213T120242Z_smoke/b_codeswitch.wav",
+      "wall_seconds": 3.6129804700030945,
+      "audio_seconds": 3.68,
+      "rtf": 0.9817881711964931,
+      "gpu": {
+        "torch_allocated_mib": 5365.5234375,
+        "torch_reserved_mib": 5686.0,
+        "torch_max_allocated_mib": 5495.0244140625,
+        "torch_max_reserved_mib": 5686.0,
+        "device_used_mib": 7011,
+        "device_total_mib": 8191.5
+      },
+      "wav_stats": {
+        "finite": true,
+        "peak": 0.40973976254463196,
+        "rms": 0.06059795245528221,
+        "clipped_fraction": 0.0
+      }
+    },
+    {
+      "id": "b_codeswitch_base",
+      "description": "Same sentence, LoRA disabled (base VoxCPM2) for comparison.",
+      "text": "هنعمل Train للـ Model ونجهز الـ Pipeline ونطلع على الـ Production",
+      "lora": false,
+      "generation": {
+        "cfg_value": 1.5,
+        "inference_timesteps": 10,
+        "normalize": false,
+        "max_len": 4096,
+        "retry_badcase": true,
+        "text_prefix": "، "
+      },
+      "reference": null,
+      "status": "ok",
+      "wav": "results/smoke/20261213T120242Z_smoke/b_codeswitch_base.wav",
+      "wall_seconds": 4.642935736999789,
+      "audio_seconds": 4.48,
+      "rtf": 1.0363695841517384,
+      "gpu": {
+        "torch_allocated_mib": 5365.5234375,
+        "torch_reserved_mib": 5588.0,
+        "torch_max_allocated_mib": 5497.3388671875,
+        "torch_max_reserved_mib": 5588.0,
+        "device_used_mib": 6920,
+        "device_total_mib": 8191.5
+      },
+      "wav_stats": {
+        "finite": true,
+        "peak": 0.9347407817840576,
+        "rms": 0.08409450948238373,
+        "clipped_fraction": 0.0
+      }
+    },
+    {
+      "id": "c_long",
+      "description": "~40 s paragraph (long-form stability, peak memory).",
+      "text": "بص يا سيدي، الموضوع ببساطة إن إحنا بقالنا فترة بنشتغل على مشروع جديد في الشركة، والفكرة إن العميل لما يتصل بخدمة العملاء، يلاقي حد بيرد عليه بالمصري وبيفهمه من أول مرة. في الأول كانت المشكلة إن الأنظمة القديمة كانت بتتكلم فصحى، والناس كانت بتحس إنها بتكلم روبوت. فقعدنا نجمع داتا، ونسمع مكالمات حقيقية، ونشوف الناس بتتكلم إزاي فعلا. وبعد كده جربنا كذا موديل، وكل مرة كنا بنلاقي حاجة ناقصة: مرة النطق مش مظبوط، ومرة الصوت فيه صفير، ومرة الكلام الإنجليزي بيطلع غريب. لحد ما وصلنا لنتيجة معقولة، وده اللي هنوريه لكم النهارده، وعايزين نسمع رأيكم بصراحة، سواء حلو أو وحش، عشان نحسن ونكمل.",
+      "lora": true,
+      "generation": {
+        "cfg_value": 1.5,
+        "inference_timesteps": 10,
+        "normalize": false,
+        "max_len": 4096,
+        "retry_badcase": true,
+        "text_prefix": "، "
+      },
+      "reference": null,
+      "status": "ok",
+      "wav": "results/smoke/20261213T120242Z_smoke/c_long.wav",
+      "wall_seconds": 35.88809413200215,
+      "audio_seconds": 34.08,
+      "rtf": 1.0530544052817534,
+      "gpu": {
+        "torch_allocated_mib": 5365.5234375,
+        "torch_reserved_mib": 7232.0,
+        "torch_max_allocated_mib": 6366.109375,
+        "torch_max_reserved_mib": 7232.0,
+        "device_used_mib": 7552,
+        "device_total_mib": 8191.5
+      },
+      "wav_stats": {
+        "finite": true,
+        "peak": 0.5181155204772949,
+        "rms": 0.07077698409557343,
+        "clipped_fraction": 0.0
+      }
+    },
+    {
+      "id": "d_clone_full",
+      "description": "Zero-shot clone from a repo audio sample (full clip).",
+      "text": "هنعمل Train للـ Model ونجهز الـ Pipeline ونطلع على الـ Production",
+      "lora": true,
+      "generation": {
+        "cfg_value": 1.5,
+        "inference_timesteps": 10,
+        "normalize": false,
+        "max_len": 4096,
+        "retry_badcase": true,
+        "text_prefix": "، "
+      },
+      "reference": "/home/ayman/.cache/huggingface/hub/models--MLOpsMENA--Masry-Speech/snapshots/dadd9311a2d7694e77883f57e24f8a3aec91d302/audio_samples/sample_01.wav",
+      "status": "ok",
+      "wav": "results/smoke/20261213T120242Z_smoke/d_clone_full.wav",
+      "wall_seconds": 5.723199925996596,
+      "audio_seconds": 3.68,
+      "rtf": 1.555217371194727,
+      "gpu": {
+        "torch_allocated_mib": 5458.759765625,
+        "torch_reserved_mib": 6246.0,
+        "torch_max_allocated_mib": 5726.83984375,
+        "torch_max_reserved_mib": 6246.0,
+        "device_used_mib": 6628,
+        "device_total_mib": 8191.5
+      },
+      "wav_stats": {
+        "finite": true,
+        "peak": 0.6023093461990356,
+        "rms": 0.07685520499944687,
+        "clipped_fraction": 0.0
+      }
+    },
+    {
+      "id": "d_clone_4s",
+      "description": "Zero-shot clone from the first 4 s of the same sample (tests the 4-second claim).",
+      "text": "هنعمل Train للـ Model ونجهز الـ Pipeline ونطلع على الـ Production",
+      "lora": true,
+      "generation": {
+        "cfg_value": 1.5,
+        "inference_timesteps": 10,
+        "normalize": false,
+        "max_len": 4096,
+        "retry_badcase": true,
+        "text_prefix": "، "
+      },
+      "reference": "results/smoke/20261213T120242Z_smoke/d_clone_4s.reference.wav",
+      "status": "ok",
+      "wav": "results/smoke/20261213T120242Z_smoke/d_clone_4s.wav",
+      "wall_seconds": 3.7108748910031863,
+      "audio_seconds": 3.68,
+      "rtf": 1.0083899160334746,
+      "gpu": {
+        "torch_allocated_mib": 5458.759765625,
+        "torch_reserved_mib": 5738.0,
+        "torch_max_allocated_mib": 5649.50390625,
+        "torch_max_reserved_mib": 5738.0,
+        "device_used_mib": 6126,
+        "device_total_mib": 8191.5
+      },
+      "wav_stats": {
+        "finite": true,
+        "peak": 0.5998710989952087,
+        "rms": 0.08211866021156311,
+        "clipped_fraction": 0.0
+      }
+    },
+    {
+      "id": "e_numbers_raw",
+      "description": "Digits/percent/date with normalize=false (probes the normalizer claim).",
+      "text": "الأسعار زادت ٨٥٪ من يوم ١٥ مارس ٢٠٢٤، والفاتورة بقت ٣٥٠ جنيه.",
+      "lora": true,
+      "generation": {
+        "cfg_value": 1.5,
+        "inference_timesteps": 10,
+        "normalize": false,
+        "max_len": 4096,
+        "retry_badcase": true,
+        "text_prefix": "، "
+      },
+      "reference": null,
+      "status": "ok",
+      "wav": "results/smoke/20261213T120242Z_smoke/e_numbers_raw.wav",
+      "wall_seconds": 4.929275137001241,
+      "audio_seconds": 4.96,
+      "rtf": 0.993805471169605,
+      "gpu": {
+        "torch_allocated_mib": 5459.759765625,
+        "torch_reserved_mib": 5684.0,
+        "torch_max_allocated_mib": 5606.595703125,
+        "torch_max_reserved_mib": 5684.0,
+        "device_used_mib": 6071,
+        "device_total_mib": 8191.5
+      },
+      "wav_stats": {
+        "finite": true,
+        "peak": 0.47284287214279175,
+        "rms": 0.05148022994399071,
+        "clipped_fraction": 0.0
+      }
+    }
+  ],
+  "load": {
+    "base_path": "/home/ayman/.cache/huggingface/hub/models--openbmb--VoxCPM2/snapshots/7936080b41163874f38610f46f438e2c0757f9fd",
+    "base_revision": "7936080b41163874f38610f46f438e2c0757f9fd",
+    "lora_path": "/home/ayman/.cache/huggingface/hub/models--MLOpsMENA--Masry-Speech/snapshots/dadd9311a2d7694e77883f57e24f8a3aec91d302",
+    "lora_revision": "dadd9311a2d7694e77883f57e24f8a3aec91d302",
+    "lora_config": {
+      "enable_lm": true,
+      "enable_dit": true,
+      "enable_proj": false,
+      "r": 32,
+      "alpha": 32,
+      "dropout": 0.0,
+      "target_modules_lm": [
+        "q_proj",
+        "v_proj",
+        "k_proj",
+        "o_proj"
+      ],
+      "target_modules_dit": [
+        "q_proj",
+        "v_proj",
+        "k_proj",
+        "o_proj"
+      ],
+      "target_proj_modules": [
+        "enc_to_lm_proj",
+        "lm_to_dit_proj",
+        "res_to_dit_proj",
+        "fusion_concat_proj"
+      ]
+    },
+    "lora_loaded_keys": 384,
+    "lora_skipped_keys": [],
+    "load_seconds": 29.40180224800133,
+    "gpu_after_load": {
+      "torch_allocated_mib": 5278.439453125,
+      "torch_reserved_mib": 5598.0,
+      "torch_max_allocated_mib": 5347.439453125,
+      "torch_max_reserved_mib": 5598.0,
+      "device_used_mib": 6921,
+      "device_total_mib": 8191.5
+    }
+  },
+  "sample_rate": 48000
+}

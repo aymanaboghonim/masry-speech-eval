@@ -1,0 +1,59 @@
+# masry-speech-eval
+
+Reproducible evaluation harness for **[MLOpsMENA/Masry-Speech](https://huggingface.co/MLOpsMENA/Masry-Speech)**,
+an Egyptian-Arabic, code-switching text-to-speech LoRA adapter on top of
+[openbmb/VoxCPM2](https://huggingface.co/openbmb/VoxCPM2).
+
+> **Status:** internal, work in progress (phase A: environment, setup audit, smoke test).
+> Nothing here is a published benchmark result yet.
+
+## What this repo does
+
+| Phase | Goal | Status |
+|---|---|---|
+| A | Reproducible environment, audit of the model-card setup, smoke test (loads? fits in 8 GB? sane audio? VRAM / latency / RTF) | in progress |
+| B | Objective benchmark: intelligibility (CER/WER via ASR), speaker similarity, MOS predictors, code-switch accuracy, comparison vs base VoxCPM2 and other Arabic TTS | planned |
+| C | Blind listening test + final report | planned |
+
+## Quick start
+
+Requirements: Linux or WSL2, NVIDIA GPU with ≥ 8 GB VRAM, a recent driver (the default
+PyPI torch build targets CUDA 13.x), [uv](https://docs.astral.sh/uv/), a Hugging Face account.
+
+```bash
+git clone <this repo> && cd masry-speech-eval
+uv sync                       # creates .venv from uv.lock (exact versions)
+uv run hf auth login          # Read token; Masry-Speech is gated (auto-approved)
+# accept the gate once at https://huggingface.co/MLOpsMENA/Masry-Speech
+uv run pytest                 # CPU-only unit tests
+uv run python scripts/smoke_test.py --config configs/smoke.yaml
+```
+
+Downloads on first run: ~4.96 GB (VoxCPM2 base) + ~75 MB (LoRA + samples).
+Results go to `results/smoke/<run_id>/` (`metrics.json`, `config.resolved.yaml`, `*.wav`).
+
+See [docs/environment.md](docs/environment.md) for the exact environment, CUDA notes, and
+how the local machine reuses an existing torch install without re-downloading.
+
+## Layout
+
+```
+configs/            YAML run configs (pinned model revisions, texts, generation params)
+src/masry_eval/     library: config validation, model loading, profiling, audio, provenance
+scripts/            entry points (smoke_test.py, ...)
+tests/              unit tests (no GPU / no downloads)
+docs/               environment, setup audit, evaluation plan
+results/            run outputs; audio is gitignored, metrics JSON is kept
+```
+
+## Reproducibility rules
+
+- Model revisions are pinned by commit sha in configs; the resolved LoRA sha is recorded per run.
+- Every run writes its resolved config and environment provenance (package versions, GPU, git commit).
+- Fixed seeds; warm-up run before timing; CUDA-synchronized timers.
+- A LoRA that loads with skipped/mismatched keys is a hard error (upstream only prints a warning).
+
+## License
+
+Code: Apache-2.0 (see [LICENSE](LICENSE)). Model weights are under their own licenses
+(VoxCPM2 and Masry-Speech are Apache-2.0 per their model cards).

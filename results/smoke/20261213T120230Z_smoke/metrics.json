@@ -1,0 +1,37 @@
+{
+  "run_id": "20261213T120230Z_smoke",
+  "environment": {
+    "timestamp_utc": "2026-12-13T12:02:30+00:00",
+    "python": "3.14.9",
+    "platform": "Linux-5.15.153.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "packages": {
+      "voxcpm": "2.0.3",
+      "torch": "2.15.0",
+      "torchaudio": "2.11.1",
+      "transformers": "5.27.1",
+      "huggingface-hub": "2.7.0",
+      "numpy": "2.5.5",
+      "soundfile": "0.14.0"
+    },
+    "torch_cuda": "13.2",
+    "cudnn": 92600,
+    "gpu": "NVIDIA GeForce RTX 3070 Laptop GPU",
+    "gpu_capability": [
+      8,
+      6
+    ],
+    "git_commit": null,
+    "git_dirty": true
+  },
+  "device_used_mib_before_load": 1157,
+  "cases": [],
+  "load_error": "OfflineModeIsEnabled: Cannot reach https://huggingface.co/api/models/MLOpsMENA/Masry-Speech/revision/dadd9311a2d7694e77883f57e24f8a3aec91d302: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.",
+  "gpu_at_failure": {
+    "torch_allocated_mib": 0.0,
+    "torch_reserved_mib": 0.0,
+    "torch_max_allocated_mib": 0.0,
+    "torch_max_reserved_mib": 0.0,
+    "device_used_mib": 1157,
+    "device_total_mib": 8191.5
+  }
+}
