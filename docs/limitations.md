@@ -92,3 +92,13 @@ Facts checked on 2026-12-13.
 - Run Masry-Speech on a maintained, faster runtime such as vLLM-Omni, which officially supports
   VoxCPM2. This first needs the LoRA merged into the base weights. Then compare speed, and
   check that the audio matches the `voxcpm` runtime (ASR CER and SIM on this test set).
+
+## Test-text quality (found during the pilot listening test)
+
+- The Habibi EGY items are verbatim transcripts of spontaneous broadcast speech. 45 of 100 are
+  flagged for disfluencies, cut-off words, mid-clause fragments or inconsistent spelling
+  (`scripts/flag_text_quality.py`). Such texts are poor prompts for judging TTS naturalness,
+  and they may also affect the automated metrics.
+- FLEURS items are read Modern Standard Arabic, not Egyptian.
+- The blind sets (code-switch, normalization, robustness; written for this evaluation by a
+  separate agent) are clean by the same check: 1 of 122 flagged.

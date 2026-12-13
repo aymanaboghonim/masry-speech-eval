@@ -160,3 +160,21 @@ reworded into plainer everyday Egyptian. The CMOS question became "أنهي صو
 Response options, scales, item selection, order and the A/B sides did not change, and
 existing sessions were kept. **0 answers** had been given under the old wording: the first
 session existed, but none of its answers were saved yet.
+
+## Pilot listening run discarded (2026-12-13)
+
+A pilot run of the listening test had 1 rater and 17 answers, from 17:05Z to 17:22Z. At the
+rater's request it was stopped and all its answers were deleted, including the backup copy,
+the session files and the Windows-side copy. Nothing from it was analysed or committed.
+
+The reason was that many test texts were unsuitable for judging naturalness.
+`scripts/flag_text_quality.py` (output in `results/text_quality_flags.csv`) flags:
+
+| Source | Flagged | Main reasons |
+|---|---|---|
+| Habibi EGY | 45/100 | verbatim transcripts of spontaneous broadcast speech: cut-off words ("بـ بالروح"), fillers ("آآ"), repeated words ("و و و"), fragments that start or end mid-clause, inconsistent spelling |
+| FLEURS | all 40 by register, 2/40 by the heuristic | read Modern Standard Arabic, not Egyptian |
+| Blind sets | 1/122 | — |
+
+The automated results in docs/results.md still stand as measured on those texts. A
+clean-vs-flagged sensitivity analysis and a redesigned listening set are pending.

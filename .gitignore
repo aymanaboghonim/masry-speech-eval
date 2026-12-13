@@ -48,3 +48,7 @@ results/listening_test_bundle.zip
 # Own-voice clones of a rater (personal voice data; never commit)
 results/own_voice/
 data/refs/own/
+# Listening-test answers (personal rater data; never commit)
+results/listening/*.jsonl
+results/listening/summary.json
+results/listening/archive_v1/
