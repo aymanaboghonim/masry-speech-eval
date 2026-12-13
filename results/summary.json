@@ -1,0 +1,12 @@
+{
+ "n_rows": 920,
+ "systems": [
+  "ground_truth",
+  "habibi_tts",
+  "masry",
+  "voxcpm2_base"
+ ],
+ "hallucination_cer_threshold": 0.5,
+ "norm_pass_cer": 0.1,
+ "n_common_items": 256
+}

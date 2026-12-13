@@ -1,0 +1,262 @@
+{"id": "cs_01", "hyp": "يا جماعة ليميتيج اتأجل لبكر الساعة عشرة بدل النهاردة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_02", "hyp": "أنا لسه ما خلصتش  سلايتز بتاعة البرزنتيشن إدوين نص ساعة كمان", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_03", "hyp": "ديدلاين اسبرينت ده مستحيل بصراحة محتاجين نقعد مع البيام", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_04", "hyp": "مين اللي عمل بوش على المين برانش من غير ريفيو", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_04__ref_2s", "hyp": "مين اللي عمل بوشش على مين برانش من غير فيو", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_05", "hyp": "الللطب بتاعي بيهن كل ما أفتح وصوم مع بعض", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_06", "hyp": "ابعتلي اللينك على وات سقب عشان مش لاقي القيميل خالص", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_06__ref_4s", "hyp": "إبعتلي اللينك على واتساب عشان مش لاقي الإقيميل خالص", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_07", "hyp": "الدكتور قال إن الأشياء العد منت لازم تتسلم على مود القبل الخميس", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_08", "hyp": "إحنا محتاجين نعمل رفاق تار الكود ده أقمل ما نزود أي فيشر جديدة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_09", "hyp": "اللي ده الصار دي فيها ميسنج فاليوس كتير أوي ومحتاجة كلينينج", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_09__noisy_ref_10db", "hyp": "الديتا صدي فيها ميسنج فاديوس كتير قوي ومحتاجة كلينينج", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_10", "hyp": "خليه الانترن يكتب اليونتس ونتركز في ال", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_11", "hyp": "الدين مش عكبولتزاين وعايزنا نغير الألوان تاني", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_12", "hyp": "عمل اديبلوي إمبارح بالليل والسرفر وع بعدها بساعة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_12__ref_3s", "hyp": "عملت بلوي انبرح بالليل والسيرفر واقع بعدها ساعة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_13", "hyp": "أستنوا هعمل شاسكرين وقوركم الداشبرد اجديدة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_14", "hyp": "رأيك نستخدم بوس غريس كيويل بدل مونجدي بي في المشروع ده", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_14__cross_gender", "hyp": "ناك نستخدم بوس رسكول لن مجد بيه في المشروع ده", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_15", "hyp": "الفيدباك بتاع المدير كان فوزتف جدا الحمد لله", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_16", "hyp": "م أسكة ألنيتو ما سمعتش سال ممكن تعله", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_17", "hyp": "الستارتر بتاعتنا خدت سيدراند أخيرا بعد ست شهور تعب", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_18", "hyp": "ليه الإ بي آي بترجع إرخمسمي كل شوية مش فاهم ليه", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_18__ref_2s", "hyp": "بترجع مش كمت كل شوية مش فاهم ليه", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_19", "hyp": "عندي كويز بكرة في البيتستراكشرز ولسه ما يذكرتش أي حاجة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_20", "hyp": "أيعمل سيسي للإتش آر على الإيميل عشان يبقى الموضوع رسمي", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_21", "hyp": "اانورد بتاع الموظفين الجداد محتاج يتنظم احسن من كده", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_22", "hyp": "هو إحنا عندنا بضجت للماركتن كامبين دي ولا لا", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_23", "hyp": "تسط أنت نشيت في بالي وبدور على فول طايم دلوقت", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_24", "hyp": "منات التفاصل والفي بي أن مش راضي يشتغل مش عرف أحضر ستاندب", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_24__noisy_ref_10db", "hyp": "إن التفاصل والفي بي ان مش راضي يشتغل مش هعرف أحضر استاندب", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_25", "hyp": "اعمل فل للتغييرات الأول وبعدين حل الكونفليكس", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_26", "hyp": "الموديل بيعملبشكل واضح جدا", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_26__ref_3s", "hyp": "المديل بيعمل عل  بشكل واضح جدا", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_27", "hyp": "أحمد عايز الريبورت على جوجل دوكس مش وردة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_28", "hyp": "ل اليوز ناسي الباسورد يجيله أوت بي على الملا", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_29", "hyp": "أنا حاسس إن التين كله عنده برناوت من كتر الأوفرتهاين", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_30", "hyp": "جرى فيها ثلاثين تكت مفتوحين وما حدش يقفل حاجة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_31", "hyp": "الاجيبيو اللي في المعمل مش كفايه هنعمل  بالحجم ده", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_32", "hyp": "هن عمل برينستورمنج ساشن بكرة عشان نطلع بأفكار لللونش", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_33", "hyp": "الإنترفيو كانت اتكنيكال جدا وسألوني في سيستن ديزايم", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_33__ref_4s", "hyp": "الإنترفيو كانت تكنيكل جدا وسألوني في سيستم ديزين", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_34", "hyp": "هحط الملف على الشير درايف وبعتلي أكساس", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_35", "hyp": "لكش مش بيتمسح وعشان كده التشنجز مش بينا", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_36", "hyp": "قلت قال إن المشروع لازم يبقى في دوكتيمنتيشن كويسة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_37", "hyp": "قفل  وأنت تتذاكر عشان تعرف تركز", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_38", "hyp": "إحنا محتاجين كي بي آيز واضحة للكارتر الجاية", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_39", "hyp": "أنا عملت فرك للريبو وهبعت بولريكويس بالليل", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "cs_40", "hyp": "اتفقنا على سكوب خلاص ابدأوا شغل على أم ف ب من النهاردة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01666", "hyp": "ربما ترغ أيضا في طلاب المشهورة من حكومات غير حكومتك ولكن نصيحتكل الحكومات صادرة خصيصا لمواطنيها", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01691", "hyp": "تأمتلك الشركات الأكبر طائراتها الخاصة في بعض الخطوط ولكن كانت هناك مشكلة للخطوط الأخرى والشركات الأصغر", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01745", "hyp": "تكون النباتات في أفضل أحوالها حينما تظل في بيئة طبيعية ليه دا قوم رغبتك في الأطف حتى ولو كانت علينا واحدة فقط", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01748", "hyp": "وقد أخمدت فرق الإنقاذ النار في نهاية المطاف بحلول الساعة حداشر خمسة وخلسين مساء", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01766", "hyp": "فإن ضم بعض الذراتنا وغير مستقرة مما يعني إنها تميل إلى التفكك مع حركة بسيطة أو بدنها", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01769", "hyp": "تم بمنه من قبل المصريين في الأرن الثالث من الحقبة الحالية يعتبر الهرم الأعظم واحدا من الأهرام الضحم المبنية على شرف الفرعون الميت", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01771", "hyp": "تذكر أن على الرغم أن الموسيقى في المنصات الرئيسية قد تكون انتهت إلا أن هناك أقسام من المهرجان قد تستمر في تشغيل الموسيقى حتى وقت متأخر من الليل", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01772", "hyp": "جبت ليزا فمن المرجح إنه تمت إضافة الرمز ببساطة كاتسمية", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01775", "hyp": "أدى استخدام تسجيلات الفيديو إلى اكتشافات هامة في مجال تفسير التعبير الدقيقة للوجه وهي حركات للوجه تستمر لوضع أجزاء من الثانية الواحدة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01783", "hyp": "اشمل الظواهر المناخية الإقليمية والموسمية الشديدة العواصف الثلجية والجليدية والترابية", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01786", "hyp": "هزي باللورات متطابق مع تلك الموجودة في بل الحيوانات الأليفة المتأثرة عند مقارنتها بواسيطة التحليل الطيفي بالأشعة تحت الحمراء", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01795", "hyp": "ومنذ عام ألف تسعمية ثماني وثمانين توجب أن تكون صناديق الاقتراع شفافة بحيث يمكن للناخبين والمراقبين أن يتأكدوا من عدم وجود مغلفات في بداية التصويت وأنه لا يتم إضافة مغلفات إلا مغلفات الناخبين المسجلين والمصرح لهم حسب الأصول والمفوضين", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01797", "hyp": "يشارك الجميع في المجتمع ويستخدمون أنظمة المواصلات يشتكي الجميع من أنظمة المواصلات", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01815", "hyp": "اتعمل القنبلة الإنشطارية على أساس إنها تكمع اطاقة لتكون نواة مليئة بالبروتونات والميوتونات", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01816", "hyp": "لم يترك دوفل المتزوج وله فلدان بالغان انطباعا مثرا في ميلر التي كانت محور القصة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01821", "hyp": "يا دعم الترابط بين علم أمرض الدماغ وسلوك العلماء في أبحثهم", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01822", "hyp": "قعاد السلطان المغربي بناء المدينة باسم دارو البادية وأطلقت تجار الأسبان عليها اسم الدار البيضاء الذين أسسوا قواعد تجارية هناك", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01824", "hyp": "تحتوي هضبة الجيزة أو مدينة الجيزة الجنائيزية بودي المطى المصري على عدة أهرمات أكبرها الهرم الأكبر ومقابر صغيرة ومعابد وأبو الهول", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01839", "hyp": "تفكر في مسار التذلج على الجليد باعتباره مسارا ممثل للمشي لمصفات طويلة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01841", "hyp": "ولا شيء يمكن ريته غير السماء الصفية الجميلة فوق الجبال الكثيرة المحيطة لا يمكن مشاهدة أو سماع السوى القليل جدا من هذا العالم داخل الكهف", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01853", "hyp": "فقد ينكر في شيرة السيطرة على سيارته وأنهى السباء بعد وقت قصير من بدايته", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01856", "hyp": "وعترر فنلندا وجهة رائعة لركوب القوارب تحتوي أرض الألف بحيرة أيضا على الآلاف من الجزر في البحيرة وفي الأرخبيل الساحلي كليهما", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01857", "hyp": "وأضاف أنه مع ذلك لا ينبغي أن يجبروا على تحمل التزامات تتجاوز مرحلة نموهم ومسوليتهم وقدراتهم", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01880", "hyp": "ومن ثم كان القلم الرصاص صاديقا جيدا لكثير من الناس عندما ظهر", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01896", "hyp": "لدى هيئة الولايات المتحدة الأميركية للجنباز واللجنة الأولمبية الأميركية نفس الهدف وهو جعل رياضة الجنباز وغيرها آمنة قدر الإمكان للرياضيين لتحقيق أحلامهم في بيئة آمنة وإيجابية وقوية", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01899", "hyp": "كان محمد مهتما بشدة بالأمور التي تتجاوز هذه الحياة الدنيوية اعتد التردد على غار أصبح يعرف بحراء فوخات جبل النور للتأمل", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01904", "hyp": "وعلى الرغم من ذلك فنظرا لبطء قنوات التواصل تتأخر الأنماط في الغرب قدر ما يقرب خمسة وعشرين إلى ثلاتين سنة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01913", "hyp": "زائر النمر ليس كزائر الأسد كامل الصوت لكنه أقرى إل السياح بكلمات غاضبة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01916", "hyp": "تحتوي العديد من المخبوزات الألمانية على اللوز والبندق وجزء الأشجار الأخرى وغالبا ما يتم تناول الكعك الشعبي خصيصا مع فنجان من الأهوة القوية", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01919", "hyp": "سل كما تعد المدينة قاعدة لتسلف بوركانني راجونجو وبعد أرخص اسبل تتبع الغرلة الجبلية في إفريقيا", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01936", "hyp": "صبح بيدي بيقوله سأعود إلى تكساس لتقييم نتائج المتمر الحزبي لهذه الليلة وتحديد ما إذا كان هناك مسار لتقدمي في هذا السباق لكنه قال لاحقا إنه سيبقى في السباق وينافس في انتخابات كارولينا الجنوبية في واحدة وعشرين من كانون الثاني", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01938", "hyp": "انتبعت المستشفى بروتوكول مكافحة العدوى بما في ذلك فصل المريضة عن الآخرين لمنع انتقال العدوى المحتملة للآخرين", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01950", "hyp": "تقع مدينة سنتر الرومانتيكيةت الجمال الخلاب ناحية الشمال في مكان يسهل الوصول إليه وهي المدينة التي دعصيتها وسط الأجانب بعد سرد اللورد باين المظهر للوائعة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01956", "hyp": "يعم استخدام السفن للنكل البضائع الطريقة الأكثر فاعلية لنكل كميات كبيرة من الأشخاص والبضائع عبر المحيطات", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01970", "hyp": "لا نعرف على وجه اليقين لكن ربما كان لديه لسان متشحب شمل النظام الغذائي السلاحف والأسماك الكبيرة والمزاصر الأخرى وربما كان من آكل اللحوم", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01976", "hyp": "أدى ضاربا الكرى المتمركزين في الوسط ساشين تندولكر وراهولد رافيد جيدا وأقام شراكة أكسبة للفريق مئة نقطة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01980", "hyp": "للأسف دراسة حركة السير صعبة لأنه لمكن توقع سلوك السائب راقين نيئة في النئة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01983", "hyp": "أصل كلمة حضارة من اللاتينية سيفلس والتي تعني مدني والتي تتعلق باللاتينية سيرس وتعني مواطن وسيرتس تعني مدينة أو دولة المدينة وهذا أيضا يحدد بطريق الكتلة المجتمعية", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01993", "hyp": "تشكلت في المحيط الأطلسي اليوم عاشر عاصفة موسماة لموسم الاعاصير الأطلسية العاصفة شبه الاستوائية ج", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "flr01994", "hyp": "غني عن البيان ان معرفتك بلغة الرامنسية ستسهل عليك تعلم اللغة البرتغالية", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0004", "hyp": "وبعدين في اسئلة كتيربة مافيش ياقين يخصها اسئلة متعلقة مثلا برابع ربنا بالروح بالنت", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0009", "hyp": "ف حتة كده في التاريخ حصل فيها نوع من أنواع المنهجة للحكاية دي أوائل الفلاسفة الإغري اللي بدأ عندهم حضرة الغرب الناس قول", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0011", "hyp": "وعملوا كمرسوم خط كده واضح في الفلاسفة دول ما قبل سقراط وما بعد سقراط", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0015", "hyp": "عادي وكان يتبسط منه يحس إن هو تلميذه برضه حاجات كده", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0018", "hyp": "مش لسقراط اللي كانوا بيقولوا عنه إنه شكله وحش بس حد الذكاء سريع البديهة وعنده كرزما شخصية مرعبة قاعد يتمشى في شوارع آتينا", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0021", "hyp": "لأن أنت مستعمل يقين عشان تثبت بيها حاجة ما فيش يقين يخصها وهو ده الل سكرات عمل الآتينا وعملوا لحضارة البشرية إنه خل أتينا تفكر", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0036", "hyp": "لا صحيح البواب بيلعب دور مهم جدا في حياة البنت المصرية وهو ملوش علاقة ببالعيلة خليا مش مش منهم ها", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0044", "hyp": "لا لما نلاقي مثلا مشكلة زي خيتان الإناس الموضوع ده عند ملايين ملايين المصريين عبارة عن يقين لازم البنت تختن", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0051", "hyp": "عالم يقولن على فكرة غلط لا مش حنفع طب شيخ مش حنفع برضه طب العم ده لا مش حنفع", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0058", "hyp": "ماعيا بنتين عاملين زي القطط عينيهم خضرة هم ما بيخربشوا بس النهارده الحلقة بتتكلم عل الصراحة بس أنا من رأيي", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0063", "hyp": "تعليمي في مشاهد معايا أكيد لما يبقى اتنين ممثلين كويسين بيعلوا بعض اكيد طبعا", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0067", "hyp": "راحت أسبوعين ويتعرض على أخصائي علاج طبيعي أنا ربطت د الوقتي", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0069", "hyp": "وفين بيومي فاد يعني طول الوقتي ب حاسه إن إنت اللي بتقول الكلام ده في المشهد كده ماعرفش بقى فسرلي أو حطلي كده الخط الفصل", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0072", "hyp": "حتجاوب لحضرتك بسإنتو جايبين صور والله معندي ماعرفش جايبينها منين ده في خيانة حصلت من الليل دفعة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0082", "hyp": "أنا مع إن إحنا لو ما جبناش أي حاجة بتتباع بره نعملها في البيت", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0088", "hyp": "المهم جدا إن أنا يكون في عزل ما بين الورق الفوي الواللحمة نفسها وأي حاجة أكل نفسه", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0099", "hyp": "وعندي ثلاثة أو اتنين جبنة مثلثات والثلاث معالق من الزيت خلاص وتلاث معالق من الشوفان الناعم ومعلقة من الدقيق هأنزل هنا بالزيت", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0105", "hyp": "المية اللي عندي مهم جدا يعني أنا مش هأضيف دلوقتي خلاص بس أنتو لما تيجو تصلقوه في البيت هتعملوا إيه", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0115", "hyp": "يعرفوا يركزوا كويس ويجيب نور حلوة وما يتلعوش عنينا  أول نص الحلقة من الصين أول نص حيبقى عموما عن الفطار", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0117", "hyp": "أول حاجة إحنا شايفين أها مجموعة كبيرة جدا تشكيلة كيبة كبيرة من الحاجات اللي محطوطة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0122", "hyp": "دهمش حلو احنا عايزيني قمحية كاملة مش الدقيق الفاخر البيض اللي جوة تقمحيا", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0123", "hyp": "اليدوبك ده وعليه رد الل إحنا عايزين سبع طبقات كلها اللي هي القمحاية كاملة فناقرة كويس جدا لما نشتري", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0134", "hyp": "يا إما بناخد النوع اللي هو بيبقى مفروم يا إما بناخد النوع اللي هو بيبقى المدخن اللي هو بيبقى", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0139", "hyp": "ياكلوها في أول مثلا فسحة ما تقعدش كتير طيب في إيه كمان إحنا عندنا أهول اللبنة مش هنستكفي بس", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0161", "hyp": "نخلي بنا مانيه بقى نخلي بلنا من العلب اللي ب نشتريها العلة بق لازم تكون حطيتها فين أها", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0195", "hyp": "يعني حاجة كأنها شوية زبدة يعني ما نحططين طبعا ما نقضرش إن أكلها وللكوليسترالعالي جدا لأن دسم الدهون المشبعة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0201", "hyp": "وبحط بقى الجبنة بقى روح يا دوبك ما دخلها جواها حتقولوا لي طب بالجبنة كده ده بقت خلاص بقت شعر ب جبنة لا", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0214", "hyp": "قلا بسمححنا عملنا كده هما تقلبتين نزلنا السمنا منها والدسم وخلاص", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0215", "hyp": "أنا خلي بننا ما مقعدش نضغط عليها لو ضغطنا عليها هنلاقي فجأة اللي برضه", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0234", "hyp": "وجرموا الضزار اللي بتبقى شرايح إحنا ما عندناش جبن الموتزار اللا أو ما بقلاقيهاش بصراحة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0257", "hyp": "ان مهم بعد شوية لقيت ان فعلا مستحيل انك تقاوم انتو لا يمكن تتخيلوا كمية مفاردات الموت", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0265", "hyp": "أوضي رغبتي شو ماش عايز أموت الموتة التانية أنا أموت الموتة الأو لآنية ماليش فيها ي  الموتة التانية هقعد طول الوقت أقاومها", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0278", "hyp": "إن انا ما عرفش أكلم الناس اللي عندها تلاته وعشرين أنا مت خلاص يعني لو أنا مش قادر أتخطس سبعه ورب أنزل من السبعة وأربعين", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0290", "hyp": "وما وما تفتكروش إن أنا بقالهولكم على أساس إن أنا ناجح في إن أنا عيش أنا مش عارف أنا هقعد أحاول", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0292", "hyp": "يعني أنا بقولها وكأنها نظرية عشان يمكي الفكرة دي تخليه يقعد يحاول المهم", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0324", "hyp": "ليه لإنه يا إما إن ظروف العمل مش كاف ش مش مرحاهم لما هي كويسة ولا أدوار وظيفية واضحة بالنسبة لهم", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0325", "hyp": "يا إما إن هم عايزين يشتغلوا وظروف العمل ممكن تبقى كويسة أحيانا بس مش عارفين يتعاملوا مع التحديات اليومية اللي بيقبلوها مع الأطفال", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0347", "hyp": "يعني قضية الآتام قضية مستهلكة جدا في بلدنا وإحنا تعوضنا إن إحنا نعلج القضية دي بشكل", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0348", "hyp": "آ خلاص إحنا مرتح له أول ما تقول أيتام بفاتين وأكلة ولاعب وإيه حفلات ويوم يتيم", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0352", "hyp": "يبقى عندنا حاجتين عندنا حاجات تمكن دور الأيتام إنها طبق المعايير دي", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0359", "hyp": "كل ما له علاقة بموضوع عصر القمر اليوم أم ناضفنا الكريم لأستاذ الدكتور", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0363", "hyp": "في تجارب تلاند وتجارب في فتنام إن هم قالوا إن لو الطفل هشرب", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0400", "hyp": "لايف كلينينج برنامج بنناقش فيه كل ما يهم الأسرة المصرية والمجتمع المصري من مشاكل طبية واجتماعية ونفسية وبدنية", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0408", "hyp": "من حركة نشاط زائد فئاه في حياتهم عموما ونفس الوقت بيا ممكن يعانوا من إلة الانتباه", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0426", "hyp": "تمام اندفاعية الدفاعية في التصرفات أي يسيب إيدمامته ويجري في الشارع فجأة قدام عربية", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0428", "hyp": "إن الطفل دوت فترة تركيزه في المخ نتيجة طبعا خلل كيميائي في المخ", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0435", "hyp": "فدايما قضرته على عمل الشرق أكثر من عمل الخير يعني لو شاف حد بيصلي وحد لا قدر الله بيسرق", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0445", "hyp": "بس الحقيقة إن ده مش قوى لتنطيط ولعب الحقيقة إن ده مرض اسمه فرط الحركة وتشتت الانتباه", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0474", "hyp": "وهبقاله إن هو يعمل إيه يعلب ساب المدر ساب المذاكرة وقام خد العجلة بتاعته جري وبعد ما هيجري هيروح", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0481", "hyp": "في كسور في جروح زي ما قلنا في دايما كارثة موجودة جوة البيت الأب دايما حاجاته مرمية", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0506", "hyp": "فيالافتتاح ده وكان احد الملامح هي فكره البساطه اللي ماعادتش موجوده ليه", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0520", "hyp": "هي أول مرة طبعا إن هي الفكرة دي في مصر إن التريكو كمان بالذات يدخل على العبات ممكن الكروشية بتلاقي وردات ممكن في أي عبيات تانية", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0527", "hyp": "نعمة الجمال بتبعث في روحنا وفي حياتنا التفال والطاقة الإيجابية وحب الحياة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0537", "hyp": "أو قم طريقة بسيطة لكل بنت ازاي تهتم بجمالها بجمال جلدها وجمال بشرتها بشكل يومي", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0550", "hyp": "مشاهدينا الكرام مشاهدي شاشة الصحة والجمال في كل مكان طب مسائكم إينما كنت وإهلا ومرحبا بكم معقول لحلقات هذا البرنامج", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0551", "hyp": "والذي يحمل اسم الرشاقة وإلى جمال فهو اطلال جريدا تأتيكم عبر هذائي الشاشة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0566", "hyp": "خلاص تبعتي بدأت المشكلة تبدأ تظهر إن هو للقو إن إن السبب الرئيسي هو ناقص الكالسيوم في الدم", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0571", "hyp": "بقى تلع مع حضرتكو مشاهدينا صوت الناس وزي ما حضراتكو عارفين النهارده السبت بقيت جدد لقاع حضراتكو مع", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0581", "hyp": "علشان تراجع الأرقام لأن إحنا بنشتغل أبل المواليد بنطرح االالمواليد والوفيات وبنتجمع على الموجود", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0598", "hyp": "بالتحاون مع شركة مصرية وبيحسبوا لنا الحزبة دي كل فترة وصلت الألفية للستين في المية ألفين وتمانية", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0606", "hyp": "قبل الثورة كان الدعم بيطلع مثلا في سنتمة السنين لما يبدوا يلاحظو معدل ن وريد عالي يبدأ الدعم يكون موجود وبعد فترة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0607", "hyp": "الدنيا تهدى والبرنامج ما يلاقيش الدعم المطلوب ل الفترة اللي فاتت", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0633", "hyp": "قالوا يتكلمنا على إن الإنتاج في مصر في الدراما بيدور على المواضيع اللي ممكن تكون", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0673", "hyp": "اليوم الاثنين غادر فضيلة الدكتور أحمد الطيب شيخ الجامع الأزهر آدو إلى دولة الإمارات العربية المتحدة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0711", "hyp": "يعني أما كنا بننتج حوالي خمسين أو ستين فيلم مش كلهم أكويسين ما فيهم كانت أفلام خفيفة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0737", "hyp": "عد فيها عدد من السنين للحد الإعدادية في الإعدادية انتقلنا إلى سوريا الصورة دي", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0739", "hyp": "لأن هناك كانوا بدون ديوان المتنبي والبحتري وحاجات كده نساكر فيها وحب المشرحات والقدود الحلبية", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0751", "hyp": "من طلبة في الأرجنتين والمكسيك والبرازيل ابتديت أحس إيه ده أنا ممكن التأثير بتاعي يتعدى المنطقة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0762", "hyp": "طيب أهلا بحضراتكم مرة تانية أنا مش عاوز أطيل في المقدمة ولكن زي ما كانت بقولكم في أول احلقة إحنا في عندنا مشروع حام جدا وكبير جدا اسمه مدينة الزويل", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0781", "hyp": "ش طبيعة البية اللي حنا حايشين فيها أيضا أنها تكون من مواد رخيصة نستطيع إن إحنا", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0782", "hyp": "نستحدثها و ننتجها من البيئه المصريه هنا ماتقدرش ان انت تقول انا هعتمد فقط في تخريج هذا المهندس على تخصص فقط", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0791", "hyp": "لك مجموعة المعاهد البحثية دي مجموعة تحت كل معهد بحثي في مجموعة من المراكز البحثية", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0792", "hyp": "يعني عندنا مثلا معحد البنك الأهلي لعلوم اللنانو تكنولوجي حدجد تحته مركز النانو تكنولوجي مركز علوم المواد", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0799", "hyp": "آليات التنفيذ آليات التطبيق آليات تقييم النتائج وفي الآخر لما تعمل تقييم للنتائج ترجع تانية تر", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0801", "hyp": "فناي تنظيم الموارد أه مرة تانية حاجة تانية أنا حابب أقولها هنا إن إحنا عندنا الجامعة والمعاهد البحثية", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0803", "hyp": "ويهمني برضه إن الباحث أو البحث العلمي اللي يطلع من المعاهد البحثية يكون على أعلى مستوى عالمي", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0808", "hyp": "المعرفة اللي وصلها هذا العلم أو ذاك العلم ده بيحقق غير إن هو بيخلي الطالب على أحدث أو على حافة المعرفة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0817", "hyp": "بشكل يكون متقدم جدا فالطالب اللي طالع من المدرسة التانوية دي يقدر إنهو يلتحب بجامعة العلوم والتكنولوجياإي ف", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0821", "hyp": "آشكرا يا فندم والحقيقة تعزي الشخصية لأولا لأسرة العالم الجليل دكتور زويل", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0823", "hyp": "مصاب الدكتور زويل مصاب العلم والإنسانية بشكل عام", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0837", "hyp": "ومحب أكتر لمدينه زويل لأنها تعتبر محط اماله أحلام كتير جدا من الشباب إن شاء الله تكون محل تحقيق", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0843", "hyp": "أرحمة الله عليها أولا هو كان حتى آخر أيامه هو على المستوى الإنساني والشخص إنسان ناشيط جدا", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0863", "hyp": "وبناء على كده بيبقى في حساب وحساب قه ليس هين لأن إحنا الحقيقة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0879", "hyp": "عام لف تسعمئة ستة وأربعين انطقل وهو بعمر الأربع سنوات إلى مدينة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0893", "hyp": "بحث إن هي فعلا تدي االرسالة بتاعة البحث العلمي لحد ما يوصل للصنع", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0896", "hyp": "من دول على الطلبة بغض النظر خالص عن حالتهم الاقتصادية أو قدرتهم على آق تمويل العملية التعليمية", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0899", "hyp": "اللي هي بطرع ال الطلبة الموهوبين والمتفوقين حتى من القبل الثانوية العامة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0900", "hyp": "لكن مرتبطة ديت عايزين نربطها بالمراكز الأو بالمدارس الأخرى في جميع المحافظات", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0903", "hyp": "آه ولما سفرت على أمريكا عمالت الدكتوراه في علوم أمراض المناعة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0904", "hyp": "وبعدين عملت الزمالة بعد كده وكان تخصصي في الأبحاث الآه نقل الزور عن النخاع العظمي", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0926", "hyp": "فالمشكلة دلوقتي ان احنا ازاي نوقف المراكز التعليمية دي مش نوقفها إن احنا بنقفلها لا هي هتقفل لوحدها", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0934", "hyp": "بى فرياضتهم هي رياضة السباحة بالزعانف وهي تندرج تحت العص", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0973", "hyp": "أما تكون عندي رغبة في حل وعندي إرادة إن أنا أعمل كأعمل ده وبالتالي لازم الموضوع يعني لازم نتحط الأطراف كلها سوا وتتحط قواعد", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0993", "hyp": "بماحنا في بلد وعمالين نقول بنشجع الشباب وكذا وكذا وكذا فحبيت إن هو يكون معانا النهاردة يعرض القصة بتاعته", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab0999", "hyp": "لا فأح حب رتبلك المواضيع بالضبط يعني من بعد بطولة العالم إيه اللي حصل أنا من بعد بطولة العالم", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab1001", "hyp": "مع العلم إن المسول عن المنح في الأكاديمية البحرية هو أخو رئيس الاتحاد بتاع السباحة بالزعانف اللي أنا بلعب معاه", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab1002", "hyp": "سواء مدربين أو سواء أوولياء أمور أو سواء أيا كان هو يعني زي الكيئنج", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab1005", "hyp": "بأجع للسباحة طب ليه أنا بتمر عشر ساعات كل يوم في البارد في الشتا في البحر طيب ليه أتمرا", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab1016", "hyp": "بس كده يعني هي خلاص كانت مقتنعة إن أنا واحدة هاخد خ هاخد الكاس وهاخد هاخد الخمس ميداليات كلهم دهب في السباحة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "hab1020", "hyp": "أوك طيب إحنا مش هنخلص معاك كلام بس هنتكلم معاك أكتر بس إحنا محتاجين نشوف فاصل ونرجع نتعرف عليك أكتر وأكتر وعن بقى البطولات", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_01", "hyp": "الخصمة على الموبايلات قاشان بس مش مستهلة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_02", "hyp": "نسبة النجاح في المادة دي اتناشر فيقصصورمص في المية بس يا جدعان", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_03", "hyp": "البطرية فاضل فيها سبعة في المية والشاحن مش معايا", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_04", "hyp": "اتبقى طلع الطبق ع العوش المناقة على بيانات الاختبار", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_05", "hyp": "التضخم وصل خمسة وحشرين في المية السنة دي والأسعار نار", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_06", "hyp": "الشق اتبعد وقفل  خمسين ألف جنيه في التجمع", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_07", "hyp": "عندي بس اجتماعات النهارده ورا بعض", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_08", "hyp": "الفيديو جاب خمس عشهر ألف مشاهدة في يوم واحد", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_09", "hyp": "ميون", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_10", "hyp": "اشتريت تقق كيلوطة مطم بثلاتين جنيه", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_11", "hyp": "الكتاب ده بابيقمين صفحة ومطلوب نخلاصه في أسبوع", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_12", "hyp": "الشركة عملت أربحة للف السنة اللي فاتت", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_13", "hyp": "خاض المركز التلاتة على الجمهورية في السنوية", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_14", "hyp": "أنا ساكن في الدور المنين والأساسير عطلان", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_15", "hyp": "دع المرة اللي ت يتأخر فيها الأسبوع ده", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_16", "hyp": "آ إحنا في القرن الواحد العشرين نولس بيطلب وراء مخطوب", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_17", "hyp": "الامتحان يوم خمسعشر ثلاثة ألفين ستة وعشرين ساعة تسعة الصبح", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_18", "hyp": "الفرح يمميش معرق إن شاء الله", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_19", "hyp": "انا ماولود سنتان ماي يعني أصغر منك", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_20", "hyp": "آخر ميعاد للتقديم عشر فمتطخر", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_21", "hyp": "الوقت يخلص الفين ستة وعشرين ثمشرا احنا تلاتين لازم نجدده", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_22", "hyp": "الميتنج الساعة نص العصر لا تتأخرش", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_23", "hyp": "هوصل البيت وم أوصر وم قول لصتة مساء", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_24", "hyp": "القطر بيحرك سبعة خمسة وأربعين الصبح من محطة مصرع", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_25", "hyp": "سحيني اثنين صاجرة عشان ألحق الطيارة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_26", "hyp": "اللي حضرا من حدشر اع في المدرج الكبير", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_27", "hyp": "فاتورة الكهرباء جت أربعة من خمسين جي مش كاي ف رنضح", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_28", "hyp": "الموبايل ده سعره إيجي بي إتنانتاشر إسمي قاسر الديساإي في العط", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_29", "hyp": "حولت لك رس دني على فضفونكاش", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_30", "hyp": "كل الطماطم بقى بسبعة وثلاثين نص رنيه", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_31", "hyp": "ط    م في الشهر ومش مكفي", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_32", "hyp": "خفنا منا على صير واحد أو اثناشر تراطبع خمسةة سبعة ثمانية بعد الظهر", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_33", "hyp": "رقم المندوب مخر", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_34", "hyp": "بعدحلي على الواتسبت صفقه حدش صفصط فاصفه صف", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_35", "hyp": "المساحة من البيت لي الشغل قال أبسكن كل يوم", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_36", "hyp": "زلت أربعة وأنا عندكج في شهر واحد بس", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_37", "hyp": "بقت النت مئة أربعين جيجي بايت في الشهر وبتخلص في أسبوعين", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_38", "hyp": "الحرارة بكرة تص بشراف القاهرة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_39", "hyp": "الأردر هيوصل خلال عشر خمستعشر دقيقة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "norm_40", "hyp": "الإجارة هناك ما بين أن عورين جنيه في الشهر", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_01", "hyp": "برح كان يوم طويل قوي صحيت متاخر عشان منبه مرنش والبس على السريع نسب الجريع مترو طبعا مترو كان زحم موت وفضلت واقف لحد محطه السادات وانا ماسك في عمود ومش عارف اتنفس وصلت شغل متاخر نص ساعه والمدير بصلي بص كده من غير ما يقول حاجه وده كان اوحشم وكز قعدت على مكتب لقيت عشرين  مستنين وكل واحد فيه م حاجه شكل بس الحمد لله اخر يوم الدنيا هدي وراح تعطت مع صحابي على اهو واتضحكنا لحد ما نسيت اليوم كله", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_02", "hyp": "كل الجمعة لازم نتجمع عن تيتا دي عادة من إحنا صغيرين ماما بتصحى بدري وتنزل تجيب الخضارة من السوق وخلتي بتيجي ومعاها الحمام لمحشي اللي ماحدش بيعرف يعملو زيها العلب يلعبو في الصلة ويعملوا دوشة وده قاعد قدام التلفزيون بيتفرج على الماتش وبيزعف الحكم كأنه سما وأول ما الأكل يجهز الكل بتلم على السفرة وكل واحد يحكيا صفي الأسبوع سعاد بنتخانق على حاجات تافها بس في الآخر بنضحك ونشرب الشايب النعناع ونقعد لحد بالليل بجد الأيام دي هي الي بتفضل في الذكاء", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_03", "hyp": "راجت الميكروباص من رمسيص رايح الهرم واول ما قعهدت السواق شغل مهرجانات بصوت عالي جدا الراجل لجنبي كان عمال يتكلم في التليفون ويزع مع مراته عشان نسيت تجيب العيش وفجاه واحده ست قالت للسواق على جنب يا قسطى وهو وقف في نص الطريق والعربيات اللي وراه عمالها تزمر لما جيت ادفع الأجره اكتشفت إن معايا ورق بميتين بس والسواق بيصل كاني عملت جريمه وقال ما فيش فك يا كابتن في الاخر واحد شاب طيب فكها لي ووصلت متاخر بس بصراحه كانت مشوريه حكي", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_04", "hyp": "أيم الامتحانات في الكلية دي حاجة كده مالهاش وص بنقعد في المكتبة من الصبح لحد ما يقفلوها علينا وكل شوية حد يقول يا جماعة في المنهج ده مش هيخلص أنا عن نفسي بذاكر على آخر لحظة دايما ويقولنفسي كل ترم إن هبدأ بدري وطبعا ولا مرة حصلت ليلة الامتحان بشر بثلاث كوبايات قهوة وأفضل صاحي لحد الفجر دخل اللجنة وأنا مش شايف قدامي بس الغريب إن في الآخر بعدي ومش عارف ازاي لحد دلوقتي أكيد دع أمي هولسب", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_05", "hyp": "من ساعه ما بقينا نشتغل من البيت وانا حاسس ان اليوم مالوش اول من اخر بص هافكح اللابتوب على طول من غير ما اغسل وشي حتى وافضل قاعد على نفس الكنبهى لحد بالليل امي كل شويه تدخل تقول لي انت لسه ما كلفش وانا اقولهحاضر يا ماما خمس دقايق والخمس دقايق دول بيبساعتين الميزه الوحيده اني مش بضيع واقته في المواصلات بس يب ان بقيت مش بشوف حد خالص ناوي من الشهر الجاي اروح اشتغل من كثير مره ولا اتنين في الاسبوع عشان احس إن لسه عايش", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_06", "hyp": "رمضان في مصر ليه طعم تاني خالصزنبالفانيس والزنالم وراح الأكل بطلع من كل بلكون قبل المغرب بساعه نا بحباللحظة اللي قبل الادام بخمس دقاق لما الشارع كله بق فاضي والكلنستني وبعد الفطار ننزل نللتراويح وبعدا د على أب لحد الصحور ومش ممكن انسى المسحراتي اللي كان بيعدي على ونادي على كل واحد باسمه وإحنا صغيرين كنا بنستناه في البلكونة حتى لو الدنيا تغيرت رمضان لسه هو ورمضان", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_07", "hyp": "خايط حرير عى حيط خليل خيط حرير على حيط خليل خيط حرير على حيط خليل", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_08", "hyp": "شت شربش عليه سخنة فشقها شريف وشادي وشادي شاف الشوربة وشربها", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_09", "hyp": "ما أتقشر القصف وقال لالقطة قومي من قدامي قبل ما القصف يع", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_10", "hyp": "لا لا اا مش كده خالص", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_11", "hyp": "أيو أيوه أيوة فاهم فاهم فاهم خلاص خنص خنص", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_12", "hyp": "عمر عمرو عمرة عالية في عين شمس وعمره ما عمر عمرة زيها", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_13", "hyp": "أيوة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_14", "hyp": "طبعا", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_15", "hyp": "مشي عن", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_16", "hyp": "مهر أبيض", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_17", "hyp": "إي", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_18", "hyp": "شفن", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_19", "hyp": "أنت بدهزر بجد تتكلم جد", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_20", "hyp": "يا سلام هو ده اللي أنت عملت طول اليوم", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_20__noisy_ref_10db", "hyp": "ا السلام المهودة اللي أنت عملته طول اليوم", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_21", "hyp": "ازاي يعني مش جاي إحنا متفيق من أسبوع", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_22", "hyp": "يا خبر أبيض العربية تسرقت", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_23", "hyp": "مين اللي خلصت طقتة اللي كانت في التلاجة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_23__cross_gender", "hyp": "مين اللي خلص الترتة اللي كانت في الثلاجة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_24", "hyp": "هونا كل مرة لازم أفكرك إيه إدا بقى", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_25", "hyp": "أنا كنت لسه هتكلمك والله بس التليفون فصل شحنة ومعرفتش أشحن وغير دلوقتي", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_26", "hyp": "بقولك إيه ما تيجي نغرب النهاردة بالليل ونتعشى بره بدل القاعدة دي", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_27", "hyp": "هو إنت تمش قلت ليه إمبارح إنك هتخلص الشغل ده الصبح فب إيه اللي حصل", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_28", "hyp": "الوقد ده من ساعة محدش شافو خالص ولا بيرد على حد", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_29", "hyp": "بيبقى عادي على الصيدلية وأنت راجع وهاتلي البنادول اللي بتاخدوا ماما", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_29__cross_gender", "hyp": "أبقى عدي على الصيدلية وأنت راجع وهتلي البرلندول اللي بتاخده ماما", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}
+{"id": "rob_30", "hyp": "يا عم سيبك منه ده طول عمره كده بيتكلم كتير ما بيعملش حاجة", "model": "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"}

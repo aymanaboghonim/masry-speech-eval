@@ -10,6 +10,8 @@
 #   - a watchdog stops the stage if the *Windows* free commit drops below MIN_COMMIT_MB
 #     (under WSL2, guest RAM + page cache + GPU allocations all count against host commit;
 #     exhausting it makes Windows restart the WSL VM);
+#   - below SOFT_COMMIT_MB the watchdog first evicts the page cache of our files (the usual
+#     culprit), and only stops the stage if that does not help;
 #   - before each GPU stage we wait (up to 30 min) while any other CUDA process is running.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -29,9 +31,14 @@ win_free_commit_mb() {
   [[ "$v" =~ ^[0-9]+$ ]] && echo "$v" || echo 999999
 }
 
+drop_cache() {  # evict page cache of files we own (no root); see scripts/drop_page_cache.py
+  python3 scripts/drop_page_cache.py >>"$LOG_DIR/drop_cache.log" 2>&1 || true
+}
+
 wait_commit() {  # GPU stages need ~6-7 GB of Windows commit while loading
   local need="${NEED_COMMIT_MB:-8500}" waited=0 c
   while true; do
+    drop_cache
     c=$(win_free_commit_mb)
     [ "$c" -ge "$need" ] && return 0
     [ "$waited" -ge 1800 ] && { say "Windows free commit ${c} MB < ${need} MB for 30 min; aborting"; return 1; }
@@ -55,6 +62,7 @@ wait_gpu_free() {
 capped() {  # capped <stage-name> <cmd...>
   local name=$1; shift
   local unit="masry-eval-$name-$$"
+  drop_cache
   say "START $name"
   systemd-run --user --scope -q --unit="$unit" -p MemoryMax="$MEM_MAX" -p MemorySwapMax=0 "$@" \
     >>"$LOG_DIR/$name.log" 2>&1 &
@@ -62,6 +70,9 @@ capped() {  # capped <stage-name> <cmd...>
   while kill -0 "$pid" 2>/dev/null; do
     sleep 20
     local c; c=$(win_free_commit_mb)
+    if [ "$c" -lt "${SOFT_COMMIT_MB:-5000}" ]; then  # first try evicting the page cache
+      drop_cache; sleep 3; c=$(win_free_commit_mb)
+    fi
     if [ "$c" -lt "$MIN_COMMIT_MB" ]; then
       say "WATCHDOG: Windows free commit ${c} MB < ${MIN_COMMIT_MB} MB; stopping $name"
       systemctl --user stop "$unit.scope" 2>/dev/null || kill "$pid"

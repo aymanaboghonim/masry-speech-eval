@@ -38,3 +38,5 @@ data/refs/
 results/gen/
 results/logs/
 .venv-eval/
+# Ground-truth audio extracted from public datasets (re-create with scripts/extract_gt.py)
+data/gt/

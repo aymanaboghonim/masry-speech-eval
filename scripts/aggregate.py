@@ -12,6 +12,7 @@ Writes:
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -31,12 +32,23 @@ from masry_eval.metrics import (
 GEN, SCORES, OUT = Path("results/gen"), Path("results/scores"), Path("results")
 MANIFEST = Path("data/testset/manifest.jsonl")
 HALLUCINATION_CER = 0.5
+# Normalization "pass": best-variant CER (Egyptian wav2vec2) <= 0.10. By design: about twice
+# the ASR's own CER on real Egyptian speech (ground truth ~0.05), so the item passes when the
+# number/date/unit was read as one of the accepted spoken forms up to ordinary ASR noise.
+# Sentence-level exact match is also reported but is ~0 for every system (any ASR slip fails
+# it); Whisper writes digits, so it cannot score spoken forms and is not used for this.
+NORM_PASS_CER = 0.10
 METRICS = [
     "cer_w2v",
     "wer_w2v",
     "cer_whisper",
     "wer_whisper",
+    "cer_w2v_uncapped",
+    "cer_whisper_uncapped",
+    "cer_w2v_ar_only",
+    "cer_whisper_ar_only",
     "norm_exact_w2v",
+    "norm_pass_w2v",
     "norm_exact_whisper",
     "en_recall_whisper",
     "sim",
@@ -46,7 +58,24 @@ METRICS = [
     "hallucination",
     "rtf",
 ]
-LOWER_IS_BETTER = {"cer_w2v", "wer_w2v", "cer_whisper", "wer_whisper", "hallucination", "rtf"}
+LOWER_IS_BETTER = {
+    "cer_w2v",
+    "wer_w2v",
+    "cer_whisper",
+    "wer_whisper",
+    "cer_w2v_uncapped",
+    "cer_whisper_uncapped",
+    "cer_w2v_ar_only",
+    "cer_whisper_ar_only",
+    "hallucination",
+    "rtf",
+}
+# Per-item error rates are capped at 1.0 for the headline means. A looping ASR hypothesis
+# (Whisper repeats a phrase on unintelligible audio) can give CER > 40 on one item and
+# would otherwise dominate a mean over 40 items; the uncapped values are kept as
+# *_uncapped columns, and "hallucination" counts the failures separately.
+CAP = 1.0
+_LATIN_WORD = re.compile(r"[A-Za-z][A-Za-z0-9.'&+-]*")
 
 
 def load_scores(scorer: str) -> dict[tuple[str, str], dict]:
@@ -57,6 +86,17 @@ def load_scores(scorer: str) -> dict[tuple[str, str], dict]:
                 r = json.loads(line)
                 d[(p.stem, r["id"])] = r
     return d
+
+
+def holm(p: pd.Series) -> pd.Series:
+    """Holm-Bonferroni adjusted p-values (NaN-aware)."""
+    out = pd.Series(np.nan, index=p.index)
+    v = p.dropna().sort_values()
+    m, running = len(v), 0.0
+    for i, (idx, pv) in enumerate(v.items()):
+        running = max(running, min(1.0, (m - i) * pv))
+        out[idx] = running
+    return out
 
 
 def group_of(it: dict) -> str:
@@ -104,6 +144,8 @@ def build_rows() -> pd.DataFrame:
             if it["source"] == "blind_normalization":
                 bv = best_variant(hyp, it["spoken"])
                 row[f"norm_exact_{tag}"] = float(bv["exact_match"])
+                if tag == "w2v":
+                    row["norm_pass_w2v"] = float(bv["best_cer"] <= NORM_PASS_CER)
                 row[f"cer_{tag}"] = bv["best_cer"]
                 ref = it["spoken"][bv["best_variant"]]
                 row[f"wer_{tag}"] = rate(wer(ref, hyp))
@@ -111,12 +153,22 @@ def build_rows() -> pd.DataFrame:
                 row[f"cer_{tag}"] = rate(cer(it["text"], hyp))
                 row[f"wer_{tag}"] = rate(wer(it["text"], hyp))
                 row[f"cer_{tag}_raw"] = rate(cer(it["text"], hyp, norm=False))
+            if it["source"] == "blind_codeswitch":
+                # Arabic-only CER: drop Latin-script words from the reference AND from the
+                # hypothesis, so English words (which the Egyptian wav2vec2 cannot spell, and
+                # Whisper in Arabic mode transliterates) do not dominate the error.
+                row[f"cer_{tag}_ar_only"] = min(
+                    CAP, rate(cer(_LATIN_WORD.sub(" ", it["text"]), _LATIN_WORD.sub(" ", hyp)))
+                )
+            row[f"cer_{tag}_uncapped"] = row[f"cer_{tag}"]
+            row[f"cer_{tag}"] = min(CAP, row[f"cer_{tag}"])
+            row[f"wer_{tag}"] = min(CAP, row[f"wer_{tag}"])
             if tag == "whisper":
                 found, total = english_token_recall(it["text"], hyp)
                 if total:
                     row["en_recall_whisper"] = found / total
         if "cer_w2v" in row:
-            row["hallucination"] = float(row["cer_w2v"] > HALLUCINATION_CER)
+            row["hallucination"] = float(row["cer_w2v_uncapped"] > HALLUCINATION_CER)
         if (system, iid) in sim:
             row["sim"] = sim[(system, iid)]["sim"]
         if (system, iid) in u22:
@@ -149,7 +201,13 @@ def main() -> None:
     df.to_csv(OUT / "per_item.csv", index=False)
     metrics = [m for m in METRICS + ["duration_outlier"] if m in df]
 
-    groups = {"all": df}
+    # "all" pools every item a system has (Habibi-TTS lacks the 6 cropped-reference items,
+    # ground truth exists only for Habibi/FLEURS). "common" restricts to items that every
+    # synthetic system produced, so its means are directly comparable across systems.
+    synth = df[df.system != "ground_truth"]
+    n_sys = synth.system.nunique()
+    common_ids = set(synth.groupby("id").system.nunique().loc[lambda c: c == n_sys].index)
+    groups = {"all": df, "common": df[df.id.isin(common_ids)]}
     for g, sub in df.groupby("group"):
         groups[g] = sub
     for blk in ("blind_robustness",):
@@ -204,6 +262,9 @@ def main() -> None:
                     }
                 )
     paired = pd.DataFrame(paired)
+    if len(paired):
+        # Holm-Bonferroni within each group (family = every metric x comparison in it).
+        paired["p_holm"] = paired.groupby("group")["wilcoxon_p"].transform(holm)
     paired.to_csv(OUT / "paired.csv", index=False)
     (OUT / "summary.json").write_text(
         json.dumps(
@@ -211,6 +272,8 @@ def main() -> None:
                 "n_rows": len(df),
                 "systems": sorted(df.system.unique()),
                 "hallucination_cer_threshold": HALLUCINATION_CER,
+                "norm_pass_cer": NORM_PASS_CER,
+                "n_common_items": len(common_ids),
             },
             indent=1,
         ),
