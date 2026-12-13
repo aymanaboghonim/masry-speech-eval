@@ -150,3 +150,13 @@ and audio metrics are reported with bootstrap confidence intervals.
   - Post-hoc: `common`, `common_clean`, the CER cap and the normalization pass threshold were
     added after the first look at the results (commit 6284e11 and later), as docs/review.md
     records.
+
+## Listening-test wording change (2026-12-13 17:08Z)
+
+The first rater found "أطبع كمصري" unclear. All on-screen questions and introductions were
+reworded into plainer everyday Egyptian. The CMOS question became "أنهي صوت طبيعي أكتر، كأنه
+واحد مصري بيتكلم بجد، وكلامه واضح؟".
+
+Response options, scales, item selection, order and the A/B sides did not change, and
+existing sessions were kept. **0 answers** had been given under the old wording: the first
+session existed, but none of its answers were saved yet.

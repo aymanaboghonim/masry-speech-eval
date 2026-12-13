@@ -67,3 +67,24 @@ uv run python scripts/export_listening.py # zip for more raters (needs only Pyth
   tell the systems apart by bandwidth.
 - The audio files in the exported bundle are named by system. Raters are asked not to open
   the folder.
+
+## Rater feedback during the test (follow-up checks, planned)
+
+The first rater (2026-12-13) made three observations while taking the test.
+
+1. **Some general clips do not sound very Egyptian.** The input text was checked: it is
+   undiacritized, like the model card's own samples, and VoxCPM has no G2P or diacritizer. So
+   vowelling and dialect come from the model itself. A planned ablation compares about 20
+   sentences given as plain text and as auto-diacritized text. Available diacritizers are
+   MSA-biased, so this may push the output toward MSA.
+2. **"Sometimes the start of a clip sounds different from the rest."** Planned automated onset
+   check, per system:
+   - compare the first 0.5–1 s against the rest of the clip (speaker-embedding similarity and
+     spectral statistics);
+   - detect leading noise, clicks, or leakage of the reference voice;
+   - test whether this relates to the "، " onset prefix the card recommends.
+3. **"Clip lengths differ between A and B."** Planned: duration-per-character distribution per
+   system, and outliers, extending the existing duration-outlier metric.
+
+Layout fix at 17:22Z: the 7-point scale is now on one row. Only the display changed; answers
+were not affected.

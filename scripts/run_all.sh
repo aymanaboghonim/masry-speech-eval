@@ -98,6 +98,12 @@ stage_latency()  { wait_gpu_free && HF_HUB_OFFLINE=1 capped latency uv run pytho
 stage_score()    { local s; for s in asr_w2v_egy asr_whisper sim utmos22 utmosv2 dnsmos; do
                      wait_gpu_free && capped "score_$s" "$EVAL_PY" scripts/score.py "$s" || return 1; done; }
 stage_aggregate(){ capped aggregate uv run python scripts/aggregate.py; }
+# Listening test section d: the rater's own voice (scripts/own_voice.py, docs/listening_test.md)
+OWN=(--jobs results/own_voice/jobs.jsonl --output-dir results/own_voice/gen)
+stage_ownvoice_vox()    { wait_gpu_free && HF_HUB_OFFLINE=1 capped own_voxcpm uv run python scripts/generate.py "${OWN[@]}"; }
+stage_ownvoice_habibi() { wait_gpu_free && HF_HUB_OFFLINE=1 capped own_habibi "$EVAL_PY" scripts/generate_habibi.py "${OWN[@]}"; }
+stage_ownvoice_plan()   { capped own_plan uv run python scripts/own_voice.py plan; }
+stage_ownvoice()        { stage_ownvoice_vox && stage_ownvoice_habibi && stage_ownvoice_plan; }
 
 STAGES=("${@:-testset generate}")
 for s in ${STAGES[@]}; do

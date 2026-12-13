@@ -27,6 +27,7 @@ from masry_eval import provenance
 from masry_eval.audio import wav_stats
 from masry_eval.config import GenerationSpec, ModelSpec
 from masry_eval.jobs import (
+    Job,
     atomic_write_json,
     atomic_write_wav,
     is_done,
@@ -72,6 +73,8 @@ def main() -> None:
     ap.add_argument("--config", default="configs/eval.yaml")
     ap.add_argument("--systems", nargs="+", default=list(SYSTEMS), choices=list(SYSTEMS))
     ap.add_argument("--limit", type=int, default=None, help="first N jobs only (debug)")
+    ap.add_argument("--jobs", help="JSONL of Job records to run instead of the test set")
+    ap.add_argument("--output-dir", help="override output_dir from the config")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
@@ -80,10 +83,14 @@ def main() -> None:
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
     spec = ModelSpec(**cfg["model"])
     gen = GenerationSpec(**cfg["generation"])
-    out_root = Path(cfg["output_dir"])
+    out_root = Path(args.output_dir or cfg["output_dir"])
     manifest = read_jsonl(cfg["manifest"])
     refs = read_jsonl(cfg["refs"])
-    jobs = plan_jobs(manifest, refs, cfg["seed"], Path(cfg["derived_refs_dir"]))
+    jobs = (
+        [Job(**d) for d in read_jsonl(args.jobs)]
+        if args.jobs
+        else plan_jobs(manifest, refs, cfg["seed"], Path(cfg["derived_refs_dir"]))
+    )
     if args.limit:
         jobs = jobs[: args.limit]
 

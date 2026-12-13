@@ -25,6 +25,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from masry_eval.jobs import (  # noqa: E402
+    Job,
     atomic_write_json,
     atomic_write_wav,
     is_done,
@@ -45,16 +46,22 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/eval.yaml")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--jobs", help="JSONL of Job records to run instead of the test set")
+    ap.add_argument("--output-dir", help="override output_dir from the config")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
-    out = Path(cfg["output_dir"]) / SYSTEM
-    jobs = plan_jobs(
-        read_jsonl(cfg["manifest"]),
-        read_jsonl(cfg["refs"]),
-        cfg["seed"],
-        Path(cfg["derived_refs_dir"]),
+    out = Path(args.output_dir or cfg["output_dir"]) / SYSTEM
+    jobs = (
+        [Job(**d) for d in read_jsonl(args.jobs)]
+        if args.jobs
+        else plan_jobs(
+            read_jsonl(cfg["manifest"]),
+            read_jsonl(cfg["refs"]),
+            cfg["seed"],
+            Path(cfg["derived_refs_dir"]),
+        )
     )
     man = {it["id"]: it for it in read_jsonl(cfg["manifest"])}
     if args.limit:
@@ -118,7 +125,7 @@ def main() -> None:
 
     for n, job in enumerate(todo, 1):
         rec = {"system": SYSTEM, **job.to_dict(), "generation": params}
-        it = man[job.id]
+        it = man.get(job.id, {})
         if it.get("ref_seconds") is not None:
             rec |= {"status": "skipped", "reason": "cropped reference has no transcript"}
             atomic_write_json(out / f"{job.id}.json", rec)

@@ -20,9 +20,11 @@
   .clip { flex:1 1 300px; border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
   .clip b { display:block; margin-bottom:6px; }
   audio { width:100%; }
-  .scale { display:flex; gap:6px; flex-wrap:wrap; margin:12px 0; }
   .scale label, .opts label { border:1px solid var(--line); border-radius:8px; padding:8px 10px; cursor:pointer;
          flex:1 1 auto; text-align:center; font-size:.92rem; background:#fff; }
+  .scale { display:flex; gap:4px; flex-wrap:nowrap; margin:12px 0; }
+  .scale label { flex:1 1 0; min-width:0; padding:8px 3px; font-size:.82rem; line-height:1.3; }
+  main { max-width: 880px; }
   .scale input, .opts input { display:none; }
   .scale input:checked + span, .opts input:checked + span { font-weight:700; color:var(--accent); }
   .scale label:has(input:checked), .opts label:has(input:checked) { border-color:var(--accent); background:#eef3ff; }
@@ -40,7 +42,7 @@
 <body>
 <main>
   <h1>اختبار استماع — كلام مصري</h1>
-  <div class="muted">الأصوات كلها متولّدة بالكمبيوتر، وأسماء الأنظمة مخفية. استخدم سماعات لو تقدر.</div>
+  <div class="muted">كل الأصوات دي معمولة بالكمبيوتر، ومش هتعرف أنهي موديل عمل أنهي صوت. لو معاك سماعات استخدمها.</div>
   <div id="app"></div>
 </main>
 <script>
@@ -49,13 +51,13 @@ let state = { rater: "", slug: "", trials: [], done: new Set(), i: 0 };
 
 const SECTIONS = {
   cmos: { title: "الجزء الأول: مقارنة بين تسجيلين",
-    intro: "هتسمع نفس الجملة بصوتين (أ) و(ب). قارن بينهم: أنهي واحد أطبع كمصري وأوضح في النطق؟ اسمع الاتنين للآخر قبل ما تختار. لو مش فارقين معاك اختار «زي بعض»." },
+    intro: "هتسمع نفس الجملة بصوتين: (أ) و(ب). اسمع الاتنين للآخر، وبعدين قول: أنهي صوت طبيعي أكتر، كأنه واحد مصري بيتكلم بجد، وكلامه واضح؟ لو مش لاقي فرق اختار «زي بعض»." },
   codeswitch: { title: "الجزء التاني: الكلام المخلوط عربي وإنجليزي",
-    intro: "هتسمع جملة فيها كلمات إنجليزي. قيّم نطق الكلمات الإنجليزي، وقد إيه الخلط بين العربي والإنجليزي طبيعي." },
+    intro: "هتسمع جملة فيها كلام إنجليزي وسط العربي. قول لنا: الكلمات الإنجليزي اتقالت صح؟ والجملة طالعة طبيعية زي ما الناس بتتكلم ولا لأ؟" },
   numbers: { title: "الجزء التالت: الأرقام والتواريخ",
-    intro: "هتشوف الجملة مكتوبة بالأرقام وتسمعها. هل كل رقم/تاريخ/وقت اتقري صح بالمصري؟ (أي طريقة قراية مقبولة طالما المعنى صح)" },
+    intro: "هتشوف الجملة مكتوبة وفيها أرقام، وتسمعها. كل رقم أو تاريخ أو ساعة اتقال صح؟ أي طريقة نُطق تمشي، المهم الرقم نفسه يبقى صح." },
   own_voice: { title: "الجزء الرابع: صوتك إنت",
-    intro: "الجمل دي اتولدت بتقليد صوتك من التسجيل اللي بعته. قيّم: قد إيه الصوت شبهك؟" },
+    intro: "الجمل دي الكمبيوتر عملها وهو بيقلّد صوتك من التسجيل اللي سجّلته. قول: الصوت شبه صوتك قد إيه؟" },
 };
 
 function esc(s) { return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
@@ -71,7 +73,7 @@ function startScreen(msg) {
   app.innerHTML = `<div class="card">
     <h2>قبل ما نبدأ</h2>
     <p>الاختبار حوالي ٣٠ دقيقة، وفيه ٣ أجزاء. إجاباتك بتتحفظ أول بأول، فلو قفلت الصفحة تقدر ترجع تكمّل بنفس الاسم.</p>
-    <p class="q">اسمك (أو أي اسم مستعار ثابت):</p>
+    <p class="q">اكتب اسمك (أو أي اسم، بس استخدم نفس الاسم لو رجعت تكمّل):</p>
     <input type="text" id="rater" autocomplete="off">
     <div class="row"><span class="err">${msg || ""}</span><button id="go">ابدأ</button></div></div>`;
   document.getElementById("go").onclick = async () => {
@@ -115,19 +117,19 @@ function render(t) {
       <audio controls preload="auto" data-k="${k}" src="/audio/${state.slug}/${tok}"></audio></div>`).join("");
   let qs = "";
   if (t.kind === "cmos") {
-    qs = `<div class="q">أنهي واحد أطبع كمصري وأوضح في النطق؟</div>` + radios("cmos", [
+    qs = `<div class="q">أنهي صوت طبيعي أكتر، كأنه واحد مصري بيتكلم بجد، وكلامه واضح؟</div>` + radios("cmos", [
       ["-3","(أ) أحسن بكتير"],["-2","(أ) أحسن"],["-1","(أ) أحسن شوية"],["0","زي بعض"],
       ["1","(ب) أحسن شوية"],["2","(ب) أحسن"],["3","(ب) أحسن بكتير"]]) +
-      `<div class="q">تعليق (اختياري)</div><textarea id="comment" rows="2"></textarea>`;
+      `<div class="q">عايز تقول حاجة؟ (مش لازم)</div><textarea id="comment" rows="2"></textarea>`;
   } else if (t.kind === "codeswitch") {
-    qs = `<div class="q">الكلمات الإنجليزي اتنطقت صح؟</div>` + radios("en", [
+    qs = `<div class="q">الكلمات الإنجليزي اتقالت صح؟</div>` + radios("en", [
       ["all","كلها صح"],["most","معظمها"],["few","قليل منها"],["none","ولا واحدة"]]) +
-      `<div class="q">الخلط بين العربي والإنجليزي طبيعي قد إيه؟</div>` + radios("mix", [
+      `<div class="q">الجملة طالعة طبيعية قد إيه، زي ما الناس بتتكلم عربي وإنجليزي مع بعض؟</div>` + radios("mix", [
       ["1","١ — مش طبيعي خالص"],["2","٢"],["3","٣"],["4","٤"],["5","٥ — طبيعي جدًا"]]);
   } else if (t.kind === "numbers") {
-    qs = `<div class="q">كل الأرقام/التواريخ/الأوقات اتقرت صح؟</div>` + radios("num", [
+    qs = `<div class="q">كل الأرقام والتواريخ والساعات اتقالت صح؟</div>` + radios("num", [
       ["yes","أيوه كلها"],["partly","جزء منها"],["no","لأ"]]) +
-      `<div class="q">لو فيه غلط، إيه اللي اتقرا غلط؟ (اختياري)</div><input type="text" id="what">`;
+      `<div class="q">لو فيه حاجة اتقالت غلط، إيه هي؟ (مش لازم)</div><input type="text" id="what">`;
   } else if (t.kind === "own_voice") {
     qs = `<div class="q">الصوت ده شبه صوتك قد إيه؟</div>` + radios("smos", [
       ["1","١ — مش شبهي خالص"],["2","٢"],["3","٣"],["4","٤"],["5","٥ — ده أنا"]]);

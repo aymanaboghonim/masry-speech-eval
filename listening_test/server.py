@@ -54,14 +54,22 @@ def audio_path(plan: dict, system: str, item: str) -> Path:
     raise FileNotFoundError(f"{system}/{item}")
 
 
-def new_session(rater: str) -> dict:
-    plan = load_plan()
-    seed = secrets.randbits(32)
-    rng = random.Random(seed)
+def _key(t: dict) -> tuple:
+    return (t["kind"], t["item"], tuple(sorted(t["systems"])), t.get("comparison"))
+
+
+def _add_trials(sess: dict, plan_trials: list[dict], rng: random.Random) -> int:
+    """Append plan trials missing from the session, section by section, at the END.
+
+    Existing trials keep their order, sides and tokens, so a section added later (own voice)
+    never reshuffles or loses answers already given.
+    """
+    have = {_key(t) for t in sess["trials"]}
     by_kind: dict[str, list[dict]] = {}
-    for t in plan["trials"]:
-        by_kind.setdefault(t["kind"], []).append(dict(t))
-    trials, tokens = [], {}
+    for t in plan_trials:
+        if _key(t) not in have:
+            by_kind.setdefault(t["kind"], []).append(dict(t))
+    n = 0
     for kind in SECTION_ORDER:
         block = by_kind.get(kind, [])
         rng.shuffle(block)
@@ -74,9 +82,19 @@ def new_session(rater: str) -> dict:
             t["tokens"] = []
             for s in systems:
                 tok = secrets.token_urlsafe(12)
-                tokens[tok] = [s, t["item"]]
+                sess["tokens"][tok] = [s, t["item"]]
                 t["tokens"].append(tok)
-            trials.append(t)
+            sess["trials"].append(t)
+            n += 1
+    return n
+
+
+def new_session(rater: str) -> dict:
+    plan = load_plan()
+    seed = secrets.randbits(32)
+    sess = {"trials": [], "tokens": {}}
+    _add_trials(sess, plan["trials"], random.Random(seed))
+    trials, tokens = sess["trials"], sess["tokens"]
     started = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
     return {
         "rater": rater,
@@ -93,9 +111,13 @@ def get_session(rater: str) -> dict:
     p = SESS / f"{slug(rater)}.json"
     with _lock:
         if p.exists():
-            return json.loads(p.read_text(encoding="utf-8"))
-        SESS.mkdir(parents=True, exist_ok=True)
-        s = new_session(rater)
+            s = json.loads(p.read_text(encoding="utf-8"))
+            rng = random.Random(s["seed"] + len(s["trials"]))
+            if not _add_trials(s, load_plan()["trials"], rng):
+                return s
+        else:
+            SESS.mkdir(parents=True, exist_ok=True)
+            s = new_session(rater)
         tmp = p.with_suffix(".tmp")
         tmp.write_text(json.dumps(s, ensure_ascii=False), encoding="utf-8")
         tmp.replace(p)
