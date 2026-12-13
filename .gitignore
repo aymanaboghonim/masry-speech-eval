@@ -60,3 +60,4 @@ data/testset/review_v2.json
 # Portable listening test answers (personal data)
 results/listening_portable/
 listening_portable/answers/
+listening_test/plan_own_voice.json
