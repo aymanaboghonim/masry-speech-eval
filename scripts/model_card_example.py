@@ -53,7 +53,7 @@ with ctx:
     )
 
 # 3. Synthesize Speech (prepend "، " as a soft onset buffer for clean speech start)
-text = "، تخيل لو صحيت الصبح ولقيت العالم كله ساكت تماماً، مفيش صوت عربيات، ولا دوشة في الشارع، كأن الزمن وقف فجأة وكل الناس اختفوا."
+text = "، تخيل لو صحيت الصبح ولقيت العالم كله ساكت تماماً، مفيش صوت عربيات، ولا دوشة في الشارع، كأن الزمن وقف فجأة وكل الناس اختفوا."  # noqa: E501  (verbatim from the card)
 
 audio_waveform = model.generate(
     text=text,
