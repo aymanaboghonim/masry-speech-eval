@@ -46,7 +46,7 @@ def load(paths: list[str]) -> list[dict]:
             for line in raw.splitlines():
                 line = "".join(line.split())
                 if line:
-                    subs.append(json.loads(base64.b64decode(line).decode("utf-8")))
+                    subs.append(json.loads(base64.b64decode(line + "=" * (-len(line) % 4)).decode("utf-8")))
         else:
             d = json.loads(raw)
             subs += d if isinstance(d, list) else [d]
