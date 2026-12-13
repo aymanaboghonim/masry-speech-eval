@@ -45,3 +45,6 @@ results/listening/audio/
 results/listening/audio_own_voice/
 results/listening/sessions/
 results/listening_test_bundle.zip
+# Own-voice clones of a rater (personal voice data; never commit)
+results/own_voice/
+data/refs/own/
