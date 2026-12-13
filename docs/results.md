@@ -246,7 +246,12 @@ atomic, so this does not affect the results.
 
 `scripts/power_masry_vs_base.py` answers two questions.
 
-**Pooled clean set.** This combines the clean Egyptian items already generated: v2 everyday
+> **Pre-specified result:** on the v2 everyday set (n = 50), Masry vs base is **not
+> significant after Holm** (p_holm 0.06–0.19), although every metric points the same way.
+> The pooled analysis below is **post-hoc**: the pool was chosen *after* the everyday-set
+> result was seen. Treat it as supporting evidence, not as a confirmatory test.
+
+**Pooled clean set (post-hoc).** This combines the clean Egyptian items already generated: v2 everyday
 (50), v1 blind robustness (30) and v1 Habibi EGY items without text flags (55), so n = 135.
 FLEURS is excluded because it is MSA, and code-switch is excluded because its ASR references
 are not usable. **On this set Masry vs base is significant on all five metrics after Holm**
