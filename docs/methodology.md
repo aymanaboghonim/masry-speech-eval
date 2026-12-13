@@ -17,10 +17,10 @@ The handwritten sentences were **not** written by the agent running the evaluati
 written by a separate agent whose prompt asked only for natural Egyptian Arabic sentences in
 four groups. It had no information about the model under test, the evaluation, or the
 metrics. The evaluation agent may not edit their wording.
-Date: 2026-12-13. Prompt summary (as reported by the coordinating session; the exact
-prompt text is not stored in this repo): natural Egyptian Arabic sentences in four groups
-(code-switching, numbers/normalization with acceptable spoken variants, robustness, plus the
-groups' own sub-types), with no context about the model or the evaluation.
+Date: 2026-12-13. The exact prompt is recorded verbatim in
+[blind_set_prompt.md](blind_set_prompt.md). The agent was a fresh general-purpose agent with no
+conversation context. The examples in the prompt (e.g. ٣.٥٪) were chosen by the evaluator to
+define coverage, not wording. The agent produced the YAML in one pass, with no edits.
 
 The robustness *conditions* (2–4 s references, references with noise at 10 dB SNR,
 cross-gender references) are defined by the harness in `configs/testset.yaml`
