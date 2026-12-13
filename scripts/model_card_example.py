@@ -5,7 +5,7 @@ Purpose: setup audit (docs/setup_audit.md). Deviations are marked ``# AUDIT:``.
 Usage:
     uv run python scripts/model_card_example.py [--low-memory]
 
-``--low-memory`` wraps model construction in masry_eval.loading.low_memory_init. Without it
+``--low-memory`` routes loading through masry_eval.lowmem.patched_from_local. Without it
 the upstream loader needs ~13-14 GB of host RAM (audit finding #1).
 """
 
@@ -40,9 +40,9 @@ lora_cfg = LoRAConfig(**lora_cfg_dict.get("lora_config", lora_cfg_dict))
 # 2. Load Model
 ctx = contextlib.nullcontext()
 if args.low_memory:
-    from masry_eval.loading import low_memory_init
+    from masry_eval.lowmem import patched_from_local
 
-    ctx = low_memory_init("cuda")
+    ctx = patched_from_local()
 with ctx:
     model = VoxCPM.from_pretrained(
         hf_model_id=base_model_path,

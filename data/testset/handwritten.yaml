@@ -1,0 +1,122 @@
+# Handwritten evaluation sentences (phase B).
+# STATUS: draft by the evaluation harness, PENDING NATIVE REVIEW by Ayman.
+# Do not use for reported numbers until `reviewed: true`.
+reviewed: false
+version: 0.1
+
+codeswitch:   # Egyptian Arabic with English terms in Latin script; en_tokens = expected English words
+  - {id: cs01, text: "هنعمل Train للـ Model ونجهز الـ Pipeline ونطلع على الـ Production", en_tokens: [Train, Model, Pipeline, Production]}
+  - {id: cs02, text: "ابعتلي الـ Link بتاع الـ Meeting على الـ Email لو سمحت", en_tokens: [Link, Meeting, Email]}
+  - {id: cs03, text: "الـ Server وقع تاني امبارح بالليل وعملنا Restart مرتين", en_tokens: [Server, Restart]}
+  - {id: cs04, text: "محتاجين نعمل Review للـ Code قبل ما نعمل Merge على الـ Main", en_tokens: [Review, Code, Merge, Main]}
+  - {id: cs05, text: "الـ Dashboard بتاعتنا بتوضح الـ Revenue والـ Churn كل أسبوع", en_tokens: [Dashboard, Revenue, Churn]}
+  - {id: cs06, text: "عندي Deadline بكرة الصبح ولسه مخلصتش الـ Slides", en_tokens: [Deadline, Slides]}
+  - {id: cs07, text: "الـ Latency عالية أوي فلازم نعمل Caching للـ Requests", en_tokens: [Latency, Caching, Requests]}
+  - {id: cs08, text: "الـ Customer اشتكى إن الـ App بيعمل Crash لما يفتح الـ Camera", en_tokens: [Customer, App, Crash, Camera]}
+  - {id: cs09, text: "خلينا نعمل Call سريعة ونتفق على الـ Scope قبل الـ Sprint", en_tokens: [Call, Scope, Sprint]}
+  - {id: cs10, text: "الـ Accuracy بتاعة الموديل نزلت بعد الـ Fine-tuning", en_tokens: [Accuracy, Fine-tuning]}
+  - {id: cs11, text: "حط الـ API Key في الـ Environment Variables مش في الـ Code", en_tokens: [API, Key, Environment, Variables, Code]}
+  - {id: cs12, text: "الـ Marketing Team عايزين Campaign جديدة على Instagram وTikTok", en_tokens: [Marketing, Team, Campaign, Instagram, TikTok]}
+  - {id: cs13, text: "الـ Invoice اتبعتت للـ Client بس لسه مفيش Payment", en_tokens: [Invoice, Client, Payment]}
+  - {id: cs14, text: "إحنا بنستخدم Docker وKubernetes في الـ Deployment", en_tokens: [Docker, Kubernetes, Deployment]}
+  - {id: cs15, text: "الـ Feedback من الـ Users كان Positive جدًا الأسبوع ده", en_tokens: [Feedback, Users, Positive]}
+  - {id: cs16, text: "لازم نعمل Backup للـ Database قبل الـ Migration", en_tokens: [Backup, Database, Migration]}
+  - {id: cs17, text: "الـ Interview بكرة الساعة عشرة على Zoom", en_tokens: [Interview, Zoom]}
+  - {id: cs18, text: "الـ Budget مش هيكفي لو زودنا الـ GPUs", en_tokens: [Budget, GPUs]}
+  - {id: cs19, text: "عمل Upload للـ Dataset على Hugging Face وعمل Share للـ Link", en_tokens: [Upload, Dataset, Hugging, Face, Share, Link]}
+  - {id: cs20, text: "الـ Onboarding بتاع الموظفين الجداد محتاج Checklist واضحة", en_tokens: [Onboarding, Checklist]}
+  - {id: cs21, text: "يا جماعة الـ WiFi فاصل والـ VPN مش راضي يعمل Connect", en_tokens: [WiFi, VPN, Connect]}
+  - {id: cs22, text: "الـ Startup بتاعتنا خدت Seed Funding من Investor في دبي", en_tokens: [Startup, Seed, Funding, Investor]}
+  - {id: cs23, text: "شغل الـ Unit Tests الأول وبعدين اعمل Push", en_tokens: [Unit, Tests, Push]}
+  - {id: cs24, text: "الـ Delivery اتأخر عشان الـ Tracking Number كان غلط", en_tokens: [Delivery, Tracking, Number]}
+  - {id: cs25, text: "الـ Presentation محتاجة Charts أوضح وFont أكبر", en_tokens: [Presentation, Charts, Font]}
+  - {id: cs26, text: "الـ Support Ticket لسه Open من يوم الحد", en_tokens: [Support, Ticket, Open]}
+  - {id: cs27, text: "اعمل Subscribe للـ Channel وفعّل الـ Notifications", en_tokens: [Subscribe, Channel, Notifications]}
+  - {id: cs28, text: "الـ Prompt كان طويل فالـ Model عمل Hallucination", en_tokens: [Prompt, Model, Hallucination]}
+  - {id: cs29, text: "الـ Manager طلب Report كامل قبل الـ Weekend", en_tokens: [Manager, Report, Weekend]}
+  - {id: cs30, text: "الـ Embedding بيتخزن في Vector Database زي Qdrant", en_tokens: [Embedding, Vector, Database, Qdrant]}
+  - {id: cs31, text: "عملت Order من Amazon والـ Shipping كان Free", en_tokens: [Order, Amazon, Shipping, Free]}
+  - {id: cs32, text: "الـ Gym قريب من الـ Office فبروح بعد الشغل", en_tokens: [Gym, Office]}
+  - {id: cs33, text: "الـ Battery بتخلص بسرعة من ساعة الـ Update", en_tokens: [Battery, Update]}
+  - {id: cs34, text: "محتاج Laptop فيه RAM أكتر عشان الـ Training", en_tokens: [Laptop, RAM, Training]}
+  - {id: cs35, text: "الـ Webinar هيبقى Live على LinkedIn يوم الخميس", en_tokens: [Webinar, Live, LinkedIn]}
+  - {id: cs36, text: "الـ Password لازم يبقى فيه Symbols وNumbers", en_tokens: [Password, Symbols, Numbers]}
+  - {id: cs37, text: "الـ Voice Agent بيرد على العملاء أربعة وعشرين ساعة", en_tokens: [Voice, Agent]}
+  - {id: cs38, text: "عملنا Benchmark للـ Models وطلع الـ Winner واضح", en_tokens: [Benchmark, Models, Winner]}
+  - {id: cs39, text: "الـ Feature دي لسه في الـ Beta ومش Stable", en_tokens: [Feature, Beta, Stable]}
+  - {id: cs40, text: "ابقى اعمل Mute للـ Mic وإنت مش بتتكلم في الـ Call", en_tokens: [Mute, Mic, Call]}
+
+normalization:  # written form → expected Egyptian spoken form (for normalizer exact-match / ASR comparison)
+  - {id: nm01, cat: percent, text: "الأسعار زادت ٨٥٪", spoken: "الأسعار زادت خمسة وتمانين في المية"}
+  - {id: nm02, cat: percent, text: "نسبة النجاح 92%", spoken: "نسبة النجاح اتنين وتسعين في المية"}
+  - {id: nm03, cat: percent, text: "الخصم ١٥٪ بس", spoken: "الخصم خمستاشر في المية بس"}
+  - {id: nm04, cat: percent, text: "اتحسنت الدقة 3.5%", spoken: "اتحسنت الدقة تلاتة ونص في المية"}
+  - {id: nm05, cat: percent, text: "١٠٠٪ متأكد", spoken: "مية في المية متأكد"}
+  - {id: nm06, cat: cardinal, text: "عندي ٣ عيال", spoken: "عندي تلات عيال"}
+  - {id: nm07, cat: cardinal, text: "الشقة فيها 4 أوض", spoken: "الشقة فيها أربع أوض"}
+  - {id: nm08, cat: cardinal, text: "حضر ٢٥٠ شخص", spoken: "حضر ميتين وخمسين شخص"}
+  - {id: nm09, cat: cardinal, text: "اتباع 1500 نسخة", spoken: "اتباع ألف وخمسمية نسخة"}
+  - {id: nm10, cat: cardinal, text: "عدد السكان ١٠٥ مليون", spoken: "عدد السكان مية وخمسة مليون"}
+  - {id: nm11, cat: cardinal, text: "استنيت 11 يوم", spoken: "استنيت حداشر يوم"}
+  - {id: nm12, cat: cardinal, text: "فيه ١٣ طالب غايب", spoken: "فيه تلاتاشر طالب غايب"}
+  - {id: nm13, cat: ordinal, text: "ده الدور الـ٣", spoken: "ده الدور التالت"}
+  - {id: nm14, cat: ordinal, text: "طلع الأول على الدفعة", spoken: "طلع الأول على الدفعة"}
+  - {id: nm15, cat: date, text: "الاجتماع يوم ١٥ مارس ٢٠٢٤", spoken: "الاجتماع يوم خمستاشر مارس ألفين أربعة وعشرين"}
+  - {id: nm16, cat: date, text: "اتولدت في 1/1/2000", spoken: "اتولدت في واحد واحد ألفين"}
+  - {id: nm17, cat: date, text: "الإجازة من ٢٣ لـ ٣٠ ديسمبر", spoken: "الإجازة من تلاتة وعشرين لتلاتين ديسمبر"}
+  - {id: nm18, cat: date, text: "آخر ميعاد 31 يناير", spoken: "آخر ميعاد واحد وتلاتين يناير"}
+  - {id: nm19, cat: date, text: "سنة ١٩٩٨ كانت حلوة", spoken: "سنة ألف تسعمية تمانية وتسعين كانت حلوة"}
+  - {id: nm20, cat: time, text: "الميعاد الساعة ٣:٣٠", spoken: "الميعاد الساعة تلاتة ونص"}
+  - {id: nm21, cat: time, text: "هوصل 9:15 الصبح", spoken: "هوصل تسعة وربع الصبح"}
+  - {id: nm22, cat: time, text: "الماتش الساعة ٨:٤٥", spoken: "الماتش الساعة تسعة إلا ربع"}
+  - {id: nm23, cat: time, text: "اتأخرت ٢٠ دقيقة", spoken: "اتأخرت عشرين دقيقة"}
+  - {id: nm24, cat: time, text: "الرحلة ساعتين و10 دقايق", spoken: "الرحلة ساعتين وعشر دقايق"}
+  - {id: nm25, cat: currency, text: "الفاتورة ٣٥٠ جنيه", spoken: "الفاتورة تلتمية وخمسين جنيه"}
+  - {id: nm26, cat: currency, text: "التذكرة بـ 75 ج.م", spoken: "التذكرة بخمسة وسبعين جنيه"}
+  - {id: nm27, cat: currency, text: "المرتب ١٢٠٠٠ جنيه", spoken: "المرتب اتناشر ألف جنيه"}
+  - {id: nm28, cat: currency, text: "دفعت 2.5 مليون جنيه", spoken: "دفعت اتنين مليون ونص جنيه"}
+  - {id: nm29, cat: currency, text: "السعر 99.99 دولار", spoken: "السعر تسعة وتسعين دولار وتسعة وتسعين سنت"}
+  - {id: nm30, cat: currency, text: "الكيلو بـ ٤٠ جنيه و٥٠ قرش", spoken: "الكيلو بأربعين جنيه ونص"}
+  - {id: nm31, cat: phone, text: "رقمي 01012345678", spoken: "رقمي زيرو واحد زيرو واحد اتنين تلاتة أربعة خمسة ستة سبعة تمانية"}
+  - {id: nm32, cat: phone, text: "كلم خدمة العملاء على 19777", spoken: "كلم خدمة العملاء على واحد تسعة سبعة سبعة سبعة"}
+  - {id: nm33, cat: phone, text: "الكود ٤٥٨٢", spoken: "الكود أربعة خمسة تمانية اتنين"}
+  - {id: nm34, cat: measure, text: "المسافة ١٢ كم", spoken: "المسافة اتناشر كيلو"}
+  - {id: nm35, cat: measure, text: "الحرارة 38 درجة", spoken: "الحرارة تمانية وتلاتين درجة"}
+  - {id: nm36, cat: measure, text: "وزني ٧٢ كيلو", spoken: "وزني اتنين وسبعين كيلو"}
+  - {id: nm37, cat: measure, text: "الملف حجمه 4.6 جيجا", spoken: "الملف حجمه أربعة فاصلة ستة جيجا"}
+  - {id: nm38, cat: mixed, text: "الموديل فيه 2B Parameters", spoken: "الموديل فيه اتنين بيليون باراميترز"}
+  - {id: nm39, cat: mixed, text: "الـ RTX 3070 فيها 8 جيجا", spoken: "الـ آر تي إكس تلاتين سبعين فيها تمانية جيجا"}
+  - {id: nm40, cat: mixed, text: "خلصنا ٣ من ٥ مهام", spoken: "خلصنا تلاتة من خمسة مهام"}
+
+robustness:
+  - {id: rb01, kind: long_paragraph, text: "بص يا سيدي، الموضوع ببساطة إن إحنا بقالنا فترة بنشتغل على مشروع جديد في الشركة، والفكرة إن العميل لما يتصل بخدمة العملاء، يلاقي حد بيرد عليه بالمصري وبيفهمه من أول مرة. في الأول كانت المشكلة إن الأنظمة القديمة كانت بتتكلم فصحى، والناس كانت بتحس إنها بتكلم روبوت. فقعدنا نجمع داتا، ونسمع مكالمات حقيقية، ونشوف الناس بتتكلم إزاي فعلا."}
+  - {id: rb02, kind: long_paragraph, text: "امبارح كنت راجع من الشغل متأخر، والمترو كان زحمة جدًا، فقررت أنزل محطة قبل بيتي وأكمل مشي. الجو كان حلو والشارع هادي، فقعدت على قهوة صغيرة، طلبت شاي بالنعناع، وفضلت أتفرج على الناس وهي رايحة جاية، لحد ما الساعة بقت عشرة ونص وقمت روحت."}
+  - {id: rb03, kind: long_paragraph, text: "لو عايز تتعلم برمجة، ابدأ بحاجة بسيطة زي بايثون، واتعلم الأساسيات كويس الأول: المتغيرات، والشروط، واللوبس، والفانكشنز. بعد كده اعمل مشاريع صغيرة تحل بيها مشاكل حقيقية في حياتك، حتى لو بسيطة، لأن ده اللي بيثبت المعلومة. ومتستعجلش، الموضوع محتاج صبر."}
+  - {id: rb04, kind: repetition, text: "لا لا لا مش كده خالص، أنا قلت لك تلاتة تلاتة مش اتنين اتنين."}
+  - {id: rb05, kind: repetition, text: "خيط حرير على حيط خليل، خيط حرير على حيط خليل، خيط حرير على حيط خليل."}
+  - {id: rb06, kind: repetition, text: "أيوه أيوه أيوه، فاهم فاهم، تمام تمام، يلا بينا."}
+  - {id: rb07, kind: tongue_twister, text: "قرد قرص قرد قرص قرد قرص قرد."}
+  - {id: rb08, kind: tongue_twister, text: "بطة بطيطة بطت بطن بطة بطيطة."}
+  - {id: rb09, kind: very_short, text: "أيوه."}
+  - {id: rb10, kind: very_short, text: "لأ خلاص."}
+  - {id: rb11, kind: very_short, text: "ماشي يا باشا."}
+  - {id: rb12, kind: question_prosody, text: "إنت جاي بكرة ولا مش جاي؟"}
+  - {id: rb13, kind: question_prosody, text: "هو ده اللي إنت عايزه بجد؟"}
+  - {id: rb14, kind: exclamation, text: "يا خبر أبيض! إنت بتتكلم جد؟"}
+  - {id: rb15, kind: msa_mix, text: "وفقًا للتقرير الرسمي، الإيرادات زادت بس المصاريف برضه زادت أكتر."}
+  - {id: rb16, kind: punctuation_free, text: "أنا رايح الشغل بعدين هعدي على أمي وبعدين هرجع البيت أنام"}
+  - {id: rb17, kind: english_only, text: "Please make sure the pipeline is deployed before Monday."}
+  - {id: rb18, kind: diacritics, text: "مِش عارِف أقولَّك إيه بصراحة."}
+  # cloning-stress items reuse cs/nm texts with special references (selected at runtime):
+  - {id: rb19, kind: short_ref_2s, text_ref: cs03}
+  - {id: rb20, kind: short_ref_2s, text_ref: cs15}
+  - {id: rb21, kind: short_ref_3s, text_ref: cs07}
+  - {id: rb22, kind: short_ref_3s, text_ref: cs22}
+  - {id: rb23, kind: short_ref_4s, text_ref: cs11}
+  - {id: rb24, kind: short_ref_4s, text_ref: cs30}
+  - {id: rb25, kind: noisy_ref_10db, text_ref: cs02}
+  - {id: rb26, kind: noisy_ref_10db, text_ref: cs16}
+  - {id: rb27, kind: noisy_ref_10db, text_ref: cs28}
+  - {id: rb28, kind: cross_gender, text_ref: cs05}
+  - {id: rb29, kind: cross_gender, text_ref: cs19}
+  - {id: rb30, kind: cross_gender, text_ref: cs34}

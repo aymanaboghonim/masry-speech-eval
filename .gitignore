@@ -32,3 +32,6 @@ data/cache/
 Thumbs.db
 .vscode/
 .idea/
+
+# Extracted reference audio (from public datasets; re-create with scripts/build_testset.py)
+data/refs/

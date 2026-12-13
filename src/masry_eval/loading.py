@@ -10,13 +10,13 @@ from __future__ import annotations
 
 import json
 import time
-from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from huggingface_hub import HfApi, snapshot_download
 
 from .config import ModelSpec
+from .lowmem import patched_from_local
 
 
 class LoRALoadError(RuntimeError):
@@ -57,31 +57,6 @@ def read_lora_config(lora_dir: str | Path) -> dict:
     return cfg.get("lora_config", cfg)
 
 
-@contextmanager
-def low_memory_init(device: str):
-    """Construct the model directly on ``device`` in bf16.
-
-    Upstream ``VoxCPM2Model.from_local`` instantiates the 2B model on the CPU in fp32
-    (~9 GB) and then loads the 4.6 GB checkpoint on top, peaking around 13-14 GB of host
-    RAM. On a 12 GB WSL VM that thrashes swap for tens of minutes. Upstream casts the whole
-    model to bf16 right after construction anyway (and the AudioVAE back to fp32 before its
-    fp32 weights are loaded), so creating parameters in bf16 from the start gives the same
-    weights after ``load_state_dict``. Peak host RAM drops to about the checkpoint size.
-    """
-    import torch
-
-    if not device.startswith("cuda"):
-        yield
-        return
-    prev = torch.get_default_dtype()
-    torch.set_default_dtype(torch.bfloat16)
-    try:
-        with torch.device(device):
-            yield
-    finally:
-        torch.set_default_dtype(prev)
-
-
 def load_model(spec: ModelSpec, with_lora: bool = True):
     """Load VoxCPM2 (bf16) and optionally the Masry-Speech LoRA.
 
@@ -103,7 +78,8 @@ def load_model(spec: ModelSpec, with_lora: bool = True):
         lora_cfg = read_lora_config(lora_path)
         lora_config = LoRAConfig(**lora_cfg)
 
-    with low_memory_init(spec.device):
+    # Bit-exact, low-host-RAM replacement for VoxCPM2Model.from_local (see lowmem.py).
+    with patched_from_local():
         model = VoxCPM(
             voxcpm_model_path=base_path,
             zipenhancer_model_path=None,
