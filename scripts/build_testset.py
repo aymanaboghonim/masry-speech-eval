@@ -39,7 +39,8 @@ def _decode(audio_cell) -> tuple[np.ndarray, int]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/testset.yaml")
-    cfg = yaml.safe_load(open(ap.parse_args().config, encoding="utf-8"))
+    with open(ap.parse_args().config, encoding="utf-8") as fh:
+        cfg = yaml.safe_load(fh)
     rng = random.Random(cfg["seed"])
     out_dir = Path(cfg["output_dir"])
     refs_dir = Path(cfg["refs_audio_dir"])
@@ -127,15 +128,30 @@ def main() -> None:
     del tbl
 
     # --- handwritten blocks --------------------------------------------------------------
-    hw = yaml.safe_load(open(cfg["handwritten"], encoding="utf-8"))
+    # Blind set written by an independent agent (see docs/methodology.md); used verbatim.
+    with open(cfg["handwritten"], encoding="utf-8") as fh:
+        hw = yaml.safe_load(fh)
+    by_id: dict[str, dict] = {}
     for block in ("codeswitch", "normalization", "robustness"):
-        texts = {x["id"]: x.get("text") for x in hw["codeswitch"]}
         for x in hw[block]:
-            row = {"id": x["id"], "source": f"handwritten_{block}", "reviewed": hw["reviewed"]}
+            row = {"id": x["id"], "source": f"blind_{block}"}
             row.update({k: v for k, v in x.items() if k != "id"})
-            if "text_ref" in x:
-                row["text"] = texts[x["text_ref"]]
             items.append(row)
+            by_id[x["id"]] = row
+
+    # Harness-owned cloning stress conditions applied on top of blind texts.
+    for c in cfg.get("clone_conditions", []):
+        base = by_id[c["text_id"]]
+        items.append(
+            {
+                "id": f"{c['text_id']}__{c['condition']}",
+                "source": "clone_condition",
+                "text": base["text"],
+                "text_id": c["text_id"],
+                "condition": c["condition"],
+                **{k: v for k, v in c.items() if k not in ("text_id", "condition")},
+            }
+        )
 
     with open(out_dir / "manifest.jsonl", "w", encoding="utf-8") as fh:
         for it in items:

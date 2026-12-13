@@ -138,113 +138,125 @@
 {"id": "flr01797", "source": "fleurs_ar_eg", "row": 375, "text": "يشارك الجميع في المجتمع ويستخدمون أنظمة المواصلات. يشتكي الجميع من أنظمة المواصلات.", "gt_duration": 8.28, "gender": 1, "has_gt_audio": true}
 {"id": "flr01916", "source": "fleurs_ar_eg", "row": 382, "text": "تحتوي العديد من المخبوزات الألمانية على اللوز، والبندق، وجوز الأشجار الأخرى. وغالبًا ما يتم تناول الكعك الشعبي خصيصاً مع فنجان من القهوة القوية.", "gt_duration": 10.8, "gender": 1, "has_gt_audio": true}
 {"id": "flr01853", "source": "fleurs_ar_eg", "row": 419, "text": "فقد جيانكارلو فيشيلا السيطرة على سيارته، وأنهى السباق بعد وقتٍ قصير من بدايته.", "gt_duration": 7.8, "gender": 1, "has_gt_audio": true}
-{"id": "cs01", "source": "handwritten_codeswitch", "reviewed": false, "text": "هنعمل Train للـ Model ونجهز الـ Pipeline ونطلع على الـ Production", "en_tokens": ["Train", "Model", "Pipeline", "Production"]}
-{"id": "cs02", "source": "handwritten_codeswitch", "reviewed": false, "text": "ابعتلي الـ Link بتاع الـ Meeting على الـ Email لو سمحت", "en_tokens": ["Link", "Meeting", "Email"]}
-{"id": "cs03", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Server وقع تاني امبارح بالليل وعملنا Restart مرتين", "en_tokens": ["Server", "Restart"]}
-{"id": "cs04", "source": "handwritten_codeswitch", "reviewed": false, "text": "محتاجين نعمل Review للـ Code قبل ما نعمل Merge على الـ Main", "en_tokens": ["Review", "Code", "Merge", "Main"]}
-{"id": "cs05", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Dashboard بتاعتنا بتوضح الـ Revenue والـ Churn كل أسبوع", "en_tokens": ["Dashboard", "Revenue", "Churn"]}
-{"id": "cs06", "source": "handwritten_codeswitch", "reviewed": false, "text": "عندي Deadline بكرة الصبح ولسه مخلصتش الـ Slides", "en_tokens": ["Deadline", "Slides"]}
-{"id": "cs07", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Latency عالية أوي فلازم نعمل Caching للـ Requests", "en_tokens": ["Latency", "Caching", "Requests"]}
-{"id": "cs08", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Customer اشتكى إن الـ App بيعمل Crash لما يفتح الـ Camera", "en_tokens": ["Customer", "App", "Crash", "Camera"]}
-{"id": "cs09", "source": "handwritten_codeswitch", "reviewed": false, "text": "خلينا نعمل Call سريعة ونتفق على الـ Scope قبل الـ Sprint", "en_tokens": ["Call", "Scope", "Sprint"]}
-{"id": "cs10", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Accuracy بتاعة الموديل نزلت بعد الـ Fine-tuning", "en_tokens": ["Accuracy", "Fine-tuning"]}
-{"id": "cs11", "source": "handwritten_codeswitch", "reviewed": false, "text": "حط الـ API Key في الـ Environment Variables مش في الـ Code", "en_tokens": ["API", "Key", "Environment", "Variables", "Code"]}
-{"id": "cs12", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Marketing Team عايزين Campaign جديدة على Instagram وTikTok", "en_tokens": ["Marketing", "Team", "Campaign", "Instagram", "TikTok"]}
-{"id": "cs13", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Invoice اتبعتت للـ Client بس لسه مفيش Payment", "en_tokens": ["Invoice", "Client", "Payment"]}
-{"id": "cs14", "source": "handwritten_codeswitch", "reviewed": false, "text": "إحنا بنستخدم Docker وKubernetes في الـ Deployment", "en_tokens": ["Docker", "Kubernetes", "Deployment"]}
-{"id": "cs15", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Feedback من الـ Users كان Positive جدًا الأسبوع ده", "en_tokens": ["Feedback", "Users", "Positive"]}
-{"id": "cs16", "source": "handwritten_codeswitch", "reviewed": false, "text": "لازم نعمل Backup للـ Database قبل الـ Migration", "en_tokens": ["Backup", "Database", "Migration"]}
-{"id": "cs17", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Interview بكرة الساعة عشرة على Zoom", "en_tokens": ["Interview", "Zoom"]}
-{"id": "cs18", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Budget مش هيكفي لو زودنا الـ GPUs", "en_tokens": ["Budget", "GPUs"]}
-{"id": "cs19", "source": "handwritten_codeswitch", "reviewed": false, "text": "عمل Upload للـ Dataset على Hugging Face وعمل Share للـ Link", "en_tokens": ["Upload", "Dataset", "Hugging", "Face", "Share", "Link"]}
-{"id": "cs20", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Onboarding بتاع الموظفين الجداد محتاج Checklist واضحة", "en_tokens": ["Onboarding", "Checklist"]}
-{"id": "cs21", "source": "handwritten_codeswitch", "reviewed": false, "text": "يا جماعة الـ WiFi فاصل والـ VPN مش راضي يعمل Connect", "en_tokens": ["WiFi", "VPN", "Connect"]}
-{"id": "cs22", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Startup بتاعتنا خدت Seed Funding من Investor في دبي", "en_tokens": ["Startup", "Seed", "Funding", "Investor"]}
-{"id": "cs23", "source": "handwritten_codeswitch", "reviewed": false, "text": "شغل الـ Unit Tests الأول وبعدين اعمل Push", "en_tokens": ["Unit", "Tests", "Push"]}
-{"id": "cs24", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Delivery اتأخر عشان الـ Tracking Number كان غلط", "en_tokens": ["Delivery", "Tracking", "Number"]}
-{"id": "cs25", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Presentation محتاجة Charts أوضح وFont أكبر", "en_tokens": ["Presentation", "Charts", "Font"]}
-{"id": "cs26", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Support Ticket لسه Open من يوم الحد", "en_tokens": ["Support", "Ticket", "Open"]}
-{"id": "cs27", "source": "handwritten_codeswitch", "reviewed": false, "text": "اعمل Subscribe للـ Channel وفعّل الـ Notifications", "en_tokens": ["Subscribe", "Channel", "Notifications"]}
-{"id": "cs28", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Prompt كان طويل فالـ Model عمل Hallucination", "en_tokens": ["Prompt", "Model", "Hallucination"]}
-{"id": "cs29", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Manager طلب Report كامل قبل الـ Weekend", "en_tokens": ["Manager", "Report", "Weekend"]}
-{"id": "cs30", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Embedding بيتخزن في Vector Database زي Qdrant", "en_tokens": ["Embedding", "Vector", "Database", "Qdrant"]}
-{"id": "cs31", "source": "handwritten_codeswitch", "reviewed": false, "text": "عملت Order من Amazon والـ Shipping كان Free", "en_tokens": ["Order", "Amazon", "Shipping", "Free"]}
-{"id": "cs32", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Gym قريب من الـ Office فبروح بعد الشغل", "en_tokens": ["Gym", "Office"]}
-{"id": "cs33", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Battery بتخلص بسرعة من ساعة الـ Update", "en_tokens": ["Battery", "Update"]}
-{"id": "cs34", "source": "handwritten_codeswitch", "reviewed": false, "text": "محتاج Laptop فيه RAM أكتر عشان الـ Training", "en_tokens": ["Laptop", "RAM", "Training"]}
-{"id": "cs35", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Webinar هيبقى Live على LinkedIn يوم الخميس", "en_tokens": ["Webinar", "Live", "LinkedIn"]}
-{"id": "cs36", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Password لازم يبقى فيه Symbols وNumbers", "en_tokens": ["Password", "Symbols", "Numbers"]}
-{"id": "cs37", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Voice Agent بيرد على العملاء أربعة وعشرين ساعة", "en_tokens": ["Voice", "Agent"]}
-{"id": "cs38", "source": "handwritten_codeswitch", "reviewed": false, "text": "عملنا Benchmark للـ Models وطلع الـ Winner واضح", "en_tokens": ["Benchmark", "Models", "Winner"]}
-{"id": "cs39", "source": "handwritten_codeswitch", "reviewed": false, "text": "الـ Feature دي لسه في الـ Beta ومش Stable", "en_tokens": ["Feature", "Beta", "Stable"]}
-{"id": "cs40", "source": "handwritten_codeswitch", "reviewed": false, "text": "ابقى اعمل Mute للـ Mic وإنت مش بتتكلم في الـ Call", "en_tokens": ["Mute", "Mic", "Call"]}
-{"id": "nm01", "source": "handwritten_normalization", "reviewed": false, "cat": "percent", "text": "الأسعار زادت ٨٥٪", "spoken": "الأسعار زادت خمسة وتمانين في المية"}
-{"id": "nm02", "source": "handwritten_normalization", "reviewed": false, "cat": "percent", "text": "نسبة النجاح 92%", "spoken": "نسبة النجاح اتنين وتسعين في المية"}
-{"id": "nm03", "source": "handwritten_normalization", "reviewed": false, "cat": "percent", "text": "الخصم ١٥٪ بس", "spoken": "الخصم خمستاشر في المية بس"}
-{"id": "nm04", "source": "handwritten_normalization", "reviewed": false, "cat": "percent", "text": "اتحسنت الدقة 3.5%", "spoken": "اتحسنت الدقة تلاتة ونص في المية"}
-{"id": "nm05", "source": "handwritten_normalization", "reviewed": false, "cat": "percent", "text": "١٠٠٪ متأكد", "spoken": "مية في المية متأكد"}
-{"id": "nm06", "source": "handwritten_normalization", "reviewed": false, "cat": "cardinal", "text": "عندي ٣ عيال", "spoken": "عندي تلات عيال"}
-{"id": "nm07", "source": "handwritten_normalization", "reviewed": false, "cat": "cardinal", "text": "الشقة فيها 4 أوض", "spoken": "الشقة فيها أربع أوض"}
-{"id": "nm08", "source": "handwritten_normalization", "reviewed": false, "cat": "cardinal", "text": "حضر ٢٥٠ شخص", "spoken": "حضر ميتين وخمسين شخص"}
-{"id": "nm09", "source": "handwritten_normalization", "reviewed": false, "cat": "cardinal", "text": "اتباع 1500 نسخة", "spoken": "اتباع ألف وخمسمية نسخة"}
-{"id": "nm10", "source": "handwritten_normalization", "reviewed": false, "cat": "cardinal", "text": "عدد السكان ١٠٥ مليون", "spoken": "عدد السكان مية وخمسة مليون"}
-{"id": "nm11", "source": "handwritten_normalization", "reviewed": false, "cat": "cardinal", "text": "استنيت 11 يوم", "spoken": "استنيت حداشر يوم"}
-{"id": "nm12", "source": "handwritten_normalization", "reviewed": false, "cat": "cardinal", "text": "فيه ١٣ طالب غايب", "spoken": "فيه تلاتاشر طالب غايب"}
-{"id": "nm13", "source": "handwritten_normalization", "reviewed": false, "cat": "ordinal", "text": "ده الدور الـ٣", "spoken": "ده الدور التالت"}
-{"id": "nm14", "source": "handwritten_normalization", "reviewed": false, "cat": "ordinal", "text": "طلع الأول على الدفعة", "spoken": "طلع الأول على الدفعة"}
-{"id": "nm15", "source": "handwritten_normalization", "reviewed": false, "cat": "date", "text": "الاجتماع يوم ١٥ مارس ٢٠٢٤", "spoken": "الاجتماع يوم خمستاشر مارس ألفين أربعة وعشرين"}
-{"id": "nm16", "source": "handwritten_normalization", "reviewed": false, "cat": "date", "text": "اتولدت في 1/1/2000", "spoken": "اتولدت في واحد واحد ألفين"}
-{"id": "nm17", "source": "handwritten_normalization", "reviewed": false, "cat": "date", "text": "الإجازة من ٢٣ لـ ٣٠ ديسمبر", "spoken": "الإجازة من تلاتة وعشرين لتلاتين ديسمبر"}
-{"id": "nm18", "source": "handwritten_normalization", "reviewed": false, "cat": "date", "text": "آخر ميعاد 31 يناير", "spoken": "آخر ميعاد واحد وتلاتين يناير"}
-{"id": "nm19", "source": "handwritten_normalization", "reviewed": false, "cat": "date", "text": "سنة ١٩٩٨ كانت حلوة", "spoken": "سنة ألف تسعمية تمانية وتسعين كانت حلوة"}
-{"id": "nm20", "source": "handwritten_normalization", "reviewed": false, "cat": "time", "text": "الميعاد الساعة ٣:٣٠", "spoken": "الميعاد الساعة تلاتة ونص"}
-{"id": "nm21", "source": "handwritten_normalization", "reviewed": false, "cat": "time", "text": "هوصل 9:15 الصبح", "spoken": "هوصل تسعة وربع الصبح"}
-{"id": "nm22", "source": "handwritten_normalization", "reviewed": false, "cat": "time", "text": "الماتش الساعة ٨:٤٥", "spoken": "الماتش الساعة تسعة إلا ربع"}
-{"id": "nm23", "source": "handwritten_normalization", "reviewed": false, "cat": "time", "text": "اتأخرت ٢٠ دقيقة", "spoken": "اتأخرت عشرين دقيقة"}
-{"id": "nm24", "source": "handwritten_normalization", "reviewed": false, "cat": "time", "text": "الرحلة ساعتين و10 دقايق", "spoken": "الرحلة ساعتين وعشر دقايق"}
-{"id": "nm25", "source": "handwritten_normalization", "reviewed": false, "cat": "currency", "text": "الفاتورة ٣٥٠ جنيه", "spoken": "الفاتورة تلتمية وخمسين جنيه"}
-{"id": "nm26", "source": "handwritten_normalization", "reviewed": false, "cat": "currency", "text": "التذكرة بـ 75 ج.م", "spoken": "التذكرة بخمسة وسبعين جنيه"}
-{"id": "nm27", "source": "handwritten_normalization", "reviewed": false, "cat": "currency", "text": "المرتب ١٢٠٠٠ جنيه", "spoken": "المرتب اتناشر ألف جنيه"}
-{"id": "nm28", "source": "handwritten_normalization", "reviewed": false, "cat": "currency", "text": "دفعت 2.5 مليون جنيه", "spoken": "دفعت اتنين مليون ونص جنيه"}
-{"id": "nm29", "source": "handwritten_normalization", "reviewed": false, "cat": "currency", "text": "السعر 99.99 دولار", "spoken": "السعر تسعة وتسعين دولار وتسعة وتسعين سنت"}
-{"id": "nm30", "source": "handwritten_normalization", "reviewed": false, "cat": "currency", "text": "الكيلو بـ ٤٠ جنيه و٥٠ قرش", "spoken": "الكيلو بأربعين جنيه ونص"}
-{"id": "nm31", "source": "handwritten_normalization", "reviewed": false, "cat": "phone", "text": "رقمي 01012345678", "spoken": "رقمي زيرو واحد زيرو واحد اتنين تلاتة أربعة خمسة ستة سبعة تمانية"}
-{"id": "nm32", "source": "handwritten_normalization", "reviewed": false, "cat": "phone", "text": "كلم خدمة العملاء على 19777", "spoken": "كلم خدمة العملاء على واحد تسعة سبعة سبعة سبعة"}
-{"id": "nm33", "source": "handwritten_normalization", "reviewed": false, "cat": "phone", "text": "الكود ٤٥٨٢", "spoken": "الكود أربعة خمسة تمانية اتنين"}
-{"id": "nm34", "source": "handwritten_normalization", "reviewed": false, "cat": "measure", "text": "المسافة ١٢ كم", "spoken": "المسافة اتناشر كيلو"}
-{"id": "nm35", "source": "handwritten_normalization", "reviewed": false, "cat": "measure", "text": "الحرارة 38 درجة", "spoken": "الحرارة تمانية وتلاتين درجة"}
-{"id": "nm36", "source": "handwritten_normalization", "reviewed": false, "cat": "measure", "text": "وزني ٧٢ كيلو", "spoken": "وزني اتنين وسبعين كيلو"}
-{"id": "nm37", "source": "handwritten_normalization", "reviewed": false, "cat": "measure", "text": "الملف حجمه 4.6 جيجا", "spoken": "الملف حجمه أربعة فاصلة ستة جيجا"}
-{"id": "nm38", "source": "handwritten_normalization", "reviewed": false, "cat": "mixed", "text": "الموديل فيه 2B Parameters", "spoken": "الموديل فيه اتنين بيليون باراميترز"}
-{"id": "nm39", "source": "handwritten_normalization", "reviewed": false, "cat": "mixed", "text": "الـ RTX 3070 فيها 8 جيجا", "spoken": "الـ آر تي إكس تلاتين سبعين فيها تمانية جيجا"}
-{"id": "nm40", "source": "handwritten_normalization", "reviewed": false, "cat": "mixed", "text": "خلصنا ٣ من ٥ مهام", "spoken": "خلصنا تلاتة من خمسة مهام"}
-{"id": "rb01", "source": "handwritten_robustness", "reviewed": false, "kind": "long_paragraph", "text": "بص يا سيدي، الموضوع ببساطة إن إحنا بقالنا فترة بنشتغل على مشروع جديد في الشركة، والفكرة إن العميل لما يتصل بخدمة العملاء، يلاقي حد بيرد عليه بالمصري وبيفهمه من أول مرة. في الأول كانت المشكلة إن الأنظمة القديمة كانت بتتكلم فصحى، والناس كانت بتحس إنها بتكلم روبوت. فقعدنا نجمع داتا، ونسمع مكالمات حقيقية، ونشوف الناس بتتكلم إزاي فعلا."}
-{"id": "rb02", "source": "handwritten_robustness", "reviewed": false, "kind": "long_paragraph", "text": "امبارح كنت راجع من الشغل متأخر، والمترو كان زحمة جدًا، فقررت أنزل محطة قبل بيتي وأكمل مشي. الجو كان حلو والشارع هادي، فقعدت على قهوة صغيرة، طلبت شاي بالنعناع، وفضلت أتفرج على الناس وهي رايحة جاية، لحد ما الساعة بقت عشرة ونص وقمت روحت."}
-{"id": "rb03", "source": "handwritten_robustness", "reviewed": false, "kind": "long_paragraph", "text": "لو عايز تتعلم برمجة، ابدأ بحاجة بسيطة زي بايثون، واتعلم الأساسيات كويس الأول: المتغيرات، والشروط، واللوبس، والفانكشنز. بعد كده اعمل مشاريع صغيرة تحل بيها مشاكل حقيقية في حياتك، حتى لو بسيطة، لأن ده اللي بيثبت المعلومة. ومتستعجلش، الموضوع محتاج صبر."}
-{"id": "rb04", "source": "handwritten_robustness", "reviewed": false, "kind": "repetition", "text": "لا لا لا مش كده خالص، أنا قلت لك تلاتة تلاتة مش اتنين اتنين."}
-{"id": "rb05", "source": "handwritten_robustness", "reviewed": false, "kind": "repetition", "text": "خيط حرير على حيط خليل، خيط حرير على حيط خليل، خيط حرير على حيط خليل."}
-{"id": "rb06", "source": "handwritten_robustness", "reviewed": false, "kind": "repetition", "text": "أيوه أيوه أيوه، فاهم فاهم، تمام تمام، يلا بينا."}
-{"id": "rb07", "source": "handwritten_robustness", "reviewed": false, "kind": "tongue_twister", "text": "قرد قرص قرد قرص قرد قرص قرد."}
-{"id": "rb08", "source": "handwritten_robustness", "reviewed": false, "kind": "tongue_twister", "text": "بطة بطيطة بطت بطن بطة بطيطة."}
-{"id": "rb09", "source": "handwritten_robustness", "reviewed": false, "kind": "very_short", "text": "أيوه."}
-{"id": "rb10", "source": "handwritten_robustness", "reviewed": false, "kind": "very_short", "text": "لأ خلاص."}
-{"id": "rb11", "source": "handwritten_robustness", "reviewed": false, "kind": "very_short", "text": "ماشي يا باشا."}
-{"id": "rb12", "source": "handwritten_robustness", "reviewed": false, "kind": "question_prosody", "text": "إنت جاي بكرة ولا مش جاي؟"}
-{"id": "rb13", "source": "handwritten_robustness", "reviewed": false, "kind": "question_prosody", "text": "هو ده اللي إنت عايزه بجد؟"}
-{"id": "rb14", "source": "handwritten_robustness", "reviewed": false, "kind": "exclamation", "text": "يا خبر أبيض! إنت بتتكلم جد؟"}
-{"id": "rb15", "source": "handwritten_robustness", "reviewed": false, "kind": "msa_mix", "text": "وفقًا للتقرير الرسمي، الإيرادات زادت بس المصاريف برضه زادت أكتر."}
-{"id": "rb16", "source": "handwritten_robustness", "reviewed": false, "kind": "punctuation_free", "text": "أنا رايح الشغل بعدين هعدي على أمي وبعدين هرجع البيت أنام"}
-{"id": "rb17", "source": "handwritten_robustness", "reviewed": false, "kind": "english_only", "text": "Please make sure the pipeline is deployed before Monday."}
-{"id": "rb18", "source": "handwritten_robustness", "reviewed": false, "kind": "diacritics", "text": "مِش عارِف أقولَّك إيه بصراحة."}
-{"id": "rb19", "source": "handwritten_robustness", "reviewed": false, "kind": "short_ref_2s", "text_ref": "cs03", "text": "الـ Server وقع تاني امبارح بالليل وعملنا Restart مرتين"}
-{"id": "rb20", "source": "handwritten_robustness", "reviewed": false, "kind": "short_ref_2s", "text_ref": "cs15", "text": "الـ Feedback من الـ Users كان Positive جدًا الأسبوع ده"}
-{"id": "rb21", "source": "handwritten_robustness", "reviewed": false, "kind": "short_ref_3s", "text_ref": "cs07", "text": "الـ Latency عالية أوي فلازم نعمل Caching للـ Requests"}
-{"id": "rb22", "source": "handwritten_robustness", "reviewed": false, "kind": "short_ref_3s", "text_ref": "cs22", "text": "الـ Startup بتاعتنا خدت Seed Funding من Investor في دبي"}
-{"id": "rb23", "source": "handwritten_robustness", "reviewed": false, "kind": "short_ref_4s", "text_ref": "cs11", "text": "حط الـ API Key في الـ Environment Variables مش في الـ Code"}
-{"id": "rb24", "source": "handwritten_robustness", "reviewed": false, "kind": "short_ref_4s", "text_ref": "cs30", "text": "الـ Embedding بيتخزن في Vector Database زي Qdrant"}
-{"id": "rb25", "source": "handwritten_robustness", "reviewed": false, "kind": "noisy_ref_10db", "text_ref": "cs02", "text": "ابعتلي الـ Link بتاع الـ Meeting على الـ Email لو سمحت"}
-{"id": "rb26", "source": "handwritten_robustness", "reviewed": false, "kind": "noisy_ref_10db", "text_ref": "cs16", "text": "لازم نعمل Backup للـ Database قبل الـ Migration"}
-{"id": "rb27", "source": "handwritten_robustness", "reviewed": false, "kind": "noisy_ref_10db", "text_ref": "cs28", "text": "الـ Prompt كان طويل فالـ Model عمل Hallucination"}
-{"id": "rb28", "source": "handwritten_robustness", "reviewed": false, "kind": "cross_gender", "text_ref": "cs05", "text": "الـ Dashboard بتاعتنا بتوضح الـ Revenue والـ Churn كل أسبوع"}
-{"id": "rb29", "source": "handwritten_robustness", "reviewed": false, "kind": "cross_gender", "text_ref": "cs19", "text": "عمل Upload للـ Dataset على Hugging Face وعمل Share للـ Link"}
-{"id": "rb30", "source": "handwritten_robustness", "reviewed": false, "kind": "cross_gender", "text_ref": "cs34", "text": "محتاج Laptop فيه RAM أكتر عشان الـ Training"}
+{"id": "cs_01", "source": "blind_codeswitch", "text": "يا جماعة الـ meeting اتأجل لبكرة الساعة عشرة بدل النهارده"}
+{"id": "cs_02", "source": "blind_codeswitch", "text": "أنا لسه مخلصتش الـ slides بتاعة الـ presentation، ادوني نص ساعة كمان"}
+{"id": "cs_03", "source": "blind_codeswitch", "text": "Deadline الـ sprint ده مستحيل بصراحة، محتاجين نقعد مع الـ PM"}
+{"id": "cs_04", "source": "blind_codeswitch", "text": "مين اللي عمل push على الـ main branch من غير review؟"}
+{"id": "cs_05", "source": "blind_codeswitch", "text": "الـ laptop بتاعي بيهنج كل ما أفتح Chrome وZoom مع بعض"}
+{"id": "cs_06", "source": "blind_codeswitch", "text": "ابعتلي الـ link على WhatsApp عشان مش لاقي الإيميل خالص"}
+{"id": "cs_07", "source": "blind_codeswitch", "text": "الدكتور قال إن الـ assignment لازم يتسلم على Moodle قبل الخميس"}
+{"id": "cs_08", "source": "blind_codeswitch", "text": "إحنا محتاجين نعمل refactor للكود ده قبل ما نزود أي feature جديدة"}
+{"id": "cs_09", "source": "blind_codeswitch", "text": "الـ dataset دي فيها missing values كتير أوي ومحتاجة cleaning"}
+{"id": "cs_10", "source": "blind_codeswitch", "text": "خلّي الـ intern يكتب الـ unit tests وانت ركّز في الـ integration"}
+{"id": "cs_11", "source": "blind_codeswitch", "text": "الـ client مش عاجبه الـ design وعايزنا نغير الألوان تاني"}
+{"id": "cs_12", "source": "blind_codeswitch", "text": "عملت deploy امبارح بالليل والـ server وقع بعدها بساعة"}
+{"id": "cs_13", "source": "blind_codeswitch", "text": "استنوا هعمل share screen وأوريكم الـ dashboard الجديدة"}
+{"id": "cs_14", "source": "blind_codeswitch", "text": "إيه رأيك نستخدم PostgreSQL بدل MongoDB في المشروع ده؟"}
+{"id": "cs_15", "source": "blind_codeswitch", "text": "الـ feedback بتاع المدير كان positive جدًا الحمد لله"}
+{"id": "cs_16", "source": "blind_codeswitch", "text": "معلش كنت on mute ومسمعتش السؤال، ممكن تعيده؟"}
+{"id": "cs_17", "source": "blind_codeswitch", "text": "الـ startup بتاعتنا خدت seed round أخيرًا بعد ست شهور تعب"}
+{"id": "cs_18", "source": "blind_codeswitch", "text": "الـ API بترجع error 500 كل شوية ومش فاهم ليه"}
+{"id": "cs_19", "source": "blind_codeswitch", "text": "عندي quiz بكرة في الـ data structures ولسه مذاكرتش أي حاجة"}
+{"id": "cs_20", "source": "blind_codeswitch", "text": "ابقى اعمل cc للـ HR على الإيميل عشان يبقى الموضوع رسمي"}
+{"id": "cs_21", "source": "blind_codeswitch", "text": "الـ onboarding بتاع الموظفين الجداد محتاج يتنظم أحسن من كده"}
+{"id": "cs_22", "source": "blind_codeswitch", "text": "هو إحنا عندنا budget للـ marketing campaign دي ولا لأ؟"}
+{"id": "cs_23", "source": "blind_codeswitch", "text": "خلصت الـ internship في Valeo وبدور على full-time دلوقتي"}
+{"id": "cs_24", "source": "blind_codeswitch", "text": "النت فاصل والـ VPN مش راضي يشتغل، مش هعرف أحضر الـ standup"}
+{"id": "cs_25", "source": "blind_codeswitch", "text": "اعمل pull للتغييرات الأول وبعدين حل الـ conflicts"}
+{"id": "cs_26", "source": "blind_codeswitch", "text": "الموديل بيعمل overfitting على الـ training data بشكل واضح جدًا"}
+{"id": "cs_27", "source": "blind_codeswitch", "text": "مستر أحمد عايز الـ report على Google Docs مش Word"}
+{"id": "cs_28", "source": "blind_codeswitch", "text": "لو الـ user نسي الـ password يجيله OTP على الموبايل"}
+{"id": "cs_29", "source": "blind_codeswitch", "text": "أنا حاسس إن الـ team كله عنده burnout من كتر الـ overtime"}
+{"id": "cs_30", "source": "blind_codeswitch", "text": "Jira فيها تلاتين ticket مفتوحين ومحدش بيقفل حاجة"}
+{"id": "cs_31", "source": "blind_codeswitch", "text": "الـ GPU اللي في المعمل مش كفاية نعمل fine-tuning لموديل بالحجم ده"}
+{"id": "cs_32", "source": "blind_codeswitch", "text": "هنعمل brainstorming session بكرة عشان نطلع بأفكار للـ launch"}
+{"id": "cs_33", "source": "blind_codeswitch", "text": "الـ interview كانت technical جدًا وسألوني في system design"}
+{"id": "cs_34", "source": "blind_codeswitch", "text": "حط الملف على الـ shared drive وابعتلي access"}
+{"id": "cs_35", "source": "blind_codeswitch", "text": "الـ cache مش بيتمسح وعشان كده الـ changes مش باينة"}
+{"id": "cs_36", "source": "blind_codeswitch", "text": "الـ TA قال إن المشروع لازم يبقى فيه documentation كويسة"}
+{"id": "cs_37", "source": "blind_codeswitch", "text": "اقفل الـ notifications وانت بتذاكر عشان تعرف تركز"}
+{"id": "cs_38", "source": "blind_codeswitch", "text": "إحنا محتاجين KPIs واضحة للـ quarter الجاي"}
+{"id": "cs_39", "source": "blind_codeswitch", "text": "أنا عملت fork للـ repo وهبعت pull request بالليل"}
+{"id": "cs_40", "source": "blind_codeswitch", "text": "اتفقنا على الـ scope خلاص، ابدأوا شغل على الـ MVP من النهارده"}
+{"id": "norm_01", "source": "blind_normalization", "category": "percentage", "text": "الخصم على الموبايلات ٣.٥٪ بس، مش مستاهلة", "spoken": ["الخصم على الموبايلات تلاتة ونص في المية بس، مش مستاهلة", "الخصم على الموبايلات تلاتة ونص بالمية بس، مش مستاهلة", "الخصم على الموبايلات تلاتة فاصلة خمسة في المية بس، مش مستاهلة"]}
+{"id": "norm_02", "source": "blind_normalization", "category": "percentage", "text": "نسبة النجاح في المادة دي 12.5% بس يا جدعان", "spoken": ["نسبة النجاح في المادة دي اتناشر ونص في المية بس يا جدعان", "نسبة النجاح في المادة دي اتناشر ونص بالمية بس يا جدعان", "نسبة النجاح في المادة دي اتناشر فاصلة خمسة في المية بس يا جدعان"]}
+{"id": "norm_03", "source": "blind_normalization", "category": "percentage", "text": "البطارية فاضل فيها 7% والشاحن مش معايا", "spoken": ["البطارية فاضل فيها سبعة في المية والشاحن مش معايا", "البطارية فاضل فيها سبعة بالمية والشاحن مش معايا"]}
+{"id": "norm_04", "source": "blind_normalization", "category": "percentage", "text": "الدقة طلعت ٩٤.٢٪ على بيانات الاختبار", "spoken": ["الدقة طلعت أربعة وتسعين فاصلة اتنين في المية على بيانات الاختبار", "الدقة طلعت أربعة وتسعين فاصلة اتنين بالمية على بيانات الاختبار"]}
+{"id": "norm_05", "source": "blind_normalization", "category": "percentage", "text": "التضخم وصل 25% السنة دي والأسعار نار", "spoken": ["التضخم وصل خمسة وعشرين في المية السنة دي والأسعار نار", "التضخم وصل خمسة وعشرين بالمية السنة دي والأسعار نار"]}
+{"id": "norm_06", "source": "blind_normalization", "category": "money", "text": "الشقة اتباعت بـ 1,250,000 جنيه في التجمع", "spoken": ["الشقة اتباعت بمليون ومتين وخمسين ألف جنيه في التجمع", "الشقة اتباعت بمليون ومتين خمسين ألف جنيه في التجمع", "الشقة اتباعت بمليون وربع جنيه في التجمع"]}
+{"id": "norm_07", "source": "blind_normalization", "category": "cardinal", "text": "عندي ٣ اجتماعات النهارده ورا بعض", "spoken": ["عندي تلات اجتماعات النهارده ورا بعض"]}
+{"id": "norm_08", "source": "blind_normalization", "category": "cardinal", "text": "الفيديو جاب 15000 مشاهدة في يوم واحد", "spoken": ["الفيديو جاب خمستاشر ألف مشاهدة في يوم واحد"]}
+{"id": "norm_09", "source": "blind_normalization", "category": "cardinal", "text": "سكان القاهرة تقريبًا ٢٢ مليون", "spoken": ["سكان القاهرة تقريبًا اتنين وعشرين مليون"]}
+{"id": "norm_10", "source": "blind_normalization", "category": "mixed", "text": "اشتريت ٢ كيلو طماطم بـ 30 جنيه", "spoken": ["اشتريت اتنين كيلو طماطم بتلاتين جنيه", "اشتريت كيلوين طماطم بتلاتين جنيه"]}
+{"id": "norm_11", "source": "blind_normalization", "category": "cardinal", "text": "الكتاب ده ٣٢٠ صفحة ومطلوب نخلصه في أسبوع", "spoken": ["الكتاب ده تلتمية وعشرين صفحة ومطلوب نخلصه في أسبوع", "الكتاب ده تلتمية عشرين صفحة ومطلوب نخلصه في أسبوع"]}
+{"id": "norm_12", "source": "blind_normalization", "category": "cardinal", "text": "الشركة عملت أرباح 3,750,000 السنة اللي فاتت", "spoken": ["الشركة عملت أرباح تلاتة مليون وسبعمية وخمسين ألف السنة اللي فاتت", "الشركة عملت أرباح تلاتة مليون وسبعمية خمسين ألف السنة اللي فاتت", "الشركة عملت أرباح تلاتة مليون وتلت ترباع السنة اللي فاتت"]}
+{"id": "norm_13", "source": "blind_normalization", "category": "ordinal", "text": "خد المركز الـ3 على الجمهورية في الثانوية", "spoken": ["خد المركز التالت على الجمهورية في الثانوية"]}
+{"id": "norm_14", "source": "blind_normalization", "category": "ordinal", "text": "أنا ساكن في الدور الـ١٢ والأسانسير عطلان", "spoken": ["أنا ساكن في الدور الاتناشر والأسانسير عطلان", "أنا ساكن في الدور اتناشر والأسانسير عطلان"]}
+{"id": "norm_15", "source": "blind_normalization", "category": "ordinal", "text": "دي المرة الـ2 اللي يتأخر فيها الأسبوع ده", "spoken": ["دي المرة التانية اللي يتأخر فيها الأسبوع ده"]}
+{"id": "norm_16", "source": "blind_normalization", "category": "ordinal", "text": "إحنا في القرن الـ21 ولسه بيطلبوا ورق مختوم", "spoken": ["إحنا في القرن الواحد وعشرين ولسه بيطلبوا ورق مختوم", "إحنا في القرن الواحد والعشرين ولسه بيطلبوا ورق مختوم", "إحنا في القرن الحادي والعشرين ولسه بيطلبوا ورق مختوم"]}
+{"id": "norm_17", "source": "blind_normalization", "category": "date", "text": "الامتحان يوم 15/3/2026 الساعة 9 الصبح", "spoken": ["الامتحان يوم خمستاشر تلاتة ألفين ستة وعشرين الساعة تسعة الصبح", "الامتحان يوم خمستاشر مارس ألفين ستة وعشرين الساعة تسعة الصبح", "الامتحان يوم خمستاشر شهر تلاتة ألفين ستة وعشرين الساعة تسعة الصبح"]}
+{"id": "norm_18", "source": "blind_normalization", "category": "date", "text": "الفرح يوم ٣ مارس ٢٠٢٦ إن شاء الله", "spoken": ["الفرح يوم تلاتة مارس ألفين ستة وعشرين إن شاء الله", "الفرح يوم تلاتة شهر تلاتة ألفين ستة وعشرين إن شاء الله", "الفرح يوم تلاتة مارس سنة ألفين ستة وعشرين إن شاء الله"]}
+{"id": "norm_19", "source": "blind_normalization", "category": "date", "text": "أنا مولود سنة ٢٠٠١ يعني أصغر منك", "spoken": ["أنا مولود سنة ألفين وواحد يعني أصغر منك"]}
+{"id": "norm_20", "source": "blind_normalization", "category": "date", "text": "آخر ميعاد للتقديم 1/10 فمتتأخرش", "spoken": ["آخر ميعاد للتقديم واحد عشرة فمتتأخرش", "آخر ميعاد للتقديم واحد أكتوبر فمتتأخرش", "آخر ميعاد للتقديم أول أكتوبر فمتتأخرش", "آخر ميعاد للتقديم واحد شهر عشرة فمتتأخرش"]}
+{"id": "norm_21", "source": "blind_normalization", "category": "date", "text": "العقد بيخلص 2026-12-31 ولازم نجدده", "spoken": ["العقد بيخلص واحد وتلاتين اتناشر ألفين ستة وعشرين ولازم نجدده", "العقد بيخلص واحد وتلاتين ديسمبر ألفين ستة وعشرين ولازم نجدده", "العقد بيخلص واحد وتلاتين شهر اتناشر ألفين ستة وعشرين ولازم نجدده"]}
+{"id": "norm_22", "source": "blind_normalization", "category": "time", "text": "الميتنج الساعة 3:30 العصر متتأخرش", "spoken": ["الميتنج الساعة تلاتة ونص العصر متتأخرش", "الميتنج الساعة تلاتة وتلاتين العصر متتأخرش"]}
+{"id": "norm_23", "source": "blind_normalization", "category": "time", "text": "هوصل البيت ١٠:١٥ مساءً", "spoken": ["هوصل البيت عشرة وربع بالليل", "هوصل البيت عشرة وربع مساءً", "هوصل البيت عشرة وخمستاشر بالليل", "هوصل البيت عشرة وخمستاشر مساءً"]}
+{"id": "norm_24", "source": "blind_normalization", "category": "time", "text": "القطر بيتحرك 7:45 الصبح من محطة مصر", "spoken": ["القطر بيتحرك تمانية إلا ربع الصبح من محطة مصر", "القطر بيتحرك سبعة وخمسة وأربعين الصبح من محطة مصر"]}
+{"id": "norm_25", "source": "blind_normalization", "category": "time", "text": "صحيني ٥:٢٠ الفجر عشان ألحق الطيارة", "spoken": ["صحيني خمسة وتلت الفجر عشان ألحق الطيارة", "صحيني خمسة وعشرين دقيقة الفجر عشان ألحق الطيارة"]}
+{"id": "norm_26", "source": "blind_normalization", "category": "range", "text": "المحاضرة من 11 لـ 1 في المدرج الكبير", "spoken": ["المحاضرة من حداشر لواحدة في المدرج الكبير", "المحاضرة من الساعة حداشر للساعة واحدة في المدرج الكبير"]}
+{"id": "norm_27", "source": "blind_normalization", "category": "money", "text": "فاتورة الكهربا جت 450 ج.م الشهر ده", "spoken": ["فاتورة الكهربا جت أربعمية وخمسين جنيه الشهر ده", "فاتورة الكهربا جت ربعمية وخمسين جنيه الشهر ده", "فاتورة الكهربا جت ربعمية خمسين جنيه الشهر ده"]}
+{"id": "norm_28", "source": "blind_normalization", "category": "money", "text": "الموبايل ده سعره EGP 18,999 في العرض", "spoken": ["الموبايل ده سعره تمنتاشر ألف وتسعمية وتسعة وتسعين جنيه في العرض", "الموبايل ده سعره تمنتاشر ألف وتسعمية تسعة وتسعين جنيه في العرض", "الموبايل ده سعره تسعتاشر ألف إلا جنيه في العرض"]}
+{"id": "norm_29", "source": "blind_normalization", "category": "money", "text": "حوّلتلك ٢٥٠ جنيه على فودافون كاش", "spoken": ["حوّلتلك ميتين وخمسين جنيه على فودافون كاش", "حوّلتلك ميتين خمسين جنيه على فودافون كاش"]}
+{"id": "norm_30", "source": "blind_normalization", "category": "money", "text": "كيلو الطماطم بقى بـ 37.5 جنيه", "spoken": ["كيلو الطماطم بقى بسبعة وتلاتين جنيه ونص", "كيلو الطماطم بقى بسبعة وتلاتين ونص", "كيلو الطماطم بقى بسبعة وتلاتين جنيه وخمسين قرش"]}
+{"id": "norm_31", "source": "blind_normalization", "category": "money", "text": "المرتب ٨٥٠٠ ج.م في الشهر ومش مكفي", "spoken": ["المرتب تمن تلاف وخمسمية جنيه في الشهر ومش مكفي", "المرتب تمانية آلاف وخمسمية جنيه في الشهر ومش مكفي", "المرتب تمن تلاف ونص في الشهر ومش مكفي"]}
+{"id": "norm_32", "source": "blind_normalization", "category": "phone", "text": "كلمني على 01012345678 بعد الضهر", "spoken": ["كلمني على صفر واحد صفر واحد اتنين تلاتة أربعة خمسة ستة سبعة تمانية بعد الضهر", "كلمني على صفر عشرة، واحد اتنين تلاتة، أربعة خمسة ستة، سبعة تمانية بعد الضهر", "كلمني على صفر عشرة، اتناشر، أربعة وتلاتين، ستة وخمسين، تمانية وسبعين بعد الضهر"]}
+{"id": "norm_33", "source": "blind_normalization", "category": "phone", "text": "رقم المندوب ٠١١٥٥٦٦٧٧٨٨ لو اتأخر", "spoken": ["رقم المندوب صفر حداشر، خمسة وخمسين، ستة وستين، سبعة وسبعين، تمانية وتمانين لو اتأخر", "رقم المندوب صفر واحد واحد خمسة خمسة ستة ستة سبعة سبعة تمانية تمانية لو اتأخر", "رقم المندوب صفر حداشر، خمسة خمسة، ستة ستة، سبعة سبعة، تمانية تمانية لو اتأخر"]}
+{"id": "norm_34", "source": "blind_normalization", "category": "phone", "text": "ابعتلي على الواتساب 01224567890", "spoken": ["ابعتلي على الواتساب صفر واحد اتنين اتنين أربعة خمسة ستة سبعة تمانية تسعة صفر", "ابعتلي على الواتساب صفر اتناشر، أربعة وعشرين، ستة وخمسين، تمانية وسبعين، تسعين", "ابعتلي على الواتساب صفر اتناشر، اتنين أربعة خمسة، ستة سبعة تمانية، تسعة صفر"]}
+{"id": "norm_35", "source": "blind_normalization", "category": "unit", "text": "المسافة من البيت للشغل ٢٥ كم كل يوم", "spoken": ["المسافة من البيت للشغل خمسة وعشرين كيلو كل يوم", "المسافة من البيت للشغل خمسة وعشرين كيلومتر كل يوم"]}
+{"id": "norm_36", "source": "blind_normalization", "category": "unit", "text": "نزلت 4.5 كجم في شهر واحد بس", "spoken": ["نزلت أربعة كيلو ونص في شهر واحد بس", "نزلت أربعة ونص كيلو في شهر واحد بس", "نزلت أربعة فاصلة خمسة كيلو في شهر واحد بس"]}
+{"id": "norm_37", "source": "blind_normalization", "category": "unit", "text": "باقة النت 140 GB في الشهر وبتخلص في أسبوعين", "spoken": ["باقة النت مية وأربعين جيجا في الشهر وبتخلص في أسبوعين", "باقة النت مية وأربعين جيجابايت في الشهر وبتخلص في أسبوعين", "باقة النت مية أربعين جيجا في الشهر وبتخلص في أسبوعين"]}
+{"id": "norm_38", "source": "blind_normalization", "category": "unit", "text": "الحرارة بكرة ٣٨° في القاهرة", "spoken": ["الحرارة بكرة تمانية وتلاتين درجة في القاهرة"]}
+{"id": "norm_39", "source": "blind_normalization", "category": "range", "text": "الأوردر هيوصل خلال 10-15 دقيقة", "spoken": ["الأوردر هيوصل خلال عشرة لخمستاشر دقيقة", "الأوردر هيوصل خلال عشرة خمستاشر دقيقة", "الأوردر هيوصل خلال من عشر دقايق لربع ساعة"]}
+{"id": "norm_40", "source": "blind_normalization", "category": "range", "text": "الإيجار هناك ما بين ٥٠٠٠-٧٠٠٠ جنيه في الشهر", "spoken": ["الإيجار هناك ما بين خمس تلاف وسبع تلاف جنيه في الشهر", "الإيجار هناك ما بين خمسة آلاف لسبعة آلاف جنيه في الشهر", "الإيجار هناك ما بين خمس لسبع تلاف جنيه في الشهر"]}
+{"id": "rob_01", "source": "blind_robustness", "type": "long_paragraph", "text": "امبارح كان يوم طويل أوي. صحيت متأخر عشان المنبه مرنش، ولبست على السريع ونزلت جري على المترو. طبعًا المترو كان زحمة موت، وفضلت واقف لحد محطة السادات وأنا ماسك في العمود ومش عارف أتنفس. وصلت الشغل متأخر نص ساعة، والمدير بصلي بصة كده من غير ما يقول حاجة، وده كان أوحش من لو كان زعق. قعدت على مكتبي ولقيت عشرين إيميل مستنييني، وكل واحد فيهم عايز حاجة شكل. بس الحمد لله، آخر اليوم الدنيا هديت، وروحت قعدت مع صحابي على القهوة وضحكنا لحد ما نسيت اليوم كله."}
+{"id": "rob_02", "source": "blind_robustness", "type": "long_paragraph", "text": "كل جمعة لازم نتجمع عند تيتة، دي عادة من وإحنا صغيرين. ماما بتصحى بدري وتنزل تجيب الخضار من السوق، وخالتي بتيجي ومعاها الحمام المحشي اللي محدش بيعرف يعمله زيها. العيال بيلعبوا في الصالة ويعملوا دوشة، وجدو قاعد قدام التلفزيون بيتفرج على الماتش وبيزعق في الحكم كأنه سامعه. وأول ما الأكل يجهز، الكل بيتلم على السفرة، وكل واحد يحكي اللي حصله في الأسبوع. ساعات بنتخانق على حاجات تافهة، بس في الآخر بنضحك ونشرب الشاي بالنعناع ونقعد لحد بالليل. بجد الأيام دي هي اللي بتفضل في الذاكرة."}
+{"id": "rob_03", "source": "blind_robustness", "type": "long_paragraph", "text": "ركبت الميكروباص من رمسيس رايح الهرم، وأول ما قعدت السواق شغّل مهرجانات بصوت عالي جدًا. الراجل اللي جنبي كان عمال يتكلم في التليفون ويزعق مع مراته عشان نسيت تجيب العيش. وفجأة واحدة ست قالت للسواق «على جنب يا أسطى»، وهو وقف في نص الطريق والعربيات اللي وراه عمالة تزمر. لما جيت أدفع الأجرة اكتشفت إن معايا ورقة بميتين بس، والسواق بصلي كأني عملت جريمة وقال «مفيش فكة يا كابتن». في الآخر واحد شاب طيب فكّهالي، ووصلت متأخر بس بصراحة كانت مشوار يتحكي."}
+{"id": "rob_04", "source": "blind_robustness", "type": "long_paragraph", "text": "أيام الامتحانات في الكلية دي حاجة كده مالهاش وصف. بنقعد في المكتبة من الصبح لحد ما يقفلوها علينا، وكل شوية حد يقول «يا جماعة المنهج ده مش هيخلص». أنا عن نفسي بذاكر على آخر لحظة دايمًا، وبقول لنفسي كل ترم إني هبدأ بدري، وطبعًا ولا مرة حصلت. ليلة الامتحان بشرب تلات كوبايات قهوة وأفضل صاحي لحد الفجر، وبعدين أدخل اللجنة وأنا مش شايف قدامي. بس الغريب إني في الآخر بعدّي، ومش عارف إزاي لحد دلوقتي. أكيد دعا أمي هو السبب."}
+{"id": "rob_05", "source": "blind_robustness", "type": "long_paragraph", "text": "من ساعة ما بقينا نشتغل من البيت وأنا حاسس إن اليوم مالوش أول من آخر. بصحى أفتح اللابتوب على طول من غير ما أغسل وشي حتى، وأفضل قاعد على نفس الكنبة لحد بالليل. أمي كل شوية تدخل تقولي «إنت لسه ما كلتش؟» وأنا أقولها «حاضر يا ماما خمس دقايق»، والخمس دقايق دول بيبقوا ساعتين. الميزة الوحيدة إني مش بضيع وقت في المواصلات، بس العيب إني بقيت مش بشوف حد خالص. ناوي من الشهر الجاي أروح أشتغل من كافيه مرة ولا اتنين في الأسبوع عشان أحس إني لسه عايش."}
+{"id": "rob_06", "source": "blind_robustness", "type": "long_paragraph", "text": "رمضان في مصر ليه طعم تاني خالص. الشوارع بتبقى متزينة بالفوانيس والزينة الملونة، وريحة الأكل بتطلع من كل بلكونة قبل المغرب بساعة. أنا بحب أوي اللحظة اللي قبل الأدان بخمس دقايق، لما الشارع كله يبقى فاضي والكل قاعد مستني. وبعد الفطار ننزل نصلي التراويح، وبعدها نقعد على القهوة لحد السحور. ومش ممكن أنسى المسحراتي اللي كان بيعدي على بيتنا وينادي على كل واحد باسمه، وإحنا صغيرين كنا بنستناه في البلكونة. حتى لو الدنيا اتغيرت، رمضان لسه هو رمضان."}
+{"id": "rob_07", "source": "blind_robustness", "type": "tongue_twister", "text": "خيط حرير على حيط خليل، خيط حرير على حيط خليل، خيط حرير على حيط خليل"}
+{"id": "rob_08", "source": "blind_robustness", "type": "tongue_twister", "text": "شربت شوربة شعرية سخنة في شقة شريف وشادي وشادي شاف الشوربة وشربها"}
+{"id": "rob_09", "source": "blind_robustness", "type": "tongue_twister", "text": "قمر قشّر القصب وقال للقطة قومي من قدامي قبل ما القصب يقع"}
+{"id": "rob_10", "source": "blind_robustness", "type": "repetitive", "text": "لا لا لا لا مش كده خالص، لا لا لا لا لا"}
+{"id": "rob_11", "source": "blind_robustness", "type": "repetitive", "text": "أيوه أيوه أيوه فاهم فاهم فاهم، خلاص خلاص خلاص"}
+{"id": "rob_12", "source": "blind_robustness", "type": "tongue_twister", "text": "عمي عمرو عمّر عمارة عالية في عين شمس وعمره ما عمّر عمارة زيها"}
+{"id": "rob_13", "source": "blind_robustness", "type": "short", "text": "أيوه"}
+{"id": "rob_14", "source": "blind_robustness", "type": "short", "text": "لأ طبعًا"}
+{"id": "rob_15", "source": "blind_robustness", "type": "short", "text": "ماشي يا عم"}
+{"id": "rob_16", "source": "blind_robustness", "type": "short", "text": "يا نهار أبيض"}
+{"id": "rob_17", "source": "blind_robustness", "type": "short", "text": "إيه؟"}
+{"id": "rob_18", "source": "blind_robustness", "type": "short", "text": "مش فاهم"}
+{"id": "rob_19", "source": "blind_robustness", "type": "intonation", "text": "إنت بتهزر؟! بجد بتتكلم جد؟!"}
+{"id": "rob_20", "source": "blind_robustness", "type": "intonation", "text": "يا سلام! هو ده اللي إنت عملته طول اليوم؟"}
+{"id": "rob_21", "source": "blind_robustness", "type": "intonation", "text": "إزاي يعني مش جاي؟ إحنا متفقين من أسبوع!"}
+{"id": "rob_22", "source": "blind_robustness", "type": "intonation", "text": "يا خبر أبيض! العربية اتسرقت؟!"}
+{"id": "rob_23", "source": "blind_robustness", "type": "intonation", "text": "مين اللي خلّص التورتة اللي كانت في التلاجة؟"}
+{"id": "rob_24", "source": "blind_robustness", "type": "intonation", "text": "هو أنا كل مرة لازم أفكرك؟! إيه ده بقى!"}
+{"id": "rob_25", "source": "blind_robustness", "type": "no_punctuation", "text": "أنا كنت لسه هكلمك والله بس التليفون فصل شحن ومعرفتش أشحنه غير دلوقتي"}
+{"id": "rob_26", "source": "blind_robustness", "type": "no_punctuation", "text": "بقولك ايه ما تيجي نخرج النهارده بالليل ونتعشى برا بدل القعدة دي"}
+{"id": "rob_27", "source": "blind_robustness", "type": "no_punctuation", "text": "هو انت مش قلتلي امبارح انك هتخلص الشغل ده الصبح طب ايه اللي حصل"}
+{"id": "rob_28", "source": "blind_robustness", "type": "no_punctuation", "text": "الواد ده من ساعة ما اتجوز محدش شافه خالص ولا بيرد على حد"}
+{"id": "rob_29", "source": "blind_robustness", "type": "no_punctuation", "text": "ابقى عدي على الصيدلية وانت راجع وهاتلي البنادول اللي بتاخده ماما"}
+{"id": "rob_30", "source": "blind_robustness", "type": "no_punctuation", "text": "يا عم سيبك منه ده طول عمره كده بيتكلم كتير ومبيعملش حاجة"}
+{"id": "cs_04__ref_2s", "source": "clone_condition", "text": "مين اللي عمل push على الـ main branch من غير review؟", "text_id": "cs_04", "condition": "ref_2s", "ref_seconds": 2.0}
+{"id": "cs_18__ref_2s", "source": "clone_condition", "text": "الـ API بترجع error 500 كل شوية ومش فاهم ليه", "text_id": "cs_18", "condition": "ref_2s", "ref_seconds": 2.0}
+{"id": "cs_12__ref_3s", "source": "clone_condition", "text": "عملت deploy امبارح بالليل والـ server وقع بعدها بساعة", "text_id": "cs_12", "condition": "ref_3s", "ref_seconds": 3.0}
+{"id": "cs_26__ref_3s", "source": "clone_condition", "text": "الموديل بيعمل overfitting على الـ training data بشكل واضح جدًا", "text_id": "cs_26", "condition": "ref_3s", "ref_seconds": 3.0}
+{"id": "cs_06__ref_4s", "source": "clone_condition", "text": "ابعتلي الـ link على WhatsApp عشان مش لاقي الإيميل خالص", "text_id": "cs_06", "condition": "ref_4s", "ref_seconds": 4.0}
+{"id": "cs_33__ref_4s", "source": "clone_condition", "text": "الـ interview كانت technical جدًا وسألوني في system design", "text_id": "cs_33", "condition": "ref_4s", "ref_seconds": 4.0}
+{"id": "cs_09__noisy_ref_10db", "source": "clone_condition", "text": "الـ dataset دي فيها missing values كتير أوي ومحتاجة cleaning", "text_id": "cs_09", "condition": "noisy_ref_10db", "snr_db": 10}
+{"id": "cs_24__noisy_ref_10db", "source": "clone_condition", "text": "النت فاصل والـ VPN مش راضي يشتغل، مش هعرف أحضر الـ standup", "text_id": "cs_24", "condition": "noisy_ref_10db", "snr_db": 10}
+{"id": "rob_20__noisy_ref_10db", "source": "clone_condition", "text": "يا سلام! هو ده اللي إنت عملته طول اليوم؟", "text_id": "rob_20", "condition": "noisy_ref_10db", "snr_db": 10}
+{"id": "cs_14__cross_gender", "source": "clone_condition", "text": "إيه رأيك نستخدم PostgreSQL بدل MongoDB في المشروع ده؟", "text_id": "cs_14", "condition": "cross_gender", "cross_gender": true}
+{"id": "rob_23__cross_gender", "source": "clone_condition", "text": "مين اللي خلّص التورتة اللي كانت في التلاجة؟", "text_id": "rob_23", "condition": "cross_gender", "cross_gender": true}
+{"id": "rob_29__cross_gender", "source": "clone_condition", "text": "ابقى عدي على الصيدلية وانت راجع وهاتلي البنادول اللي بتاخده ماما", "text_id": "rob_29", "condition": "cross_gender", "cross_gender": true}

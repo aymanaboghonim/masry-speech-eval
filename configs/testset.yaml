@@ -16,6 +16,23 @@ habibi:                            # Egyptian dialect, MGB-3-derived test split 
   ref_max_s: 10.0
   ref_disjoint_speakers: true      # cloning refs never share a speaker with target items
 
+# Cloning stress conditions (harness-owned; texts come from the blind set).
+# ref_seconds: crop the reference to this length; snr_db: mix white noise at this SNR;
+# cross_gender: use a reference of the other gender than the default reference.
+clone_conditions:
+  - {text_id: cs_04, condition: ref_2s, ref_seconds: 2.0}
+  - {text_id: cs_18, condition: ref_2s, ref_seconds: 2.0}
+  - {text_id: cs_12, condition: ref_3s, ref_seconds: 3.0}
+  - {text_id: cs_26, condition: ref_3s, ref_seconds: 3.0}
+  - {text_id: cs_06, condition: ref_4s, ref_seconds: 4.0}
+  - {text_id: cs_33, condition: ref_4s, ref_seconds: 4.0}
+  - {text_id: cs_09, condition: noisy_ref_10db, snr_db: 10}
+  - {text_id: cs_24, condition: noisy_ref_10db, snr_db: 10}
+  - {text_id: rob_20, condition: noisy_ref_10db, snr_db: 10}
+  - {text_id: cs_14, condition: cross_gender, cross_gender: true}
+  - {text_id: rob_23, condition: cross_gender, cross_gender: true}
+  - {text_id: rob_29, condition: cross_gender, cross_gender: true}
+
 fleurs:                            # read speech by Egyptian speakers (mostly MSA), CC-BY-4.0
   repo: google/fleurs
   revision: 70bb2e84b976b7e960aa89f1c648e09c59f894dd
