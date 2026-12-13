@@ -308,3 +308,30 @@ over trials. The sign test drops ties.
   exported with `scripts/export_listening.py`.
 
 The rater left no free-text comments.
+
+## Pronunciation issues reported by raters (portable listening test)
+
+A native rater left free-text comments on 6 trials. For each one, the clips were re-checked
+against the transcripts already produced by both ASRs (`results/scores_v2/asr_*`). A word counts
+as divergent when **both** ASRs disagree with the text there. This is a pointer for listening,
+not proof: ASR errors also happen on correct speech.
+
+| Item | Rater comment (gist) | Masry | Other system |
+|---|---|---|---|
+| egy_daily_09 (vs base) | Masry better, but «أختي» sounded bad | «مجموع حلو قوي» blurred (whisper: «مجموعة حلوية») | base: «أختي الصغيرة» → «ختي الصجرة», «نجحت» → «نجحد/نلحد», «حلو قوي» lost |
+| egy_daily_42 (vs base) | both bad; Masry less bad; «ميت» odd | «لبكره» → «أكرا/لأكرة»; «ميت جنيه» → «مية جنين» | base: «ميت جنيه لبكره» → «مية الدينية اللي بكرة» |
+| egy_daily_39 (vs base) | bad | **«الأتوبيس» garbled and «لدرجة إني وقفت» largely skipped** (both ASRs) | base: «الأتوبيس» → «إتوفس», «إني وقفت» → «أنه قفت» |
+| egy_daily_30 (vs Habibi) | both bad | «قريبة» → «رضة/رضقة»; «ومش» → «بمش» | Habibi: clean (spacing only) |
+| egy_daily_26 (vs Habibi) | very bad | «ابقى ابعتلي» merged (minor) | Habibi: «ابقى» dropped (minor) |
+| egy_daily_24 (vs Habibi) | both fine | «فاهم انت» → «مت / فهمت» (words swallowed) | Habibi: clean |
+
+**Patterns in Masry:**
+- Some words are swallowed or skipped mid-sentence (egy_daily_39, egy_daily_24).
+- Some consonants come out wrong («قريبة», «بكره»).
+- «ميت» (100) is read as «مية/100», which is acceptable.
+
+**Patterns in base:** the word-initial and «ـت» consonants are distorted («ختي», «نجحد»).
+
+Habibi-TTS was clean on the 3 items where the rater compared it, yet she rated those pairs as
+ties. This agrees with the listeners' overall preference for Masry: intelligibility is not what
+listeners are rewarding.
