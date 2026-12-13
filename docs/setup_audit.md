@@ -12,7 +12,7 @@ mislead users · **minor** = friction or docs.
 
 | # | Finding | Severity | Suggested fix |
 |---|---|---|---|
-| 1 | Loading peaks at ~13–14 GB **host RAM** (model built in fp32 on CPU, then the 4.6 GB checkpoint loaded on top). On a 12 GB WSL VM this went into swap for 20+ min and made the whole laptop unresponsive (disk at 100%). | **major** · category: upstream library (+ model-card docs; made visible by the 12 GB WSL cap) | Not caused by the Masry LoRA. Source: `voxcpm/model/voxcpm2.py` `VoxCPM2Model.from_local` (~L1111–1183): `cls(config, …)` builds params on CPU in default fp32, then `model.to(bf16)`, then `load_file(model.safetensors)` loads the whole 4.6 GB state dict into RAM, then `load_state_dict` copies it, and only then `.to(device)`. Related upstream: OpenBMB/VoxCPM#261 "Fix High Memory Usage" (open). Workaround: construct in bf16 (`masry_eval.loading.low_memory_init`). Built on GPU: **load in 29 s, ~2 GB process RSS**, but RoPE cos/sin buffers differ by 1 bf16 ulp from upstream (CUDA trig), so it is *not* bit-exact. Built on CPU in bf16: bit-identical in all 403 tensors (verified on a reduced-depth model; `scripts/verify_low_memory.py`). Full-size peak-RAM comparison pending. Note: generation is not bit-deterministic even upstream-vs-upstream, so equivalence is checked on weights/buffers, not audio. Card should state the ≥16 GB RAM requirement or document the low-memory path. |
+| 1 | Loading peaks at ~13–14 GB **host RAM** (model built in fp32 on CPU, then the 4.6 GB checkpoint loaded on top). On a 12 GB WSL VM this went into swap for 20+ min and made the whole laptop unresponsive (disk at 100%). | **major** · category: upstream library (+ model-card docs; made visible by the 12 GB WSL cap) | Not caused by the Masry LoRA. Source: `voxcpm/model/voxcpm2.py` `VoxCPM2Model.from_local` (~L1111–1183): `cls(config, …)` builds params on CPU in default fp32, then `model.to(bf16)`, then `load_file(model.safetensors)` loads the whole 4.6 GB state dict into RAM, then `load_state_dict` copies it, and only then `.to(device)`. Related upstream: issue OpenBMB/VoxCPM#261 "Fix High Memory Usage" (open), and the fix PR we opened, https://github.com/OpenBMB/VoxCPM/pull/485 (open, pending maintainer review). Harness workaround: `masry_eval.lowmem.from_local_lowmem`. It builds bf16 on the GPU, recomputes the RoPE buffers on the CPU exactly as upstream does, and streams the checkpoint tensor by tensor. **Equivalence PASS: all 403 tensors bit-identical** (`scripts/verify_low_memory.py`). Full-size load: 7.2 s, 6.0 GB peak RSS, of which about 5 GB is GPU memory mirrored by WSL2. An intermediate variant that built on the GPU without the RoPE fix differed by 1 bf16 ulp in 6 RoPE buffers. Generation is not bit-deterministic even upstream-vs-upstream, so equivalence is checked on weights and buffers. Card should state the ≥16 GB RAM requirement or document the low-memory path. |
 | 2 | The "dedicated Egyptian Text Normalizer" (e.g. `٨٥٪ → خمسة وتمانين فالمية`) is **not in the repo**, and the example uses `normalize=False`. voxcpm's built-in `normalize=True` uses `wetext` (zh/en rules), not Egyptian Arabic. The headline claim cannot be reproduced. | **major** | Publish the normalizer (code or package) and show it in the example, or remove the claim. |
 | 3 | `snapshot_download("OpenBMB/VoxCPM2")` uses a different casing than the canonical `openbmb/VoxCPM2`. The HF cache folder name is built from the string as typed, so anyone who already has `openbmb/VoxCPM2` cached downloads the 4.96 GB again. | minor (bandwidth) | Use `openbmb/VoxCPM2`. Same fix for `base_model` in `lora_config.json`. |
 | 4 | `snapshot_download(repo_id)` without `allow_patterns` also downloads the training-only `optimizer.pth`, `scheduler.pth` and `training_state.json`. | minor | `allow_patterns=["lora_weights.safetensors", "lora_config.json"]`, or move the training state to a branch. |
@@ -35,3 +35,19 @@ mislead users · **minor** = friction or docs.
 | 12:03 | Load | Same load with `low_memory_init` (GPU, bf16 construction): 29.4 s, ~2 GB RSS, 9.5 GB host RAM still free, swap unchanged. LoRA: 0 skipped keys. |
 | 12:10 | Card run | `scripts/model_card_example.py --low-memory` (card code verbatim except #3/#4 and the low-memory wrapper): `Loaded 384 LoRA parameters, skipped 0`, wrote 48 kHz `results/model_card/output_egyptian.wav`. **Conclusion: with the RAM caveat (#1) and a login (#7), the card's example works as written.** In `HF_HUB_OFFLINE=1` mode it fails because a sha-pinned download records no `refs/main`. That is expected HF behaviour, not a card issue. |
 | 12:01 | Card | Read the card's code (#2, #3, #4). Card recommends prepending `"، "` as an onset buffer; the harness mirrors that via `generation.text_prefix`. The card lists exact transcripts for the 4 samples; useful for prompt-based cloning and CER in phase B. |
+
+
+### 2026-12-13 — WSL2 / Windows commit exhaustion during generation
+
+Under WSL2, the VM's RAM (including page cache and memory the guest has freed but not yet
+returned) and the CUDA allocations all count against the Windows commit limit (33 GB here).
+- A package install running alongside generation pushed the VM to 17.7 GB of commit. Windows
+  logged "low virtual memory" and restarted the WSL VM; generation was interrupted with no data
+  lost.
+- Mitigations in `scripts/run_all.sh`:
+  - no concurrent heavy jobs;
+  - a per-stage cgroup cap;
+  - a watchdog that stops a stage when Windows free commit falls below a floor;
+  - a wait for at least 8.5 GB of free commit before any GPU stage;
+  - an automatic resume.
+- Category: environment (WSL2 + 16 GB host). Not a model problem.

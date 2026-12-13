@@ -10,6 +10,8 @@
   - Nano-vLLM-VoxCPM, which supports LoRA at runtime;
   - vLLM-Omni, with native VoxCPM2 support;
   - llama.cpp-omni, using GGUF.
+- Upstream has no CI on pull requests; its only GitHub workflow publishes to PyPI. Five tests in
+  `tests/test_training_data.py` already fail on `main`.
 - All latency numbers in this report use the plain PyTorch `voxcpm` runtime with
   `optimize=False`, as the model card recommends.
 - We have not tested whether the Masry LoRA works with the faster runtimes. That is a possible
