@@ -273,3 +273,38 @@ Wilcoxon at 0.05/5.
 | Power, worst of the 5 metrics | 26% | 60% | 81% | 92% |
 
 So about 150–200 everyday sentences would confirm the Masry–base gap on everyday text alone.
+
+## Listening test v2 (blind CMOS, one rater: anecdotal)
+
+**Setup:** 22 trials on clean texts (`listening_test/plan.json`, seed 20261214), loudness-matched
+and blind, with order and A/B side randomized per rater. The rater was the project owner (a
+native Egyptian), on 2026-12-13, and took about 8 minutes. Answers are in
+`results/listening_v2/`; the analysis is `scripts/analyze_listening_v2.py`.
+
+**Attention checks:** passed (scores 0 and +1 on identical pairs).
+
+CMOS runs from −3 to +3, and positive means Masry was preferred. The CI is a 95% bootstrap
+over trials. The sign test drops ties.
+
+| Comparison | Texts | n | Mean CMOS [95% CI] | Masry win / tie / loss | Sign p |
+|---|---|---|---|---|---|
+| Masry vs Habibi-TTS | all | 10 | **+1.2** [+0.2, +2.2] | 7 / 0 / 3 | 0.34 |
+| | everyday | 5 | +1.6 [+0.2, +2.8] | 4 / 0 / 1 | 0.38 |
+| | code-switch | 5 | +0.8 [−0.6, +2.2] | 3 / 0 / 2 | 1.00 |
+| Masry vs base VoxCPM2 | all | 10 | +0.2 [−0.3, +0.7] | 3 / 5 / 2 | 1.00 |
+| | everyday | 5 | 0.0 [−0.6, +0.6] | 1 / 3 / 1 | 1.00 |
+| | code-switch | 5 | +0.4 [−0.4, +1.2] | 2 / 2 / 1 | 1.00 |
+
+**What this shows:**
+- This native listener preferred Masry over Habibi-TTS in 7 of 10 pairs. That is the opposite
+  of every automated metric, which ranks Habibi-TTS first (CER, SIM, UTMOS22, DNSMOS).
+- Masry and base were mostly judged equal.
+
+**Limits:**
+- One rater and 10 pairs per comparison, so this is **anecdotal**. No sign test is significant,
+  and the bootstrap CI over trials ignores rater variance.
+- The disagreement with the automated metrics is the main open question.
+- Confirming it needs at least 3 native raters. The test takes about 10 minutes and can be
+  exported with `scripts/export_listening.py`.
+
+The rater left no free-text comments.

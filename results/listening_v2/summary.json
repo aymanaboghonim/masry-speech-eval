@@ -1,0 +1,100 @@
+{
+ "raters": [
+  "Ayman"
+ ],
+ "n_answers": 22,
+ "attention": {
+  "Ayman": [
+   0,
+   1
+  ]
+ },
+ "cmos": {
+  "habibi_tts|all": {
+   "n": 10,
+   "mean": 1.2,
+   "ci": [
+    0.2,
+    2.2
+   ],
+   "win_tie_loss": [
+    7,
+    0,
+    3
+   ],
+   "sign_p": 0.34375
+  },
+  "habibi_tts|blind_codeswitch": {
+   "n": 5,
+   "mean": 0.8,
+   "ci": [
+    -0.6,
+    2.2
+   ],
+   "win_tie_loss": [
+    3,
+    0,
+    2
+   ],
+   "sign_p": 1.0
+  },
+  "habibi_tts|egy_daily": {
+   "n": 5,
+   "mean": 1.6,
+   "ci": [
+    0.2,
+    2.8
+   ],
+   "win_tie_loss": [
+    4,
+    0,
+    1
+   ],
+   "sign_p": 0.375
+  },
+  "voxcpm2_base|all": {
+   "n": 10,
+   "mean": 0.2,
+   "ci": [
+    -0.3,
+    0.7024999999999636
+   ],
+   "win_tie_loss": [
+    3,
+    5,
+    2
+   ],
+   "sign_p": 1.0
+  },
+  "voxcpm2_base|blind_codeswitch": {
+   "n": 5,
+   "mean": 0.4,
+   "ci": [
+    -0.4,
+    1.2
+   ],
+   "win_tie_loss": [
+    2,
+    2,
+    1
+   ],
+   "sign_p": 1.0
+  },
+  "voxcpm2_base|egy_daily": {
+   "n": 5,
+   "mean": 0.0,
+   "ci": [
+    -0.6,
+    0.6
+   ],
+   "win_tie_loss": [
+    1,
+    3,
+    1
+   ],
+   "sign_p": 1.0
+  }
+ },
+ "comments": [],
+ "note": "ANECDOTAL: one rater; describes one listener's judgements."
+}
