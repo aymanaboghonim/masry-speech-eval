@@ -181,3 +181,33 @@ bash scripts/run_all.sh testset generate gt evalenv habibi latency score aggrega
 
 Every stage resumes from per-item outputs. Scorer model revisions are pinned in
 `scripts/score.py`; generated audio is not committed.
+
+## Sensitivity to test-text quality
+
+The pilot listener found that many Habibi EGY texts are verbatim transcripts of spontaneous
+speech (fillers, cut-off words, mid-clause fragments), and that FLEURS is read MSA (see
+docs/limitations.md). `scripts/flag_text_quality.py` flags 45 of the 100 Habibi EGY items.
+`scripts/sensitivity_text_quality.py` recomputes the headline metrics on each subset; the
+full table is in `results/sensitivity_text_quality.csv`.
+
+| Subset | n | CER w2v (Habibi / Masry / base) | SIM | UTMOS22 | DNSMOS OVRL |
+|---|---|---|---|---|---|
+| Well-formed Egyptian (clean Habibi + blind robustness) | 85 | 0.061 / 0.100 / 0.179 | 0.735 / 0.663 / 0.694 | 2.39 / 2.22 / 2.04 | 3.12 / 2.79 / 2.64 |
+| Habibi EGY, clean texts | 55 | 0.043 / 0.064 / 0.116 | 0.771 / 0.705 / 0.752 | 2.36 / 2.25 / 2.12 | 3.17 / 2.87 / 2.73 |
+| Habibi EGY, flagged texts | 45 | 0.051 / 0.078 / 0.142 | 0.784 / 0.733 / 0.774 | 2.32 / 2.25 / 2.11 | 3.23 / 2.97 / 2.88 |
+| FLEURS (MSA) | 40 | 0.035 / 0.067 / 0.104 | 0.776 / 0.726 / 0.763 | 2.37 / 2.26 / 2.20 | 3.19 / 2.99 / 2.93 |
+| All clean-reference items (headline) | 170 | 0.052 / 0.087 / 0.151 | 0.758 / 0.696 / 0.732 | 2.36 / 2.24 / 2.10 | 3.17 / 2.89 / 2.77 |
+
+**The ranking does not change in any subset.**
+- On CER, UTMOS22 and DNSMOS the order is Habibi-TTS > Masry > base everywhere.
+- On SIM it is Habibi-TTS > base > Masry everywhere.
+- On well-formed Egyptian text, Masry beats base on CER (−0.079, 95% CI [−0.116, −0.043]),
+  UTMOS22 (+0.18) and DNSMOS (+0.15), and is behind base on SIM (−0.031). All paired
+  p < 0.002.
+- The Masry–base CER gap is about the same on clean and flagged Habibi texts (−0.052 vs −0.063).
+- Masry stays behind Habibi-TTS on CER, SIM and DNSMOS in every subset. On UTMOS22 the
+  Masry–Habibi gap is not significant within the Habibi EGY subsets (p = 0.28 and 0.50).
+
+So the disfluent transcripts lower absolute scores slightly but do not drive the conclusions.
+They do make those items unsuitable for human naturalness judgements, which is why the pilot
+listening run was discarded.
