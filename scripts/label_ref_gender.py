@@ -39,9 +39,8 @@ def main() -> None:
         r["gender"] = "male" if f0 < THRESHOLD_HZ else "female"
         r["gender_method"] = f"median_f0_pyin<{THRESHOLD_HZ:.0f}Hz"
         r["gender_ambiguous"] = bool(AMBIGUOUS[0] <= f0 <= AMBIGUOUS[1])
-        print(
-            f"{r['id']}: f0={f0:6.1f} Hz -> {r['gender']}{' (ambiguous)' if r['gender_ambiguous'] else ''}"
-        )
+        flag = " (ambiguous)" if r["gender_ambiguous"] else ""
+        print(f"{r['id']}: f0={f0:6.1f} Hz -> {r['gender']}{flag}")
     atomic_write_text(
         args.refs, "".join(__import__("json").dumps(r, ensure_ascii=False) + "\n" for r in refs)
     )
