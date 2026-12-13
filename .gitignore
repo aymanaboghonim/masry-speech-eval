@@ -61,3 +61,4 @@ data/testset/review_v2.json
 results/listening_portable/
 listening_portable/answers/
 listening_test/plan_own_voice.json
+listening_portable/answers_late/

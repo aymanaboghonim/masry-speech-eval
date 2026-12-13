@@ -412,3 +412,22 @@ This section replaces the single-rater result above as the listening-test result
    - 10 trials per comparison per rater.
    - Mixed listening conditions (some raters used no headphones).
    - The stopping rule was set mid-study.
+
+### Post-closure rater (R8, sensitivity only)
+
+One more code arrived after the study closed. **The primary result above is unchanged.**
+- **R8:** other region, no headphones, attention 0 and 0 (pass).
+- **R8's scores:** Masry vs Habibi-TTS +1.4, Masry vs base −0.1. On the base comparison, R8
+  scored everyday −0.8 and code-switch +0.6.
+
+| Set | Masry vs Habibi-TTS | Masry vs base | vs base, everyday | vs base, code-switch |
+|---|---|---|---|---|
+| Primary (6 passing) | +1.33 [+0.88, +1.82], 6/6 | +0.62 [+0.20, +1.03], 6/6 | +0.27 [−0.30, +0.80] | +0.97 [+0.47, +1.50] |
+| 6 passing + R8 (7) | +1.34 [+0.93, +1.77], 7/7, p = 0.016 | +0.51 [+0.09, +0.96], 6/7, p = 0.13 | +0.11 [−0.54, +0.69] | +0.91 [+0.46, +1.40] |
+| All 8 (incl. R5) | +1.39 [+1.00, +1.80], 8/8, p = 0.008 | +0.56 [+0.15, +0.97], 7/8, p = 0.07 | +0.27 [−0.38, +0.88] | +0.85 [+0.37, +1.32] |
+
+Adding R8 changes no direction and no CI's relation to 0:
+- Masry vs Habibi-TTS is stronger.
+- Masry vs base overall stays positive, but R8 is the first rater not to favour Masry, so the
+  rater-level sign test weakens.
+- Everyday sentences vs base remain a tie.
