@@ -40,3 +40,8 @@ results/logs/
 .venv-eval/
 # Ground-truth audio extracted from public datasets (re-create with scripts/extract_gt.py)
 data/gt/
+# Listening test: loudness-matched audio, per-rater session token maps, exported bundle
+results/listening/audio/
+results/listening/audio_own_voice/
+results/listening/sessions/
+results/listening_test_bundle.zip

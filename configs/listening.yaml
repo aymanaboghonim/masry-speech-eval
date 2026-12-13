@@ -1,0 +1,37 @@
+# Phase C blind listening test (docs/listening_test.md). Items are drawn by
+# scripts/build_listening.py with this seed; the resulting selection is written to
+# listening_test/plan.json (committed) so every rater hears the same clips.
+seed: 20261213
+gen_dir: results/gen
+manifest: data/testset/manifest.jsonl
+audio_out: results/listening/audio     # loudness-matched copies (gitignored)
+plan_out: listening_test/plan.json
+target_rms_dbfs: -23.0                  # RMS loudness matching; peaks limited to -1 dBFS
+max_clip_seconds: 14.0                  # keep pairs short: skip items longer than this
+
+cmos:                                   # paired comparisons, Masry vs other (A/B side random)
+  comparisons: [voxcpm2_base, habibi_tts]
+  per_block:                            # items per comparison, per block (no item reused)
+    habibi_egy: 4
+    fleurs_ar_eg: 4
+    blind_codeswitch: 4
+    blind_robustness: 3
+  exclude_robustness_types: [long_paragraph]
+  attention_checks: 2                   # identical clip on both sides; expected answer 0
+
+codeswitch:
+  items: 12
+  systems: [masry, voxcpm2_base, habibi_tts]
+
+numbers:
+  items: 10
+  systems: [masry, voxcpm2_base, habibi_tts]
+
+own_voice:                              # section d, only if the reference recording exists
+  recording_candidates:
+    - /mnt/c/Users/ayman.AYMAN/Downloads/ayman_ref.wav
+    - /mnt/c/Users/ayman.AYMAN/Downloads/ayman_ref.m4a
+  transcript: "أنا اسمي أيمن، وبشتغل في مجال الذكاء الاصطناعي من كام سنة. النهارده بسجّل المقطع ده عشان نجرّب صوتي في اختبار بسيط، وإن شاء الله النتيجة تطلع حلوة."
+  codeswitch_items: 3
+  plain_items: 3
+  systems: [masry, voxcpm2_base, habibi_tts]

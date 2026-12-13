@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار استماع</title>
+<style>
+  :root { --fg:#1d1d1f; --muted:#6b6b70; --line:#d9d9de; --accent:#2f5fd0; --bg:#fafafa; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", sans-serif; color:var(--fg);
+         background:var(--bg); line-height:1.6; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 18px 60px; }
+  h1 { font-size: 1.4rem; margin: 0 0 8px; }
+  h2 { font-size: 1.15rem; margin: 0 0 8px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px; margin-top:16px; }
+  .muted { color:var(--muted); font-size:.92rem; }
+  .text { font-size:1.25rem; background:#f3f4f7; border-radius:8px; padding:12px 14px; margin:10px 0 16px; }
+  .text bdi { unicode-bidi: plaintext; }
+  .clips { display:flex; gap:14px; flex-wrap:wrap; }
+  .clip { flex:1 1 300px; border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .clip b { display:block; margin-bottom:6px; }
+  audio { width:100%; }
+  .scale { display:flex; gap:6px; flex-wrap:wrap; margin:12px 0; }
+  .scale label, .opts label { border:1px solid var(--line); border-radius:8px; padding:8px 10px; cursor:pointer;
+         flex:1 1 auto; text-align:center; font-size:.92rem; background:#fff; }
+  .scale input, .opts input { display:none; }
+  .scale input:checked + span, .opts input:checked + span { font-weight:700; color:var(--accent); }
+  .scale label:has(input:checked), .opts label:has(input:checked) { border-color:var(--accent); background:#eef3ff; }
+  .opts { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0 14px; }
+  .q { margin-top:12px; font-weight:600; }
+  textarea, input[type=text] { width:100%; font:inherit; padding:8px; border:1px solid var(--line); border-radius:8px; }
+  button { font:inherit; padding:10px 22px; border-radius:8px; border:0; background:var(--accent); color:#fff; cursor:pointer; }
+  button[disabled] { background:#aab4cc; cursor:not-allowed; }
+  .bar { height:6px; background:#e6e7ec; border-radius:3px; overflow:hidden; margin-top:6px; }
+  .bar > div { height:100%; background:var(--accent); width:0; }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:16px; }
+  .err { color:#b00020; }
+</style>
+</head>
+<body>
+<main>
+  <h1>اختبار استماع — كلام مصري</h1>
+  <div class="muted">الأصوات كلها متولّدة بالكمبيوتر، وأسماء الأنظمة مخفية. استخدم سماعات لو تقدر.</div>
+  <div id="app"></div>
+</main>
+<script>
+const app = document.getElementById("app");
+let state = { rater: "", slug: "", trials: [], done: new Set(), i: 0 };
+
+const SECTIONS = {
+  cmos: { title: "الجزء الأول: مقارنة بين تسجيلين",
+    intro: "هتسمع نفس الجملة بصوتين (أ) و(ب). قارن بينهم: أنهي واحد أطبع كمصري وأوضح في النطق؟ اسمع الاتنين للآخر قبل ما تختار. لو مش فارقين معاك اختار «زي بعض»." },
+  codeswitch: { title: "الجزء التاني: الكلام المخلوط عربي وإنجليزي",
+    intro: "هتسمع جملة فيها كلمات إنجليزي. قيّم نطق الكلمات الإنجليزي، وقد إيه الخلط بين العربي والإنجليزي طبيعي." },
+  numbers: { title: "الجزء التالت: الأرقام والتواريخ",
+    intro: "هتشوف الجملة مكتوبة بالأرقام وتسمعها. هل كل رقم/تاريخ/وقت اتقري صح بالمصري؟ (أي طريقة قراية مقبولة طالما المعنى صح)" },
+  own_voice: { title: "الجزء الرابع: صوتك إنت",
+    intro: "الجمل دي اتولدت بتقليد صوتك من التسجيل اللي بعته. قيّم: قد إيه الصوت شبهك؟" },
+};
+
+function esc(s) { return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+async function api(path, body) {
+  const r = await fetch(path, { method: "POST", headers: {"Content-Type":"application/json"},
+                                body: JSON.stringify(body) });
+  if (!r.ok) throw new Error((await r.json()).error || r.status);
+  return r.json();
+}
+
+function startScreen(msg) {
+  app.innerHTML = `<div class="card">
+    <h2>قبل ما نبدأ</h2>
+    <p>الاختبار حوالي ٣٠ دقيقة، وفيه ٣ أجزاء. إجاباتك بتتحفظ أول بأول، فلو قفلت الصفحة تقدر ترجع تكمّل بنفس الاسم.</p>
+    <p class="q">اسمك (أو أي اسم مستعار ثابت):</p>
+    <input type="text" id="rater" autocomplete="off">
+    <div class="row"><span class="err">${msg || ""}</span><button id="go">ابدأ</button></div></div>`;
+  document.getElementById("go").onclick = async () => {
+    const rater = document.getElementById("rater").value.trim();
+    if (!rater) return startScreen("اكتب اسم الأول");
+    try {
+      const s = await api("/api/session", { rater });
+      state = { rater, slug: s.rater_slug, trials: s.trials, done: new Set(s.answered), i: 0 };
+      next();
+    } catch (e) { startScreen("حصلت مشكلة: " + e.message); }
+  };
+}
+
+let lastSection = null;
+function next() {
+  while (state.i < state.trials.length && state.done.has(state.trials[state.i].tid)) state.i++;
+  if (state.i >= state.trials.length) return finish();
+  const t = state.trials[state.i];
+  if (t.kind !== lastSection) { lastSection = t.kind; return sectionIntro(t.kind); }
+  render(t);
+}
+
+function sectionIntro(kind) {
+  const s = SECTIONS[kind];
+  const n = state.trials.filter(t => t.kind === kind).length;
+  app.innerHTML = `<div class="card"><h2>${s.title}</h2><p>${s.intro}</p>
+    <p class="muted">${n} سؤال في الجزء ده.</p><div class="row"><span></span><button id="c">يلا</button></div></div>`;
+  document.getElementById("c").onclick = () => render(state.trials[state.i]);
+}
+
+function radios(name, opts) {
+  return `<div class="${name === "cmos" ? "scale" : "opts"}">` + opts.map(([v, l]) =>
+    `<label><input type="radio" name="${name}" value="${v}"><span>${l}</span></label>`).join("") + `</div>`;
+}
+
+function render(t) {
+  const total = state.trials.length, doneN = state.done.size;
+  const started = performance.now();
+  const listens = t.clips.map(() => 0);
+  const clipHtml = t.clips.map((tok, k) => `<div class="clip"><b>${t.clips.length > 1 ? (k ? "(ب)" : "(أ)") : "التسجيل"}</b>
+      <audio controls preload="auto" data-k="${k}" src="/audio/${state.slug}/${tok}"></audio></div>`).join("");
+  let qs = "";
+  if (t.kind === "cmos") {
+    qs = `<div class="q">أنهي واحد أطبع كمصري وأوضح في النطق؟</div>` + radios("cmos", [
+      ["-3","(أ) أحسن بكتير"],["-2","(أ) أحسن"],["-1","(أ) أحسن شوية"],["0","زي بعض"],
+      ["1","(ب) أحسن شوية"],["2","(ب) أحسن"],["3","(ب) أحسن بكتير"]]) +
+      `<div class="q">تعليق (اختياري)</div><textarea id="comment" rows="2"></textarea>`;
+  } else if (t.kind === "codeswitch") {
+    qs = `<div class="q">الكلمات الإنجليزي اتنطقت صح؟</div>` + radios("en", [
+      ["all","كلها صح"],["most","معظمها"],["few","قليل منها"],["none","ولا واحدة"]]) +
+      `<div class="q">الخلط بين العربي والإنجليزي طبيعي قد إيه؟</div>` + radios("mix", [
+      ["1","١ — مش طبيعي خالص"],["2","٢"],["3","٣"],["4","٤"],["5","٥ — طبيعي جدًا"]]);
+  } else if (t.kind === "numbers") {
+    qs = `<div class="q">كل الأرقام/التواريخ/الأوقات اتقرت صح؟</div>` + radios("num", [
+      ["yes","أيوه كلها"],["partly","جزء منها"],["no","لأ"]]) +
+      `<div class="q">لو فيه غلط، إيه اللي اتقرا غلط؟ (اختياري)</div><input type="text" id="what">`;
+  } else if (t.kind === "own_voice") {
+    qs = `<div class="q">الصوت ده شبه صوتك قد إيه؟</div>` + radios("smos", [
+      ["1","١ — مش شبهي خالص"],["2","٢"],["3","٣"],["4","٤"],["5","٥ — ده أنا"]]);
+  }
+  app.innerHTML = `<div class="card">
+    <div class="muted">${SECTIONS[t.kind].title} — سؤال ${doneN + 1} من ${total}</div>
+    <div class="bar"><div style="width:${(100*doneN/total).toFixed(1)}%"></div></div>
+    <div class="text"><bdi>${esc(t.text)}</bdi></div>
+    <div class="clips">${clipHtml}</div>${qs}
+    <div class="row"><span class="err" id="err"></span><button id="save" disabled>التالي</button></div></div>`;
+  const auds = [...app.querySelectorAll("audio")];
+  const played = auds.map(() => false);
+  const btn = document.getElementById("save");
+  const ready = () => {
+    const need = t.kind === "cmos" ? ["cmos"] : t.kind === "codeswitch" ? ["en","mix"]
+               : t.kind === "numbers" ? ["num"] : ["smos"];
+    const ok = need.every(n => app.querySelector(`input[name=${n}]:checked`)) && played.every(Boolean);
+    btn.disabled = !ok;
+    document.getElementById("err").textContent = played.every(Boolean) ? "" : "اسمع التسجيل" + (auds.length > 1 ? "ين" : "") + " للآخر الأول";
+  };
+  auds.forEach((a, k) => {
+    a.addEventListener("play", () => { listens[k]++; auds.forEach((o, j) => { if (j !== k) o.pause(); }); });
+    a.addEventListener("ended", () => { played[k] = true; ready(); });
+  });
+  app.querySelectorAll("input[type=radio]").forEach(r => r.addEventListener("change", ready));
+  ready();
+  btn.onclick = async () => {
+    const val = n => (app.querySelector(`input[name=${n}]:checked`) || {}).value;
+    const answer = t.kind === "cmos" ? { score: +val("cmos"), comment: document.getElementById("comment").value }
+      : t.kind === "codeswitch" ? { english: val("en"), naturalness: +val("mix") }
+      : t.kind === "numbers" ? { correct: val("num"), what_wrong: document.getElementById("what").value }
+      : { similarity: +val("smos") };
+    btn.disabled = true;
+    try {
+      await api("/api/answer", { rater: state.rater, tid: t.tid, answer, listen_counts: listens,
+                                 seconds_on_trial: Math.round((performance.now() - started) / 100) / 10 });
+      state.done.add(t.tid); state.i++; next();
+    } catch (e) { document.getElementById("err").textContent = "ما اتحفظش: " + e.message; btn.disabled = false; }
+  };
+}
+
+function finish() {
+  app.innerHTML = `<div class="card"><h2>خلصت، شكرًا!</h2><p>كل إجاباتك اتحفظت. تقدر تقفل الصفحة.</p></div>`;
+}
+
+startScreen();
+</script>
+</body>
+</html>
