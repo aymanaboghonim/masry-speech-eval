@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>اختبار استماع — كلام مصري</title>
+<title>اختبار استماع: أصوات مصري</title>
+<meta name="claude:search" content="A short blind listening test in Egyptian Arabic. The listener hears the same sentence spoken by two computer voices, A and B, and rates which sounds more natural on a seven-point scale. About ten minutes, 22 pairs, right-to-left Arabic layout. Also called a CMOS or A/B preference test.">
 <style>
-  :root { --fg:#1d1d1f; --muted:#6b6b70; --line:#d9d9de; --accent:#2f5fd0; --bg:#fafafa; }
+  :root { color-scheme:light;  --fg:#1d1d1f; --muted:#6b6b70; --line:#d9d9de; --accent:#2f5fd0; --bg:#fafafa; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif; color:var(--fg); background:var(--bg); line-height:1.6; }
   main { max-width:860px; margin:0 auto; padding:18px 14px 60px; }
@@ -43,10 +44,18 @@
 const DATA = /*__DATA__*/null;
 const KEY = "lt_" + DATA.test_id;
 // Optional Claude-artifact storage: never block on it.
-let DB = null;
-const dbReady = new Promise(res => { const t = setTimeout(() => res(null), 10000);
-  try { if (window.claude && window.claude.use) window.claude.use("db").then(d => { clearTimeout(t); DB = d; res(d); }, () => { clearTimeout(t); res(null); });
-        else { clearTimeout(t); res(null); } } catch (e) { clearTimeout(t); res(null); } });
+function useCap(name) {
+  return new Promise(res => { const t = setTimeout(() => res(null), 10000);
+    try { if (window.claude && window.claude.use) window.claude.use(name).then(d => { clearTimeout(t); res(d); }, () => { clearTimeout(t); res(null); });
+          else { clearTimeout(t); res(null); } } catch (e) { clearTimeout(t); res(null); } });
+}
+const dbReady = useCap("db");
+const userReady = useCap("user");
+async function docId() {  // one doc per signed-in viewer, so rules can keep raters apart
+  const u = await userReady;
+  try { const id = u && await u.id(); if (id) return id; } catch (e) {}
+  return S.id;
+}
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
 const $ = s => document.querySelector(s);
 const app = $("#app");
@@ -64,6 +73,7 @@ function radios(name, opts, cls) { return `<div class="${cls}">` + opts.map(([v,
 function start(msg) {
   app.innerHTML = `<div class="card"><h2>قبل ما نبدأ</h2>
     <p>هتسمع ${DATA.trials.length} مرة نفس الجملة بصوتين (أ) و(ب)، وتختار أنهي صوت طبيعي أكتر، كأنه واحد مصري بيتكلم بجد، وكلامه واضح. الاختبار حوالي ١٠ دقايق. إجاباتك بتتحفظ على الجهاز، فلو قفلت الصفحة وفتحتها تاني هتكمّل من مكانك.</p>
+    <p class="muted">إجاباتك والاسم اللي هتكتبه بيتحفظوا ويتبعتوا لصاحب الاختبار عشان يحلل النتايج، وبس. ممكن تكتب اسم مستعار.</p>
     <div class="q">اسمك (أو أي اسم مستعار):</div><input type="text" id="name" autocomplete="off">
     <div class="q">إنت من القاهرة ولا محافظة تانية؟</div>${radios("city", [["cairo","القاهرة/الجيزة"],["other","محافظة تانية"]], "opts")}
     <div class="q">العربي المصري لغتك الأم؟</div>${radios("native", [["yes","أيوه"],["no","لأ"]], "opts")}
@@ -133,7 +143,7 @@ async function saveOnline(el) {
   if (!db) return;  // standalone file: nothing to do
   el.textContent = "بنحفظ إجاباتك أونلاين…";
   try {
-    await db.collection("responses").doc(S.id).set({ test_id: S.test_id, rater: S.rater, seed: S.seed,
+    await db.collection("responses").doc(await docId()).set({ uid: S.id, test_id: S.test_id, rater: S.rater, seed: S.seed,
       started: S.started, finished: S.finished, answers: S.answers, attention: attention() });
     S.saved_online = true; save();
     el.textContent = "✓ إجاباتك اتحفظت أونلاين، مش محتاج تبعت حاجة. لو حابب تتأكد، ابعت الكود كمان.";
@@ -153,6 +163,7 @@ function finish() {
     <p class="muted">على الموبايل الأسهل: دوس «انسخ الكود» وابعته في رسالة واتساب.</p>
     <textarea class="code" id="code" readonly></textarea><div class="muted" id="msg"></div></div>`;
   $("#code").value = code();
+  if (window.claude) $("#dl").style.display = "none";  // the artifact viewer blocks downloads
   if (S.saved_online) $("#online").textContent = "✓ إجاباتك اتحفظت أونلاين."; else saveOnline($("#online"));
   $("#dl").onclick = () => { const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([payload()], { type: "application/json" })); a.download = fname; a.click(); };

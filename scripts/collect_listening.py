@@ -70,7 +70,7 @@ def decode(sub: dict) -> list[dict]:
         rows.append(
             {
                 "rater": rater,
-                "uid": sub.get("id", rater),
+                "uid": sub.get("id") or sub.get("uid") or rater,
                 "trial": tc,
                 "item": t["item"],
                 "block": t["block"],
