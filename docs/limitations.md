@@ -2,22 +2,29 @@
 
 ## Runtime library
 
-- Masry-Speech runs on the `voxcpm` Python library.
-  - Its last PyPI release is 2.0.3, from 11 May 2026.
-  - The GitHub repo (OpenBMB/VoxCPM) still merges pull requests (last push 9 Nov 2026), but
-    triage is slow: more than 60 PRs are open.
+Facts checked on 2026-12-13.
+
+- Masry-Speech depends on the `voxcpm` Python library. Its last PyPI release is 2.0.3, from
+  2026-05-11.
+- Upstream (OpenBMB/VoxCPM):
+  - the last merge was on 2026-11-05;
+  - 76 pull requests are open and reviews are slow;
+  - there is no CI at all; the only workflow publishes to PyPI on release;
+  - 5 of its own tests (`tests/test_training_data.py`) fail on `main`.
+- **Memory on load:** `VoxCPM2Model.from_local` in voxcpm 2.0.3 peaks above 7 GB of host RAM.
+  We observed 12–14 GB here under WSL2 (docs/setup_audit.md #1).
+  - A fix is proposed in https://github.com/OpenBMB/VoxCPM/pull/485. It is unmerged. With it,
+    host RAM on load is 1.63 GB on an RTX 3070.
+  - Until it is merged, users need either this repo's workaround (`src/masry_eval/lowmem.py`,
+    bit-exact, see docs/methodology.md) or the fork branch
+    `aymanaboghonim/VoxCPM@fix/voxcpm2-low-ram-load`.
 - The official README lists faster alternative runtimes:
   - Nano-vLLM-VoxCPM, which supports LoRA at runtime;
-  - vLLM-Omni, with native VoxCPM2 support;
+  - vLLM-Omni, with official VoxCPM2 support;
   - llama.cpp-omni, using GGUF.
-- Upstream has no CI on pull requests; its only GitHub workflow publishes to PyPI. Five tests in
-  `tests/test_training_data.py` already fail on `main`.
-- All latency numbers in this report use the plain PyTorch `voxcpm` runtime with
-  `optimize=False`, as the model card recommends.
-- We have not tested whether the Masry LoRA works with the faster runtimes. That is a possible
-  future experiment.
-- The upstream loader needs about 13–14 GB of host RAM (docs/setup_audit.md #1). This harness
-  uses a bit-exact low-memory loader instead (docs/methodology.md).
+- All latency numbers here use the plain PyTorch `voxcpm` runtime with `optimize=False`, as the
+  model card recommends. We have not tested whether the Masry LoRA works with the faster
+  runtimes.
 
 ## Evaluation design
 
@@ -34,3 +41,9 @@
   why every metric is reported with a bootstrap confidence interval.
 - Hardware: a single RTX 3070 Laptop GPU (8 GB) under WSL2, with the display attached. On
   other GPUs, latency and VRAM will differ.
+
+## Future work
+
+- Run Masry-Speech on a maintained, faster runtime such as vLLM-Omni, which officially supports
+  VoxCPM2. This first needs the LoRA merged into the base weights. Then compare speed, and
+  check that the audio matches the `voxcpm` runtime (ASR CER and SIM on this test set).

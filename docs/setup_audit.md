@@ -51,3 +51,18 @@ returned) and the CUDA allocations all count against the Windows commit limit (3
   - a wait for at least 8.5 GB of free commit before any GPU stage;
   - an automatic resume.
 - Category: environment (WSL2 + 16 GB host). Not a model problem.
+- **Second occurrence, 14:39Z, at latency-stage load.** Windows logged low virtual memory again
+  (vmmemWSL 17.8 GB) and restarted the VM. Two things added up:
+  - `safetensors.safe_open` memory-maps the 4.6 GB checkpoint, and those pages stay in the
+    guest page cache. Under WSL2 that cache is backed by Windows commit.
+  - That stacked on top of the about 5 GB of CUDA memory that WSL mirrors, plus a test run I
+    had started at the same time.
+
+  Fix: `masry_eval.lowmem.iter_safetensors_uncached` reads each tensor with `pread` and drops
+  its byte range from the cache right away.
+  - Measured on the real checkpoint, page-cache growth during a full read went from +4.4 GB to
+    +4 MB.
+  - All 577 tensors are bit-identical to `safe_open` (`tests/test_lowmem.py` plus a one-off
+    check on the full file).
+  - Generations made before this change used the `safe_open` path. Their weights are the same,
+    because the loader equivalence check compares weights, so the outputs are unaffected.

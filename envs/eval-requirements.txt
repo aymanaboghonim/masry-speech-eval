@@ -19,14 +19,23 @@ scipy
 pydub
 tomli
 regex
-editdistance
 jiwer
 torchcodec
 onnxruntime
-torchmetrics[audio]
+torchmetrics  # [audio] extra pulls pesq, which does not build on 3.14; DNSMOS needs only onnxruntime+librosa+requests
+requests
 timm>=1.0.7
 pandas
 pyyaml
 huggingface-hub
 s3prl
 tqdm
+matplotlib
+unidecode
+pypinyin
+jieba
+audioop-lts  # pydub needs audioop, removed from the stdlib in Python 3.13
+rjieba
+torchdiffeq
+wandb
+datasets

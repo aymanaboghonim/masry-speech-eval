@@ -126,8 +126,6 @@ def _stream_load_(model, sd_path: str, vae_state_dict: dict) -> None:
     ``param.copy_(input)`` (dtype cast included) and ignores unknown keys when
     ``strict=False``; shape mismatches raise. This does the same, one tensor at a time.
     """
-    from safetensors import safe_open
-
     targets = dict(model.named_parameters())
     targets.update(dict(model.named_buffers()))
 
@@ -142,12 +140,55 @@ def _stream_load_(model, sd_path: str, vae_state_dict: dict) -> None:
         t.copy_(tensor)
 
     vae_keys = {f"audio_vae.{k}" for k in vae_state_dict}
-    with safe_open(sd_path, framework="pt", device="cpu") as f:
-        for key in f:
-            if key not in vae_keys:  # upstream: VAE weights override checkpoint entries
-                put(key, f.get_tensor(key))
+    for key, tensor in iter_safetensors_uncached(sd_path):
+        if key not in vae_keys:  # upstream: VAE weights override checkpoint entries
+            put(key, tensor)
     for k, v in vae_state_dict.items():
         put(f"audio_vae.{k}", v)
+
+
+_ST_DTYPES = {
+    "F64": torch.float64, "F32": torch.float32, "F16": torch.float16, "BF16": torch.bfloat16,
+    "I64": torch.int64, "I32": torch.int32, "I16": torch.int16, "I8": torch.int8,
+    "U8": torch.uint8, "BOOL": torch.bool,
+}
+
+
+def iter_safetensors_uncached(path: str):
+    """Yield ``(name, cpu_tensor)`` from a .safetensors file, one tensor at a time, without
+    leaving the file in the page cache.
+
+    ``safetensors.safe_open`` memory-maps the whole file, so after a load the 4.6 GB
+    checkpoint sits in the guest page cache; under WSL2 that cache is backed by Windows
+    commit and, together with the CUDA allocations WSL mirrors, it exhausted the host
+    commit twice (docs/setup_audit.md). Here each tensor is read with ``pread`` and its
+    byte range is dropped from the cache right away (``POSIX_FADV_DONTNEED``). The bytes
+    are the same ones ``safe_open`` would return (little-endian, dense, row-major).
+    """
+    import json
+    import struct
+
+    fd = os.open(path, os.O_RDONLY)
+    try:
+        (hlen,) = struct.unpack("<Q", os.pread(fd, 8, 0))
+        header = json.loads(os.pread(fd, hlen, 8))
+        header.pop("__metadata__", None)
+        base = 8 + hlen
+        for name, info in sorted(header.items(), key=lambda kv: kv[1]["data_offsets"][0]):
+            start, end = info["data_offsets"]
+            buf = bytearray(end - start)
+            view, got = memoryview(buf), 0
+            while got < len(buf):
+                n = os.preadv(fd, [view[got:]], base + start + got)
+                if n <= 0:
+                    raise OSError(f"short read for {name} in {path}")
+                got += n
+            os.posix_fadvise(fd, base + start, end - start, os.POSIX_FADV_DONTNEED)
+            dtype = _ST_DTYPES[info["dtype"]]
+            t = torch.frombuffer(buf, dtype=dtype) if buf else torch.empty(0, dtype=dtype)
+            yield name, t.reshape(info["shape"])
+    finally:
+        os.close(fd)
 
 
 _UPSTREAM_FROM_LOCAL = None

@@ -29,12 +29,18 @@ GEN = Path("results/gen")
 GT = Path("data/gt")
 OUT = Path("results/scores")
 REFS = Path("data/testset/refs.jsonl")
-DEV = "cuda" if torch.cuda.is_available() else "cpu"
+DEV = os.environ.get("SCORE_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")
 
 # Pinned scoring models (revision = commit sha where it applies; see docs/methodology.md).
 W2V_EGY = "IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53"
+W2V_EGY_REV = "c2ce8d4d8d548a21c6ea88d5506cb3cf4508a654"
 WHISPER = "openai/whisper-large-v3-turbo"
+WHISPER_REV = "41f01f3fe87f28c78e2fbf8b568835947dd65ed9"
 SV_FALLBACK = "microsoft/wavlm-base-plus-sv"
+SV_FALLBACK_REV = "feb593a6c23c1cc3d9510425c29b0a14d2b07b1e"
+# SIM checkpoint (Seed-TTS-eval WavLM-large ECAPA; unofficial HF mirror, sha256 of the LFS
+# object 51f07e3b94d9e0262a6a675ef5a087be3dd09e8c62e9d886827f44f82fe7f94b), loaded with
+# torch.load(weights_only=True): Dongchao/UniAudio@835f07dcf1bdf586b0f427be59e4d48d0320f00e
 
 
 def items(systems=None):
@@ -98,8 +104,8 @@ def todo(sink: Sink, systems=None):
 def asr_w2v_egy(sink: Sink, jobs):
     from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
 
-    proc = Wav2Vec2Processor.from_pretrained(W2V_EGY)
-    model = Wav2Vec2ForCTC.from_pretrained(W2V_EGY).to(DEV).eval()
+    proc = Wav2Vec2Processor.from_pretrained(W2V_EGY, revision=W2V_EGY_REV)
+    model = Wav2Vec2ForCTC.from_pretrained(W2V_EGY, revision=W2V_EGY_REV).to(DEV).eval()
     seg = 20 * 16000  # long-form: decode 20 s windows independently and join
     for system, item, path, _ in jobs:
         wav = load16k(path)
@@ -121,6 +127,7 @@ def asr_whisper(sink: Sink, jobs):
     pipe = pipeline(
         "automatic-speech-recognition",
         model=WHISPER,
+        revision=WHISPER_REV,
         torch_dtype=torch.float16,
         device=DEV,
         chunk_length_s=30,
@@ -144,6 +151,22 @@ def sim(sink: Sink, jobs):
     refs = _refs()
     ckpt = os.environ.get("SIM_CKPT")
     if ckpt:
+        # f5_tts's ECAPA wrapper fetches WavLM-large via torch.hub("s3prl/s3prl") from an
+        # unpinned GitHub branch. Route it to the pip-pinned s3prl instead (same entry point),
+        # importing only the WavLM upstream (s3prl.hub imports modules that need removed
+        # torchaudio APIs).
+        import torchaudio
+
+        if not hasattr(torchaudio, "set_audio_backend"):
+            torchaudio.set_audio_backend = lambda *a, **k: None
+        from s3prl.upstream.wavlm import hubconf as s3prl_wavlm
+
+        _hub_load = torch.hub.load
+        torch.hub.load = lambda repo, name, *a, **k: (
+            getattr(s3prl_wavlm, name)()
+            if repo == "s3prl/s3prl"
+            else _hub_load(repo, name, *a, **k)
+        )
         from f5_tts.eval.ecapa_tdnn import ECAPA_TDNN_SMALL
 
         model = ECAPA_TDNN_SMALL(feat_dim=1024, feat_type="wavlm_large", config_path=None)
@@ -160,8 +183,9 @@ def sim(sink: Sink, jobs):
     else:
         from transformers import Wav2Vec2FeatureExtractor, WavLMForXVector
 
-        fe = Wav2Vec2FeatureExtractor.from_pretrained(SV_FALLBACK)
-        model = WavLMForXVector.from_pretrained(SV_FALLBACK).to(DEV).eval()
+        fe = Wav2Vec2FeatureExtractor.from_pretrained(SV_FALLBACK, revision=SV_FALLBACK_REV)
+        model = WavLMForXVector.from_pretrained(SV_FALLBACK, revision=SV_FALLBACK_REV)
+        model = model.to(DEV).eval()
         name = SV_FALLBACK
 
         def embed(w):
@@ -218,11 +242,12 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("scorer", choices=list(SCORERS))
     ap.add_argument("--systems", nargs="*")
+    ap.add_argument("--limit", type=int, help="score only the first N pending items (smoke test)")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     torch.manual_seed(0)
     sink = Sink(args.scorer)
-    jobs = todo(sink, args.systems)
+    jobs = todo(sink, args.systems)[: args.limit]
     log.info("%s: %d items to score", args.scorer, len(jobs))
     if jobs:
         SCORERS[args.scorer](sink, jobs)

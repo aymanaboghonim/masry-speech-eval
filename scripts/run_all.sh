@@ -77,6 +77,8 @@ stage_testset()  { HF_HUB_OFFLINE=1 capped testset uv run python scripts/build_t
 stage_generate() { wait_gpu_free && HF_HUB_OFFLINE=1 capped generate uv run python scripts/generate.py --config configs/eval.yaml; }
 
 EVAL_PY=.venv-eval/bin/python
+# Seed-TTS-eval WavLM-large speaker-verification checkpoint (see scripts/score.py for provenance)
+export SIM_CKPT="${SIM_CKPT:-$HOME/.cache/huggingface/hub/models--Dongchao--UniAudio/snapshots/835f07dcf1bdf586b0f427be59e4d48d0320f00e/wavlm_large_finetune.pth}"
 stage_gt()       { capped gt uv run python scripts/extract_gt.py; }
 stage_evalenv()  { capped evalenv bash envs/setup_eval_env.sh; }
 stage_habibi()   { wait_gpu_free && capped habibi "$EVAL_PY" scripts/generate_habibi.py --config configs/eval.yaml; }
