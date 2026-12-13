@@ -241,3 +241,30 @@ The direction matches v1. The Masry–base gap is smaller on these clean everyda
 on the v1 well-formed subset. The v2 VoxCPM generation ran in resumable chunks, because the
 memory watchdog kept stopping it under Windows memory pressure; outputs are per item and
 atomic, so this does not affect the results.
+
+### Power and pooled test: Masry vs base on clean Egyptian text
+
+`scripts/power_masry_vs_base.py` answers two questions.
+
+**Pooled clean set.** This combines the clean Egyptian items already generated: v2 everyday
+(50), v1 blind robustness (30) and v1 Habibi EGY items without text flags (55), so n = 135.
+FLEURS is excluded because it is MSA, and code-switch is excluded because its ASR references
+are not usable. **On this set Masry vs base is significant on all five metrics after Holm**
+(p_holm ≤ 1.4e-4):
+
+| Metric | Masry − base |
+|---|---|
+| CER w2v | −0.067 |
+| CER Whisper | −0.046 |
+| UTMOS22 | +0.16 |
+| DNSMOS OVRL | +0.15 |
+| SIM | −0.027 (Masry worse) |
+
+**Power on everyday sentences alone.** This resamples the v2 per-item differences and uses
+Wilcoxon at 0.05/5.
+
+| Everyday sentences | 50 | 100 | 150 | 200 |
+|---|---|---|---|---|
+| Power, worst of the 5 metrics | 26% | 60% | 81% | 92% |
+
+So about 150–200 everyday sentences would confirm the Masry–base gap on everyday text alone.
