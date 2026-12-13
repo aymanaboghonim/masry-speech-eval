@@ -1,0 +1,287 @@
+{
+ "test_id": "931788fd598c",
+ "plan_seed": 20261214,
+ "build_seed": 20261215,
+ "clips": {
+  "c01": {
+   "system": "masry",
+   "item": "cs_04"
+  },
+  "c02": {
+   "system": "masry",
+   "item": "egy_daily_30"
+  },
+  "c03": {
+   "system": "habibi_tts",
+   "item": "egy_daily_24"
+  },
+  "c04": {
+   "system": "masry",
+   "item": "cs_15"
+  },
+  "c05": {
+   "system": "voxcpm2_base",
+   "item": "egy_daily_09"
+  },
+  "c06": {
+   "system": "masry",
+   "item": "egy_daily_18"
+  },
+  "c07": {
+   "system": "masry",
+   "item": "egy_daily_33"
+  },
+  "c08": {
+   "system": "voxcpm2_base",
+   "item": "cs_36"
+  },
+  "c09": {
+   "system": "habibi_tts",
+   "item": "cs_19"
+  },
+  "c10": {
+   "system": "masry",
+   "item": "egy_daily_39"
+  },
+  "c11": {
+   "system": "masry",
+   "item": "egy_daily_26"
+  },
+  "c12": {
+   "system": "masry",
+   "item": "cs_39"
+  },
+  "c13": {
+   "system": "masry",
+   "item": "cs_16"
+  },
+  "c14": {
+   "system": "habibi_tts",
+   "item": "egy_daily_13"
+  },
+  "c15": {
+   "system": "masry",
+   "item": "egy_daily_24"
+  },
+  "c16": {
+   "system": "voxcpm2_base",
+   "item": "egy_daily_33"
+  },
+  "c17": {
+   "system": "masry",
+   "item": "cs_25"
+  },
+  "c18": {
+   "system": "masry",
+   "item": "cs_19"
+  },
+  "c19": {
+   "system": "masry",
+   "item": "cs_38"
+  },
+  "c20": {
+   "system": "masry",
+   "item": "cs_27"
+  },
+  "c21": {
+   "system": "masry",
+   "item": "egy_daily_09"
+  },
+  "c22": {
+   "system": "habibi_tts",
+   "item": "cs_27"
+  },
+  "c23": {
+   "system": "masry",
+   "item": "egy_daily_31"
+  },
+  "c24": {
+   "system": "voxcpm2_base",
+   "item": "egy_daily_42"
+  },
+  "c25": {
+   "system": "voxcpm2_base",
+   "item": "egy_daily_39"
+  },
+  "c26": {
+   "system": "habibi_tts",
+   "item": "cs_22"
+  },
+  "c27": {
+   "system": "habibi_tts",
+   "item": "egy_daily_47"
+  },
+  "c28": {
+   "system": "masry",
+   "item": "egy_daily_42"
+  },
+  "c29": {
+   "system": "habibi_tts",
+   "item": "cs_25"
+  },
+  "c30": {
+   "system": "voxcpm2_base",
+   "item": "cs_39"
+  },
+  "c31": {
+   "system": "voxcpm2_base",
+   "item": "egy_daily_31"
+  },
+  "c32": {
+   "system": "habibi_tts",
+   "item": "cs_38"
+  },
+  "c33": {
+   "system": "masry",
+   "item": "cs_22"
+  },
+  "c34": {
+   "system": "habibi_tts",
+   "item": "egy_daily_30"
+  },
+  "c35": {
+   "system": "voxcpm2_base",
+   "item": "cs_16"
+  },
+  "c36": {
+   "system": "masry",
+   "item": "egy_daily_13"
+  },
+  "c37": {
+   "system": "voxcpm2_base",
+   "item": "cs_15"
+  },
+  "c38": {
+   "system": "voxcpm2_base",
+   "item": "cs_04"
+  },
+  "c39": {
+   "system": "masry",
+   "item": "cs_36"
+  },
+  "c40": {
+   "system": "masry",
+   "item": "egy_daily_47"
+  },
+  "c41": {
+   "system": "habibi_tts",
+   "item": "egy_daily_26"
+  },
+  "c42": {
+   "system": "masry",
+   "item": "egy_daily_14"
+  }
+ },
+ "trials": {
+  "t01": {
+   "item": "cs_04",
+   "block": "blind_codeswitch",
+   "comparison": "voxcpm2_base"
+  },
+  "t02": {
+   "item": "cs_19",
+   "block": "blind_codeswitch",
+   "comparison": "habibi_tts"
+  },
+  "t03": {
+   "item": "egy_daily_31",
+   "block": "egy_daily",
+   "comparison": "voxcpm2_base"
+  },
+  "t04": {
+   "item": "egy_daily_30",
+   "block": "egy_daily",
+   "comparison": "habibi_tts"
+  },
+  "t05": {
+   "item": "cs_22",
+   "block": "blind_codeswitch",
+   "comparison": "habibi_tts"
+  },
+  "t06": {
+   "item": "cs_25",
+   "block": "blind_codeswitch",
+   "comparison": "habibi_tts"
+  },
+  "t07": {
+   "item": "egy_daily_09",
+   "block": "egy_daily",
+   "comparison": "voxcpm2_base"
+  },
+  "t08": {
+   "item": "egy_daily_47",
+   "block": "egy_daily",
+   "comparison": "habibi_tts"
+  },
+  "t09": {
+   "item": "cs_36",
+   "block": "blind_codeswitch",
+   "comparison": "voxcpm2_base"
+  },
+  "t10": {
+   "item": "egy_daily_13",
+   "block": "egy_daily",
+   "comparison": "habibi_tts"
+  },
+  "t11": {
+   "item": "egy_daily_39",
+   "block": "egy_daily",
+   "comparison": "voxcpm2_base"
+  },
+  "t12": {
+   "item": "egy_daily_24",
+   "block": "egy_daily",
+   "comparison": "habibi_tts"
+  },
+  "t13": {
+   "item": "cs_38",
+   "block": "blind_codeswitch",
+   "comparison": "habibi_tts"
+  },
+  "t14": {
+   "item": "egy_daily_42",
+   "block": "egy_daily",
+   "comparison": "voxcpm2_base"
+  },
+  "t15": {
+   "item": "egy_daily_18",
+   "block": "egy_daily",
+   "comparison": "attention"
+  },
+  "t16": {
+   "item": "cs_15",
+   "block": "blind_codeswitch",
+   "comparison": "voxcpm2_base"
+  },
+  "t17": {
+   "item": "egy_daily_26",
+   "block": "egy_daily",
+   "comparison": "habibi_tts"
+  },
+  "t18": {
+   "item": "cs_16",
+   "block": "blind_codeswitch",
+   "comparison": "voxcpm2_base"
+  },
+  "t19": {
+   "item": "egy_daily_33",
+   "block": "egy_daily",
+   "comparison": "voxcpm2_base"
+  },
+  "t20": {
+   "item": "egy_daily_14",
+   "block": "egy_daily",
+   "comparison": "attention"
+  },
+  "t21": {
+   "item": "cs_39",
+   "block": "blind_codeswitch",
+   "comparison": "voxcpm2_base"
+  },
+  "t22": {
+   "item": "cs_27",
+   "block": "blind_codeswitch",
+   "comparison": "habibi_tts"
+  }
+ }
+}

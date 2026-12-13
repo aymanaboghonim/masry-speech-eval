@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار استماع — كلام مصري</title>
+<style>
+  :root { --fg:#1d1d1f; --muted:#6b6b70; --line:#d9d9de; --accent:#2f5fd0; --bg:#fafafa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif; color:var(--fg); background:var(--bg); line-height:1.6; }
+  main { max-width:860px; margin:0 auto; padding:18px 14px 60px; }
+  h1 { font-size:1.35rem; margin:0 0 6px; } h2 { font-size:1.15rem; margin:0 0 8px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; margin-top:14px; }
+  .muted { color:var(--muted); font-size:.92rem; }
+  .text { font-size:1.25rem; background:#f3f4f7; border-radius:8px; padding:12px; margin:10px 0 14px; unicode-bidi:plaintext; }
+  .clips { display:flex; gap:12px; flex-wrap:wrap; }
+  .clip { flex:1 1 260px; border:1px solid var(--line); border-radius:10px; padding:10px; }
+  .clip b { display:block; margin-bottom:6px; } audio { width:100%; }
+  .q { margin-top:12px; font-weight:600; }
+  .scale { display:flex; gap:4px; margin:10px 0; }
+  .scale label, .opts label { flex:1 1 0; min-width:0; border:1px solid var(--line); border-radius:8px; padding:9px 3px;
+    cursor:pointer; text-align:center; font-size:.85rem; line-height:1.3; background:#fff; }
+  .opts { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 10px; }
+  .opts label { flex:1 1 120px; font-size:.95rem; }
+  .scale input, .opts input { display:none; }
+  .scale label:has(input:checked), .opts label:has(input:checked) { border-color:var(--accent); background:#eef3ff; font-weight:700; color:var(--accent); }
+  @media (max-width: 640px) { .scale { flex-direction:column; } .scale label { padding:11px; font-size:1rem; } }
+  input[type=text], textarea { width:100%; font:inherit; padding:9px; border:1px solid var(--line); border-radius:8px; }
+  button { font:inherit; padding:11px 22px; border-radius:10px; border:0; background:var(--accent); color:#fff; cursor:pointer; }
+  button[disabled] { background:#aab4cc; cursor:not-allowed; } button.sec { background:#fff; color:var(--accent); border:1px solid var(--accent); }
+  .bar { height:6px; background:#e6e7ec; border-radius:3px; overflow:hidden; margin-top:6px; } .bar>div { height:100%; background:var(--accent); }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:14px; flex-wrap:wrap; }
+  .err { color:#b00020; } textarea.code { direction:ltr; font-family:monospace; font-size:.75rem; height:120px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>اختبار استماع — كلام مصري</h1>
+  <div class="muted">كل الأصوات دي معمولة بالكمبيوتر، ومش هتعرف أنهي موديل عمل أنهي صوت. لو معاك سماعات استخدمها.</div>
+  <div id="app"></div>
+</main>
+<script>
+const DATA = /*__DATA__*/null;
+const KEY = "lt_" + DATA.test_id;
+// Optional Claude-artifact storage: never block on it.
+let DB = null;
+const dbReady = new Promise(res => { const t = setTimeout(() => res(null), 10000);
+  try { if (window.claude && window.claude.use) window.claude.use("db").then(d => { clearTimeout(t); DB = d; res(d); }, () => { clearTimeout(t); res(null); });
+        else { clearTimeout(t); res(null); } } catch (e) { clearTimeout(t); res(null); } });
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let S = JSON.parse(localStorage.getItem(KEY) || "null");
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(a, r) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function radios(name, opts, cls) { return `<div class="${cls}">` + opts.map(([v, l]) =>
+  `<label><input type="radio" name="${name}" value="${v}"><span>${l}</span></label>`).join("") + `</div>`; }
+
+function start(msg) {
+  app.innerHTML = `<div class="card"><h2>قبل ما نبدأ</h2>
+    <p>هتسمع ${DATA.trials.length} مرة نفس الجملة بصوتين (أ) و(ب)، وتختار أنهي صوت طبيعي أكتر، كأنه واحد مصري بيتكلم بجد، وكلامه واضح. الاختبار حوالي ١٠ دقايق. إجاباتك بتتحفظ على الجهاز، فلو قفلت الصفحة وفتحتها تاني هتكمّل من مكانك.</p>
+    <div class="q">اسمك (أو أي اسم مستعار):</div><input type="text" id="name" autocomplete="off">
+    <div class="q">إنت من القاهرة ولا محافظة تانية؟</div>${radios("city", [["cairo","القاهرة/الجيزة"],["other","محافظة تانية"]], "opts")}
+    <div class="q">العربي المصري لغتك الأم؟</div>${radios("native", [["yes","أيوه"],["no","لأ"]], "opts")}
+    <div class="q">هتسمع بسماعات؟</div>${radios("hp", [["yes","أيوه"],["no","لأ، من السبيكر"]], "opts")}
+    <div class="row"><span class="err">${msg || ""}</span><button id="go">ابدأ</button></div></div>`;
+  $("#go").onclick = () => {
+    const v = n => (app.querySelector(`input[name=${n}]:checked`) || {}).value;
+    const name = $("#name").value.trim();
+    if (!name || !v("city") || !v("native") || !v("hp")) return start("جاوب على كل الأسئلة الأول");
+    const seed = Math.floor(Math.random() * 2 ** 31), r = rng(seed);
+    const order = shuffle(DATA.trials.map((_, i) => i), r).map(i => ({ i, swap: r() < 0.5 }));
+    S = { v: 1, id: uuid(), test_id: DATA.test_id, rater: { name, city: v("city"), native: v("native"), headphones: v("hp") },
+          seed, started: new Date().toISOString(), order, answers: {} };
+    save(); next();
+  };
+}
+
+function next() {
+  const k = S.order.findIndex(o => !(DATA.trials[o.i].t in S.answers));
+  if (k < 0) return finish();
+  render(k);
+}
+
+function render(k) {
+  const o = S.order[k], t = DATA.trials[o.i];
+  const clips = o.swap ? [t.b, t.a] : [t.a, t.b];
+  const done = Object.keys(S.answers).length, total = DATA.trials.length;
+  const t0 = Date.now(), listens = [0, 0], played = [false, false];
+  app.innerHTML = `<div class="card"><div class="muted">سؤال ${done + 1} من ${total}</div>
+    <div class="bar"><div style="width:${(100 * done / total).toFixed(1)}%"></div></div>
+    <div class="text">${esc(t.text)}</div>
+    <div class="clips">${clips.map((c, j) => `<div class="clip"><b>${j ? "(ب)" : "(أ)"}</b>
+      <audio controls preload="auto" src="${DATA.audio[c]}"></audio></div>`).join("")}</div>
+    <div class="q">أنهي صوت طبيعي أكتر، كأنه واحد مصري بيتكلم بجد، وكلامه واضح؟</div>
+    ${radios("cmos", [["-3","(أ) أحسن بكتير"],["-2","(أ) أحسن"],["-1","(أ) أحسن شوية"],["0","زي بعض"],
+      ["1","(ب) أحسن شوية"],["2","(ب) أحسن"],["3","(ب) أحسن بكتير"]], "scale")}
+    <div class="q">عايز تقول حاجة؟ (مش لازم)</div><textarea id="comment" rows="2"></textarea>
+    <div class="row"><span class="err" id="err"></span><button id="nx" disabled>التالي</button></div></div>`;
+  const auds = [...app.querySelectorAll("audio")];
+  const ready = () => {
+    const ok = played.every(Boolean) && app.querySelector("input[name=cmos]:checked");
+    $("#nx").disabled = !ok;
+    $("#err").textContent = played.every(Boolean) ? "" : "اسمع التسجيلين للآخر الأول";
+  };
+  auds.forEach((a, j) => {
+    a.addEventListener("play", () => { listens[j]++; auds.forEach((x, m) => { if (m !== j) x.pause(); }); });
+    a.addEventListener("ended", () => { played[j] = true; ready(); });
+  });
+  app.querySelectorAll("input[name=cmos]").forEach(x => x.addEventListener("change", ready));
+  ready(); window.scrollTo(0, 0);
+  $("#nx").onclick = () => {
+    S.answers[t.t] = { a: clips[0], b: clips[1], s: +app.querySelector("input[name=cmos]:checked").value,
+                       c: $("#comment").value.trim(), l: listens, sec: Math.round((Date.now() - t0) / 100) / 10 };
+    save(); next();
+  };
+}
+
+function payload() { return JSON.stringify({ ...S, finished: S.finished || new Date().toISOString() }); }
+function code() { return btoa(String.fromCharCode(...new TextEncoder().encode(payload()))); }
+
+function attention() {
+  return DATA.trials.filter(t => t.a === t.b && S.answers[t.t]).map(t => ({ t: t.t, s: S.answers[t.t].s, pass: Math.abs(S.answers[t.t].s) <= 1 }));
+}
+
+async function saveOnline(el) {
+  const db = await dbReady;
+  if (!db) return;  // standalone file: nothing to do
+  el.textContent = "بنحفظ إجاباتك أونلاين…";
+  try {
+    await db.collection("responses").doc(S.id).set({ test_id: S.test_id, rater: S.rater, seed: S.seed,
+      started: S.started, finished: S.finished, answers: S.answers, attention: attention() });
+    S.saved_online = true; save();
+    el.textContent = "✓ إجاباتك اتحفظت أونلاين، مش محتاج تبعت حاجة. لو حابب تتأكد، ابعت الكود كمان.";
+  } catch (e) {
+    el.textContent = "ما عرفناش نحفظ إجاباتك أونلاين (ممكن مش معاك صلاحية). من فضلك انسخ الكود اللي تحت وابعته لنا في رسالة.";
+    el.className = "err";
+  }
+}
+
+function finish() {
+  if (!S.finished) { S.finished = new Date().toISOString(); save(); }
+  const fname = "answers_" + S.rater.name.replace(/[^\p{L}\p{N}_-]+/gu, "_") + ".json";
+  app.innerHTML = `<div class="card"><h2>خلصت، شكرًا جدًا! 🙏</h2>
+    <p id="online" class="muted"></p>
+    <p>ابعت إجاباتك بطريقة من الاتنين:</p>
+    <div class="row"><button id="dl">⬇️ نزّل ملف الإجابات</button><button class="sec" id="cp">📋 انسخ الكود</button></div>
+    <p class="muted">على الموبايل الأسهل: دوس «انسخ الكود» وابعته في رسالة واتساب.</p>
+    <textarea class="code" id="code" readonly></textarea><div class="muted" id="msg"></div></div>`;
+  $("#code").value = code();
+  if (S.saved_online) $("#online").textContent = "✓ إجاباتك اتحفظت أونلاين."; else saveOnline($("#online"));
+  $("#dl").onclick = () => { const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([payload()], { type: "application/json" })); a.download = fname; a.click(); };
+  $("#cp").onclick = async () => { try { await navigator.clipboard.writeText($("#code").value); $("#msg").textContent = "اتنسخ ✓ ابعته في رسالة"; }
+    catch { $("#code").select(); document.execCommand("copy"); $("#msg").textContent = "اتنسخ ✓"; } };
+}
+
+if (S && S.test_id === DATA.test_id) next(); else start();
+</script>
+</body>
+</html>

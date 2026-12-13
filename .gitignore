@@ -57,3 +57,6 @@ results/gen_v2/
 results/listening/audio_v2/
 results/listening_v2/*.jsonl
 data/testset/review_v2.json
+# Portable listening test answers (personal data)
+results/listening_portable/
+listening_portable/answers/
