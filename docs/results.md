@@ -335,3 +335,80 @@ not proof: ASR errors also happen on correct speech.
 Habibi-TTS was clean on the 3 items where the rater compared it, yet she rated those pairs as
 ties. This agrees with the listeners' overall preference for Masry: intelligibility is not what
 listeners are rewarding.
+
+## Listening test: final multi-rater result (portable test, closed)
+
+This section replaces the single-rater result above as the listening-test result.
+
+### Method
+
+- **Test:** the same 22 blind CMOS trials as listening test v2: 10 Masry vs base, 10 Masry vs
+  Habibi-TTS (5 everyday + 5 code-switch each), and 2 attention checks. Each rater got their
+  own random order and A/B sides.
+- **Delivery:** one self-contained HTML page (`scripts/build_portable_listening.py`). Answers
+  came back as codes and were decoded with `scripts/collect_listening.py`. R1 took the same
+  trials on the local server version, and those answers were mapped onto the same trial codes.
+- **Raters:** volunteer native Egyptian Arabic speakers, recruited by the project owner (R1).
+- **Attention rule** (fixed before any external rater): |score| ≤ 1 on both identical pairs.
+  One rater (R5) failed (+1, +2). He is excluded from the primary analysis and kept in the
+  sensitivity analysis.
+- **Stopping rule:** stop at N = 6 raters who pass attention. Honest note: this rule was set
+  **mid-study, after rater 4 and before raters 5–7**. It was not pre-registered before data
+  collection.
+- **Statistics:**
+  - Rater-level tests: one mean per rater, two-sided sign test and Wilcoxon signed-rank.
+  - Holm correction across the 2 primary comparisons (overall vs Habibi-TTS, overall vs base).
+  - CIs are a two-level bootstrap (raters, then trials within rater).
+  - Positive CMOS means Masry was preferred (scale −3..+3).
+
+### Primary result (6 passing raters)
+
+| Comparison | Texts | Mean CMOS [95% CI] | Masry W/T/L (trials) | Raters favouring Masry | Wilcoxon p | Holm p |
+|---|---|---|---|---|---|---|
+| Masry vs Habibi-TTS | all | **+1.33** [+0.88, +1.82] | 45 / 11 / 4 | 6 of 6 | 0.031 | 0.063 |
+| | everyday | +1.27 [+0.73, +1.87] | 21 / 8 / 1 | 6 of 6 | 0.031 | |
+| | code-switch | +1.40 [+0.80, +1.97] | 24 / 3 / 3 | 6 of 6 | 0.031 | |
+| Masry vs base | all | **+0.62** [+0.20, +1.03] | 32 / 16 / 12 | 6 of 6 | 0.031 | 0.063 |
+| | everyday | +0.27 [−0.30, +0.80] | 15 / 7 / 8 | 3 of 5 (1 zero) | 0.375 | |
+| | code-switch | +0.97 [+0.47, +1.50] | 17 / 9 / 4 | 6 of 6 | 0.031 | |
+
+**Sensitivity (all 7 raters, including R5):**
+- Masry vs Habibi-TTS: +1.39 [+0.97, +1.81], 7 of 7 raters, p = 0.016 (Holm 0.031).
+- Masry vs base: +0.66 [+0.27, +1.07], 7 of 7 raters, p = 0.016 (Holm 0.031).
+- Everyday sentences vs base: +0.43 [−0.17, +0.97], p = 0.19.
+
+### Per rater (anonymized)
+
+| Rater | Region | Headphones | Attention | vs Habibi-TTS | vs base | vs base, everyday | vs base, code-switch |
+|---|---|---|---|---|---|---|---|
+| R1 | — | — | 0, +1 ✓ | +1.2 | +0.2 | 0.0 | +0.4 |
+| R2 | Cairo | yes | 0, 0 ✓ | +1.2 | +0.9 | +0.8 | +1.0 |
+| R3 | Cairo | no | 0, 0 ✓ | +1.6 | +0.3 | −0.6 | +1.2 |
+| R4 | other | no | 0, +1 ✓ | +0.7 | +0.4 | −0.2 | +1.0 |
+| R5 | Cairo | yes | +1, +2 ✗ | +1.7 | +0.9 | +1.4 | +0.4 |
+| R6 | other | yes | 0, 0 ✓ | +1.1 | +0.6 | +0.6 | +0.6 |
+| R7 | other | yes | 0, 0 ✓ | +2.2 | +1.3 | +1.0 | +1.6 |
+
+### Reading the result
+
+1. **Masry vs Habibi-TTS:** every rater preferred Masry, by more than one scale point on
+   average. The trial-level CI excludes 0 with a wide margin. This **contradicts every automated
+   metric**: CER, SIM, UTMOS22 and DNSMOS all rank Habibi-TTS first. The automated proxies do
+   not capture what native listeners prefer here.
+2. **Masry vs base:** Masry is preferred overall (CI excludes 0), driven by the **code-switch**
+   sentences (+0.97). On **everyday** Egyptian sentences the two are statistically
+   indistinguishable (+0.27, CI includes 0).
+3. **Significance:**
+   - With 6 raters, the smallest possible two-sided rater-level p is 1/32 = 0.031, which is
+     exactly what both comparisons reached (6/6 raters).
+   - After Holm over the two primary comparisons this becomes **0.063**, so the primary result
+     is **not significant at 0.05 after correction at the rater level**. This is a design floor
+     of N = 6, not a sign of disagreement between raters.
+   - The sensitivity analysis with 7 raters does pass Holm (0.031).
+   - Report the direction as consistent (6/6) and the effect sizes with their CIs, and treat
+     the rater-level significance as borderline.
+4. **Limitations:**
+   - Volunteer raters recruited by the project owner, and R1 is the owner himself.
+   - 10 trials per comparison per rater.
+   - Mixed listening conditions (some raters used no headphones).
+   - The stopping rule was set mid-study.
