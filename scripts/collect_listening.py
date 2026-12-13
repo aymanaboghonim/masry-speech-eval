@@ -32,6 +32,8 @@ from scipy.stats import binomtest
 
 KEY = json.loads(Path("listening_portable/key.json").read_text(encoding="utf-8"))
 OUT = Path("results/listening_portable")
+if "--include-failed" in sys.argv:
+    OUT = OUT / "sensitivity_include_failed"
 RNG = np.random.default_rng(0)
 
 
@@ -46,7 +48,9 @@ def load(paths: list[str]) -> list[dict]:
             for line in raw.splitlines():
                 line = "".join(line.split())
                 if line:
-                    subs.append(json.loads(base64.b64decode(line + "=" * (-len(line) % 4)).decode("utf-8")))
+                    subs.append(
+                        json.loads(base64.b64decode(line + "=" * (-len(line) % 4)).decode("utf-8"))
+                    )
         else:
             d = json.loads(raw)
             subs += d if isinstance(d, list) else [d]
@@ -94,7 +98,9 @@ def wtl(x: np.ndarray) -> list[int]:
 
 
 def main() -> None:
-    subs = load(sys.argv[1:])
+    args = [a for a in sys.argv[1:] if a != "--include-failed"]
+    include_failed = "--include-failed" in sys.argv  # sensitivity analysis only
+    subs = load(args)
     rows, seen = [], {}
     for s in subs:  # keep the most complete submission per rater uid
         r = decode(s)
@@ -109,6 +115,8 @@ def main() -> None:
         if r["comparison"] == "attention":
             att[r["uid"]].append(r["score"])
     passed = {u for u in raters if att[u] and all(abs(s) <= 1 for s in att[u])}
+    if include_failed:
+        passed = set(raters)
     names = {r["uid"]: r["rater"] for r in rows}
     info = {
         u: {k: next(r[k] for r in rows if r["uid"] == u) for k in ("native", "city", "headphones")}
