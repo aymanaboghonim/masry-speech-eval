@@ -1,0 +1,32 @@
+# Second environment (.venv-eval) for the Habibi-TTS baseline and the scoring models.
+# Kept apart from the main env because habibi-tts pins torch<2.9; we reuse the main env's
+# torch 2.15 and install habibi-tts / f5-tts / utmosv2 with --no-deps (envs/setup_eval_env.sh).
+torch==2.15.0
+torchaudio==2.11.1
+transformers>=4.46
+accelerate>=0.33
+x_transformers>=1.31.14
+ema_pytorch>=0.5.2
+vocos
+cached_path
+hydra-core>=1.3
+omegaconf
+safetensors
+soundfile
+librosa
+numpy
+scipy
+pydub
+tomli
+regex
+editdistance
+jiwer
+torchcodec
+onnxruntime
+torchmetrics[audio]
+timm>=1.0.7
+pandas
+pyyaml
+huggingface-hub
+s3prl
+tqdm

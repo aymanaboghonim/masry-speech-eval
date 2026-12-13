@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+# Resumable end-to-end pipeline. Re-running it continues where it stopped: every stage
+# skips items whose outputs already exist (see src/masry_eval/jobs.py).
+#
+#   bash scripts/run_all.sh [stage ...]     # default: testset generate
+#
+# Safety rails (host: 16 GB RAM; WSL VM: 12 GB; GPU: 8 GB shared with the display):
+#   - each heavy stage runs in a systemd scope capped at MEM_MAX with swap disabled, so it
+#     is OOM-killed instead of thrashing the host;
+#   - a watchdog stops the stage if the *Windows* free commit drops below MIN_COMMIT_MB
+#     (under WSL2, guest RAM + page cache + GPU allocations all count against host commit;
+#     exhausting it makes Windows restart the WSL VM);
+#   - before each GPU stage we wait (up to 30 min) while any other CUDA process is running.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+export PATH="$HOME/.local/bin:$PATH" PYTHONUNBUFFERED=1
+export HF_TOKEN_PATH="${HF_TOKEN_PATH:-/mnt/d/huggingface_cache/token}"
+MEM_MAX="${MEM_MAX:-6G}"
+MIN_COMMIT_MB="${MIN_COMMIT_MB:-3000}"
+PS=/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe
+LOG_DIR=results/logs; mkdir -p "$LOG_DIR"
+PROGRESS="$LOG_DIR/progress.log"
+
+say() { echo "$(date -u +%FT%TZ) $*" | tee -a "$PROGRESS"; }
+
+win_free_commit_mb() {
+  local v
+  v=$("$PS" -NoProfile -Command "[int]((Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory/1024)" 2>/dev/null | tr -d '\r')
+  [[ "$v" =~ ^[0-9]+$ ]] && echo "$v" || echo 999999
+}
+
+wait_commit() {  # GPU stages need ~6-7 GB of Windows commit while loading
+  local need="${NEED_COMMIT_MB:-8500}" waited=0 c
+  while true; do
+    c=$(win_free_commit_mb)
+    [ "$c" -ge "$need" ] && return 0
+    [ "$waited" -ge 1800 ] && { say "Windows free commit ${c} MB < ${need} MB for 30 min; aborting"; return 1; }
+    [ $((waited % 300)) -eq 0 ] && say "waiting for Windows free commit (${c} MB < ${need} MB)"
+    sleep 30; waited=$((waited + 30))
+  done
+}
+
+wait_gpu_free() {
+  wait_commit || return 1
+  local waited=0
+  while true; do
+    local others
+    others=$(nvidia-smi --query-compute-apps=pid --format=csv,noheader 2>/dev/null | grep -c . || true)
+    [ "$others" -eq 0 ] && return 0
+    [ "$waited" -ge 1800 ] && { say "GPU busy for 30 min ($others process(es)); aborting"; return 1; }
+    say "GPU in use by $others other process(es); waiting"; sleep 60; waited=$((waited + 60))
+  done
+}
+
+capped() {  # capped <stage-name> <cmd...>
+  local name=$1; shift
+  local unit="masry-eval-$name-$$"
+  say "START $name"
+  systemd-run --user --scope -q --unit="$unit" -p MemoryMax="$MEM_MAX" -p MemorySwapMax=0 "$@" \
+    >>"$LOG_DIR/$name.log" 2>&1 &
+  local pid=$!
+  while kill -0 "$pid" 2>/dev/null; do
+    sleep 20
+    local c; c=$(win_free_commit_mb)
+    if [ "$c" -lt "$MIN_COMMIT_MB" ]; then
+      say "WATCHDOG: Windows free commit ${c} MB < ${MIN_COMMIT_MB} MB; stopping $name"
+      systemctl --user stop "$unit.scope" 2>/dev/null || kill "$pid"
+    fi
+  done
+  wait "$pid"; local rc=$?
+  say "END $name rc=$rc"
+  return $rc
+}
+
+stage_testset()  { HF_HUB_OFFLINE=1 capped testset uv run python scripts/build_testset.py --config configs/testset.yaml \
+                   && capped gender uv run python scripts/label_ref_gender.py --refs data/testset/refs.jsonl; }
+stage_generate() { wait_gpu_free && HF_HUB_OFFLINE=1 capped generate uv run python scripts/generate.py --config configs/eval.yaml; }
+
+EVAL_PY=.venv-eval/bin/python
+stage_gt()       { capped gt uv run python scripts/extract_gt.py; }
+stage_evalenv()  { capped evalenv bash envs/setup_eval_env.sh; }
+stage_habibi()   { wait_gpu_free && capped habibi "$EVAL_PY" scripts/generate_habibi.py --config configs/eval.yaml; }
+stage_latency()  { wait_gpu_free && HF_HUB_OFFLINE=1 capped latency uv run python scripts/benchmark_latency.py --runs 10 \
+                   && { HF_HUB_OFFLINE=1 capped latency_opt uv run python scripts/benchmark_latency.py --runs 5 --optimize || say "optimize=True benchmark failed (recorded)"; }; }
+stage_score()    { local s; for s in asr_w2v_egy asr_whisper sim utmos22 utmosv2 dnsmos; do
+                     wait_gpu_free && capped "score_$s" "$EVAL_PY" scripts/score.py "$s" || return 1; done; }
+stage_aggregate(){ capped aggregate uv run python scripts/aggregate.py; }
+
+STAGES=("${@:-testset generate}")
+for s in ${STAGES[@]}; do
+  "stage_$s" || { say "FAILED at stage $s"; exit 1; }
+done
+say "DONE ${STAGES[*]}"

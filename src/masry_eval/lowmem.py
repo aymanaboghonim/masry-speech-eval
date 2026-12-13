@@ -6,12 +6,14 @@ then moves to the GPU: ~13-14 GB peak host RAM (docs/setup_audit.md #1).
 
 This function performs the *same operations in the same order* with two changes:
 
-1. the model is constructed with the default dtype set to the config dtype (bf16), on the
-   CPU, so no fp32 copy of the weights ever exists. All non-persistent buffers (RoPE
-   caches etc.) are still computed on the CPU exactly as upstream, then cast to bf16 by the
-   same ``model.to(dtype)`` call.
-2. the model is moved to the GPU *before* the checkpoint is read, so host RAM holds either
-   the model or the checkpoint, never both.
+1. the model is constructed directly on the GPU with the default dtype set to the config
+   dtype (bf16), so neither an fp32 copy nor a CPU copy of the weights ever exists; host
+   RAM only ever holds the checkpoint.
+2. the non-persistent RoPE buffers (not in the checkpoint) are recomputed on the CPU in
+   fp32 exactly as upstream computes them, cast with the same ``.to(dtype)``, and copied to
+   the GPU, because CUDA trig differs from CPU trig by up to 1 bf16 ulp.
+3. the checkpoint is streamed tensor by tensor into the parameters (same ``copy_`` that
+   ``load_state_dict`` performs), so host RAM never holds the whole 4.6 GB checkpoint.
 
 Parameters come from the checkpoint either way; ``scripts/verify_low_memory.py`` checks that
 every parameter and buffer is bit-identical to the upstream loader.
@@ -57,33 +59,95 @@ def from_local_lowmem(
         ckpt = torch.load(pth_path, map_location="cpu", weights_only=True)
         vae_state_dict = ckpt.get("state_dict", ckpt)
 
-    # Change 1: construct in the target dtype (CPU) instead of fp32.
+    # Change 1: construct directly in the target dtype on the target device (no fp32 copy,
+    # no full CPU copy). Moving a CPU-built 2B model with ``.to("cuda")`` fails under WSL2
+    # with a spurious CUDA OOM at ~4 GB, while constructing on the device works.
+    dtype = m.get_dtype(config.dtype)
+    dev = device if device is not None else "cuda"
     prev = torch.get_default_dtype()
-    torch.set_default_dtype(m.get_dtype(config.dtype))
+    torch.set_default_dtype(dtype)
     try:
-        model = cls(config, tokenizer, audio_vae, lora_config, device=device)
+        with torch.device(dev):
+            model = cls(config, tokenizer, audio_vae, lora_config, device=device)
     finally:
         torch.set_default_dtype(prev)
-    model = model.to(m.get_dtype(model.config.dtype))  # same call as upstream
+    model = model.to(dtype)  # same call as upstream
     model.audio_vae = model.audio_vae.to(torch.float32)  # same call as upstream
 
-    # Change 2: move to the device before materialising the checkpoint in host RAM.
+    # Change 2: non-persistent buffers computed at construction (RoPE inv_freq/cos/sin) are
+    # not in the checkpoint. Upstream computes them on the CPU in fp32 and then casts with
+    # ``model.to(dtype)``; CUDA trig differs by up to 1 bf16 ulp, so recompute them exactly
+    # as upstream does (CPU, fp32 default dtype) and copy them in.
+    _recompute_rope_buffers_on_cpu(model, dtype)
     model = model.to(model.device)
 
     sd_path = os.path.join(path, "model.safetensors")
     if os.path.exists(sd_path) and m.SAFETENSORS_AVAILABLE:
-        print(f"[masry_eval.lowmem] loading {sd_path}", file=sys.stderr)
-        state_dict = m.load_file(sd_path)
+        # Change 3: stream the checkpoint tensor by tensor instead of materialising all
+        # 4.6 GB in host RAM (under WSL2 guest RAM counts against the Windows commit limit).
+        print(f"[masry_eval.lowmem] streaming {sd_path}", file=sys.stderr)
+        _stream_load_(model, sd_path, vae_state_dict)
     else:
         ckpt = torch.load(
             os.path.join(path, "pytorch_model.bin"), map_location="cpu", weights_only=True
         )
         state_dict = ckpt.get("state_dict", ckpt)
-    for k, v in vae_state_dict.items():
-        state_dict[f"audio_vae.{k}"] = v
-    model.load_state_dict(state_dict, strict=False)  # same call as upstream
-    del state_dict, vae_state_dict
+        for k, v in vae_state_dict.items():
+            state_dict[f"audio_vae.{k}"] = v
+        model.load_state_dict(state_dict, strict=False)  # same call as upstream
+        del state_dict
+    del vae_state_dict
     return model.to(model.device).eval().optimize(disable=not optimize)
+
+
+def _recompute_rope_buffers_on_cpu(model, dtype) -> int:
+    from voxcpm.modules.minicpm4.model import MiniCPMLongRoPE
+
+    n = 0
+    for mod in model.modules():
+        if isinstance(mod, MiniCPMLongRoPE):
+            with torch.device("cpu"):
+                ref = MiniCPMLongRoPE(mod.config)  # upstream construction: CPU, fp32
+            for name, buf in ref.named_buffers(recurse=False):
+                target = getattr(mod, name)
+                new = buf.to(dtype) if buf.is_floating_point() else buf
+                setattr(mod, name, new.to(target.device))
+            n += 1
+    if n == 0:
+        raise RuntimeError("no MiniCPMLongRoPE modules found; voxcpm internals changed")
+    return n
+
+
+@torch.no_grad()
+def _stream_load_(model, sd_path: str, vae_state_dict: dict) -> None:
+    """Equivalent of ``model.load_state_dict({**ckpt, **audio_vae.*}, strict=False)``.
+
+    ``load_state_dict`` copies each checkpoint tensor into the matching parameter/buffer with
+    ``param.copy_(input)`` (dtype cast included) and ignores unknown keys when
+    ``strict=False``; shape mismatches raise. This does the same, one tensor at a time.
+    """
+    from safetensors import safe_open
+
+    targets = dict(model.named_parameters())
+    targets.update(dict(model.named_buffers()))
+
+    def put(key, tensor):
+        t = targets.get(key)
+        if t is None:
+            return
+        if t.shape != tensor.shape:
+            raise RuntimeError(
+                f"size mismatch for {key}: {tuple(tensor.shape)} vs {tuple(t.shape)}"
+            )
+        t.copy_(tensor)
+
+    vae_keys = {f"audio_vae.{k}" for k in vae_state_dict}
+    with safe_open(sd_path, framework="pt", device="cpu") as f:
+        for key in f:
+            if key not in vae_keys:  # upstream: VAE weights override checkpoint entries
+                put(key, f.get_tensor(key))
+    for k, v in vae_state_dict.items():
+        put(f"audio_vae.{k}", v)
 
 
 _UPSTREAM_FROM_LOCAL = None

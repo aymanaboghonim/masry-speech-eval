@@ -35,3 +35,5 @@ Thumbs.db
 
 # Extracted reference audio (from public datasets; re-create with scripts/build_testset.py)
 data/refs/
+results/gen/
+results/logs/

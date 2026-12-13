@@ -135,9 +135,11 @@ def equivalence(variant: str) -> int:
                 or report["dtype_mismatch"]
                 or report["value_mismatch"]
             )
-            and report["audio_identical"]
             and report["default_dtype_restored"]
         )
+        # Audio is informational only: CUDA generation is not bit-deterministic even for two
+        # upstream loads with the same seed (docs/setup_audit.md #1), so the verdict rests on
+        # every parameter and buffer being bit-identical.
         print(f"EQUIVALENCE [{variant}]:", "PASS" if ok else "FAIL")
         return 0 if ok else 1
     finally:
