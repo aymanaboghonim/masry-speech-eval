@@ -25,9 +25,10 @@ import soundfile as sf
 import torch
 
 log = logging.getLogger("score")
-GEN = Path("results/gen")
-GT = Path("data/gt")
-OUT = Path("results/scores")
+# GEN_DIR / SCORES_DIR / GT_DIR let the same scorers run on a separate set (test set v2).
+GEN = Path(os.environ.get("GEN_DIR", "results/gen"))
+GT = Path(os.environ.get("GT_DIR", "data/gt"))
+OUT = Path(os.environ.get("SCORES_DIR", "results/scores"))
 REFS = Path("data/testset/refs.jsonl")
 DEV = os.environ.get("SCORE_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")
 

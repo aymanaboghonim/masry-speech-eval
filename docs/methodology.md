@@ -178,3 +178,27 @@ The reason was that many test texts were unsuitable for judging naturalness.
 
 The automated results in docs/results.md still stand as measured on those texts. A
 clean-vs-flagged sensitivity analysis and a redesigned listening set are pending.
+
+## Test set v2: clean everyday Egyptian (2026-12-13)
+
+After the pilot listening run was discarded, the owner chose a v2 set. It has two parts:
+- the hand-written blind items (code-switch, numbers, robustness, clone-stress);
+- 50 new everyday Egyptian sentences (`data/testset/egy_daily_v1.yaml`), written by an
+  independent agent that had no context about the systems.
+
+**Proofreading:** all 172 texts were proofread by a **context-free LLM acting as a Cairene
+proofreader**. It saw only the texts, not the systems or the evaluation. The owner decided not
+to review the texts himself. The result is in `data/testset/review_v2_auto.json`:
+- 170 ok, 2 fixed, 0 dropped;
+- `norm_23`: "مساءً" → "بالليل" (MSA word in colloquial text);
+- `rob_03`: "كانت مشوار" → "كان مشوار" (gender agreement).
+
+This review is **not** a native human review, which is a limitation.
+
+**Generation and scoring:**
+- `scripts/build_testset_v2.py` writes `data/testset/v2/` with the 50 daily items and the
+  2 fixed items.
+- The fixed items keep their v1 reference speaker and seed. The daily items continue the v1
+  reference rotation and use the same seed scheme and generation settings.
+- Audio goes to `results/gen_v2/` and scores to `results/scores_v2/`, using the same pinned
+  scorers. The v1 results are unchanged.

@@ -52,3 +52,6 @@ data/refs/own/
 results/listening/*.jsonl
 results/listening/summary.json
 results/listening/archive_v1/
+# Test set v2 audio
+results/gen_v2/
+results/listening/audio_v2/

@@ -12,6 +12,7 @@ Writes:
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -28,8 +29,11 @@ from masry_eval.metrics import (
     wer,
 )
 
-GEN, SCORES, OUT = Path("results/gen"), Path("results/scores"), Path("results")
-MANIFEST = Path("data/testset/manifest.jsonl")
+# AGG_* env vars run the same aggregation on test set v2 (scripts/run_all.sh stage v2_aggregate)
+GEN = Path(os.environ.get("AGG_GEN", "results/gen"))
+SCORES = Path(os.environ.get("AGG_SCORES", "results/scores"))
+OUT = Path(os.environ.get("AGG_OUT", "results"))
+MANIFEST = Path(os.environ.get("AGG_MANIFEST", "data/testset/manifest.jsonl"))
 HALLUCINATION_CER = 0.5
 # Normalization "pass": best-variant CER (Egyptian wav2vec2) <= 0.10. By design: about twice
 # the ASR's own CER on real Egyptian speech (ground truth ~0.05), so the item passes when the
@@ -90,7 +94,7 @@ NO_PAIRED = {"cer_w2v_uncapped", "cer_whisper_uncapped"}
 # Blocks whose references are pure Arabic text read as written; ASR-based failure rates are
 # only meaningful here (code-switch references contain English the Egyptian ASR cannot spell,
 # normalization references are spoken-form variants).
-CLEAN_SOURCES = ("habibi_egy", "fleurs_ar_eg", "blind_robustness")
+CLEAN_SOURCES = ("habibi_egy", "fleurs_ar_eg", "blind_robustness", "egy_daily")
 
 
 def load_scores(scorer: str) -> dict[tuple[str, str], dict]:

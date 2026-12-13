@@ -1,415 +1,238 @@
 {
- "seed": 20261213,
- "config": "configs/listening.yaml",
- "audio_dir": "results/listening/audio",
- "n_trials": 98,
- "n_clips": 128,
- "total_audio_seconds": 607.8,
- "durations": {
-  "habibi_tts/cs_02": 3.74,
-  "habibi_tts/cs_05": 4.09,
-  "habibi_tts/cs_06": 4.23,
-  "habibi_tts/cs_07": 5.23,
-  "habibi_tts/cs_10": 3.58,
-  "habibi_tts/cs_13": 4.11,
-  "habibi_tts/cs_15": 4.09,
-  "habibi_tts/cs_16": 3.65,
-  "habibi_tts/cs_18": 3.56,
-  "habibi_tts/cs_21": 5.08,
-  "habibi_tts/cs_23": 3.96,
-  "habibi_tts/cs_25": 3.99,
-  "habibi_tts/cs_30": 3.11,
-  "habibi_tts/cs_34": 3.56,
-  "habibi_tts/cs_35": 4.04,
-  "habibi_tts/cs_36": 4.18,
-  "habibi_tts/flr01839": 6.43,
-  "habibi_tts/flr01899": 11.89,
-  "habibi_tts/flr01916": 9.38,
-  "habibi_tts/flr01976": 10.33,
-  "habibi_tts/hab0257": 8.16,
-  "habibi_tts/hab0551": 6.19,
-  "habibi_tts/hab0792": 10.33,
-  "habibi_tts/hab0823": 3.51,
-  "habibi_tts/norm_04": 3.67,
-  "habibi_tts/norm_10": 2.05,
-  "habibi_tts/norm_19": 2.05,
-  "habibi_tts/norm_23": 2.02,
-  "habibi_tts/norm_25": 3.17,
-  "habibi_tts/norm_27": 3.08,
-  "habibi_tts/norm_29": 2.08,
-  "habibi_tts/norm_30": 1.92,
-  "habibi_tts/norm_34": 2.67,
-  "habibi_tts/norm_39": 1.8,
-  "habibi_tts/rob_17": 1.41,
-  "habibi_tts/rob_20": 2.79,
-  "habibi_tts/rob_26": 5.6,
-  "masry/cs_02": 3.84,
-  "masry/cs_03": 4.48,
-  "masry/cs_05": 4.0,
-  "masry/cs_06": 3.04,
-  "masry/cs_07": 3.84,
-  "masry/cs_09": 3.52,
-  "masry/cs_10": 3.84,
-  "masry/cs_13": 3.04,
-  "masry/cs_15": 3.36,
-  "masry/cs_16": 2.24,
-  "masry/cs_17": 4.0,
-  "masry/cs_18": 4.0,
-  "masry/cs_19": 3.84,
-  "masry/cs_21": 4.0,
-  "masry/cs_23": 3.84,
-  "masry/cs_25": 3.04,
-  "masry/cs_30": 3.84,
-  "masry/cs_34": 3.52,
-  "masry/cs_35": 4.0,
-  "masry/cs_36": 3.36,
-  "masry/flr01775": 9.12,
-  "masry/flr01839": 5.28,
-  "masry/flr01853": 5.76,
-  "masry/flr01899": 8.32,
-  "masry/flr01916": 8.0,
-  "masry/flr01970": 11.52,
-  "masry/flr01976": 8.8,
-  "masry/flr01993": 6.72,
-  "masry/hab0105": 7.52,
-  "masry/hab0139": 7.36,
-  "masry/hab0257": 6.4,
-  "masry/hab0363": 5.6,
-  "masry/hab0435": 5.44,
-  "masry/hab0551": 6.4,
-  "masry/hab0581": 6.24,
-  "masry/hab0781": 7.36,
-  "masry/hab0792": 9.76,
-  "masry/hab0823": 4.48,
-  "masry/norm_04": 3.2,
-  "masry/norm_10": 2.88,
-  "masry/norm_19": 2.56,
-  "masry/norm_23": 3.52,
-  "masry/norm_25": 3.04,
-  "masry/norm_27": 3.84,
-  "masry/norm_29": 2.72,
-  "masry/norm_30": 2.72,
-  "masry/norm_34": 5.12,
-  "masry/norm_39": 2.88,
-  "masry/rob_07": 5.28,
-  "masry/rob_10": 2.88,
-  "masry/rob_17": 0.8,
-  "masry/rob_19": 2.4,
-  "masry/rob_20": 2.88,
-  "masry/rob_26": 4.48,
-  "voxcpm2_base/cs_02": 4.8,
-  "voxcpm2_base/cs_03": 5.6,
-  "voxcpm2_base/cs_05": 3.68,
-  "voxcpm2_base/cs_06": 3.04,
-  "voxcpm2_base/cs_09": 3.84,
-  "voxcpm2_base/cs_10": 3.52,
-  "voxcpm2_base/cs_15": 3.2,
-  "voxcpm2_base/cs_16": 2.72,
-  "voxcpm2_base/cs_17": 3.84,
-  "voxcpm2_base/cs_18": 4.16,
-  "voxcpm2_base/cs_19": 4.32,
-  "voxcpm2_base/cs_21": 4.8,
-  "voxcpm2_base/cs_23": 4.48,
-  "voxcpm2_base/cs_34": 2.56,
-  "voxcpm2_base/cs_35": 4.96,
-  "voxcpm2_base/cs_36": 3.52,
-  "voxcpm2_base/flr01775": 9.76,
-  "voxcpm2_base/flr01853": 6.88,
-  "voxcpm2_base/flr01970": 13.28,
-  "voxcpm2_base/flr01993": 7.52,
-  "voxcpm2_base/hab0139": 7.2,
-  "voxcpm2_base/hab0363": 7.2,
-  "voxcpm2_base/hab0581": 7.84,
-  "voxcpm2_base/hab0781": 7.84,
-  "voxcpm2_base/norm_04": 4.0,
-  "voxcpm2_base/norm_10": 2.56,
-  "voxcpm2_base/norm_19": 2.72,
-  "voxcpm2_base/norm_23": 3.2,
-  "voxcpm2_base/norm_25": 3.2,
-  "voxcpm2_base/norm_27": 4.8,
-  "voxcpm2_base/norm_29": 2.56,
-  "voxcpm2_base/norm_30": 3.04,
-  "voxcpm2_base/norm_34": 7.2,
-  "voxcpm2_base/norm_39": 3.04,
-  "voxcpm2_base/rob_07": 4.64,
-  "voxcpm2_base/rob_10": 2.4,
-  "voxcpm2_base/rob_19": 2.24
- },
+ "version": 2,
+ "seed": 20261214,
+ "audio_dir": "results/listening/audio_v2",
+ "n_trials": 22,
+ "n_clips": 42,
+ "total_clip_seconds": 140.9,
  "trials": [
   {
    "kind": "cmos",
    "comparison": "voxcpm2_base",
-   "block": "habibi_egy",
-   "item": "hab0363",
+   "block": "egy_daily",
+   "item": "egy_daily_09",
    "systems": [
     "masry",
     "voxcpm2_base"
    ],
-   "text": "آ في تجارب تا في تايلاند وتجارب في فيتنام إن همّ قالوا إن لو الطفل آ شرب"
+   "text": "أختي الصغيرة نجحت في الامتحان وجابت مجموع حلو قوي.",
+   "gen": "results/gen_v2"
   },
   {
    "kind": "cmos",
    "comparison": "voxcpm2_base",
-   "block": "habibi_egy",
-   "item": "hab0781",
+   "block": "egy_daily",
+   "item": "egy_daily_39",
    "systems": [
     "masry",
     "voxcpm2_base"
    ],
-   "text": "تنـ آآ تماشي طبيعة البيئة اللي إحنا عايشين فيها، أيضاً إنها تكون من مواد رخيصة نستطيع إن إحنا"
+   "text": "الأتوبيس كان زحمة جدا لدرجة إني وقفت طول الطريق.",
+   "gen": "results/gen_v2"
   },
   {
    "kind": "cmos",
    "comparison": "voxcpm2_base",
-   "block": "habibi_egy",
-   "item": "hab0581",
+   "block": "egy_daily",
+   "item": "egy_daily_33",
    "systems": [
     "masry",
     "voxcpm2_base"
    ],
-   "text": "علشان تراجع الأرقام لأن إحنا بنشتغل آ بالمواليد بنطرح الـ البنـ المواليد والوفيات وبنجمع على اللي موجود"
+   "text": "المدير طلب مني أخلص التقرير قبل آخر الأسبوع.",
+   "gen": "results/gen_v2"
   },
   {
    "kind": "cmos",
    "comparison": "voxcpm2_base",
-   "block": "habibi_egy",
-   "item": "hab0139",
+   "block": "egy_daily",
+   "item": "egy_daily_42",
    "systems": [
     "masry",
     "voxcpm2_base"
    ],
-   "text": "آآ ياكلوها في أول مثلاً فسحة ما تقعدش كتير، طيب في إيه كمان إحنا عندنا أهه اللبنة آآ مش هنستكفي بس"
+   "text": "أنا نسيت المحفظة في البيت، ممكن تسلفني ميت جنيه لبكره؟",
+   "gen": "results/gen_v2"
   },
   {
    "kind": "cmos",
    "comparison": "voxcpm2_base",
-   "block": "fleurs_ar_eg",
-   "item": "flr01775",
+   "block": "egy_daily",
+   "item": "egy_daily_31",
    "systems": [
     "masry",
     "voxcpm2_base"
    ],
-   "text": "أدى استخدام تسجيلات الفيديو إلى اكتشافات هامة في مجال تفسير التعابير الدقيقة للوجه، وهي حركات للوجه تستمر لبضع أجزاء من الثانية الواحدة."
+   "text": "ياه، الوقت عدى بسرعة قوي، الساعة بقت عشرة!",
+   "gen": "results/gen_v2"
   },
   {
    "kind": "cmos",
-   "comparison": "voxcpm2_base",
-   "block": "fleurs_ar_eg",
-   "item": "flr01853",
+   "comparison": "habibi_tts",
+   "block": "egy_daily",
+   "item": "egy_daily_24",
    "systems": [
     "masry",
-    "voxcpm2_base"
+    "habibi_tts"
    ],
-   "text": "فقد جيانكارلو فيشيلا السيطرة على سيارته، وأنهى السباق بعد وقتٍ قصير من بدايته."
+   "text": "أنا مش فاهم انت زعلان مني ليه، أنا عملت إيه؟",
+   "gen": "results/gen_v2"
   },
   {
    "kind": "cmos",
-   "comparison": "voxcpm2_base",
-   "block": "fleurs_ar_eg",
-   "item": "flr01970",
+   "comparison": "habibi_tts",
+   "block": "egy_daily",
+   "item": "egy_daily_13",
    "systems": [
     "masry",
-    "voxcpm2_base"
+    "habibi_tts"
    ],
-   "text": "لا نعرف على وجه اليقين، لكن ربما كان لديه لسان متشعب. شمل نظامه الغذائي السلاحف والأسماك الكبيرة والموزاصور الأخرى، وربما كان من آكلي اللحوم."
+   "text": "متنساش تاخد الشمسية معاك عشان شكلها هتمطر بالليل.",
+   "gen": "results/gen_v2"
   },
   {
    "kind": "cmos",
-   "comparison": "voxcpm2_base",
-   "block": "fleurs_ar_eg",
-   "item": "flr01993",
+   "comparison": "habibi_tts",
+   "block": "egy_daily",
+   "item": "egy_daily_26",
    "systems": [
     "masry",
-    "voxcpm2_base"
+    "habibi_tts"
    ],
-   "text": "تشكلت في المحيط الأطلسي اليوم عاشر عاصفة مُسماة لموسم الأعاصير الأطلسية، العاصفة شبه الاستوائية جيري."
+   "text": "لما توصل البيت ابقى ابعتلي رسالة عشان أطمن عليك.",
+   "gen": "results/gen_v2"
+  },
+  {
+   "kind": "cmos",
+   "comparison": "habibi_tts",
+   "block": "egy_daily",
+   "item": "egy_daily_47",
+   "systems": [
+    "masry",
+    "habibi_tts"
+   ],
+   "text": "أنا مش مصدق إن الصيف خلص بالسرعة دي.",
+   "gen": "results/gen_v2"
+  },
+  {
+   "kind": "cmos",
+   "comparison": "habibi_tts",
+   "block": "egy_daily",
+   "item": "egy_daily_30",
+   "systems": [
+    "masry",
+    "habibi_tts"
+   ],
+   "text": "أنا بقالي أسبوع بدور على شقة قريبة من الشغل ومش لاقي.",
+   "gen": "results/gen_v2"
+  },
+  {
+   "kind": "cmos",
+   "comparison": "attention",
+   "block": "egy_daily",
+   "item": "egy_daily_18",
+   "systems": [
+    "masry",
+    "masry"
+   ],
+   "text": "إيه رأيك نخرج نتعشى برة النهارده بدل ما نطبخ؟",
+   "gen": "results/gen_v2"
+  },
+  {
+   "kind": "cmos",
+   "comparison": "attention",
+   "block": "egy_daily",
+   "item": "egy_daily_14",
+   "systems": [
+    "masry",
+    "masry"
+   ],
+   "text": "أنا تعبان شوية ومش هقدر أجي الشغل النهارده.",
+   "gen": "results/gen_v2"
   },
   {
    "kind": "cmos",
    "comparison": "voxcpm2_base",
    "block": "blind_codeswitch",
-   "item": "cs_19",
+   "item": "cs_04",
    "systems": [
     "masry",
     "voxcpm2_base"
    ],
-   "text": "عندي quiz بكرة في الـ data structures ولسه مذاكرتش أي حاجة"
+   "text": "مين اللي عمل push على الـ main branch من غير review؟",
+   "gen": "results/gen"
   },
   {
    "kind": "cmos",
    "comparison": "voxcpm2_base",
    "block": "blind_codeswitch",
-   "item": "cs_09",
+   "item": "cs_16",
    "systems": [
     "masry",
     "voxcpm2_base"
    ],
-   "text": "الـ dataset دي فيها missing values كتير أوي ومحتاجة cleaning"
+   "text": "معلش كنت on mute ومسمعتش السؤال، ممكن تعيده؟",
+   "gen": "results/gen"
   },
   {
    "kind": "cmos",
    "comparison": "voxcpm2_base",
    "block": "blind_codeswitch",
-   "item": "cs_03",
+   "item": "cs_39",
    "systems": [
     "masry",
     "voxcpm2_base"
    ],
-   "text": "Deadline الـ sprint ده مستحيل بصراحة، محتاجين نقعد مع الـ PM"
+   "text": "أنا عملت fork للـ repo وهبعت pull request بالليل",
+   "gen": "results/gen"
   },
   {
    "kind": "cmos",
    "comparison": "voxcpm2_base",
    "block": "blind_codeswitch",
-   "item": "cs_17",
+   "item": "cs_36",
    "systems": [
     "masry",
     "voxcpm2_base"
    ],
-   "text": "الـ startup بتاعتنا خدت seed round أخيرًا بعد ست شهور تعب"
+   "text": "الـ TA قال إن المشروع لازم يبقى فيه documentation كويسة",
+   "gen": "results/gen"
   },
   {
    "kind": "cmos",
    "comparison": "voxcpm2_base",
-   "block": "blind_robustness",
-   "item": "rob_10",
+   "block": "blind_codeswitch",
+   "item": "cs_15",
    "systems": [
     "masry",
     "voxcpm2_base"
    ],
-   "text": "لا لا لا لا مش كده خالص، لا لا لا لا لا"
-  },
-  {
-   "kind": "cmos",
-   "comparison": "voxcpm2_base",
-   "block": "blind_robustness",
-   "item": "rob_19",
-   "systems": [
-    "masry",
-    "voxcpm2_base"
-   ],
-   "text": "إنت بتهزر؟! بجد بتتكلم جد؟!"
-  },
-  {
-   "kind": "cmos",
-   "comparison": "voxcpm2_base",
-   "block": "blind_robustness",
-   "item": "rob_07",
-   "systems": [
-    "masry",
-    "voxcpm2_base"
-   ],
-   "text": "خيط حرير على حيط خليل، خيط حرير على حيط خليل، خيط حرير على حيط خليل"
-  },
-  {
-   "kind": "cmos",
-   "comparison": "habibi_tts",
-   "block": "habibi_egy",
-   "item": "hab0551",
-   "systems": [
-    "masry",
-    "habibi_tts"
-   ],
-   "text": "والذي يحمل اسم الرشاقة والجمال فهو إطلالة جديدة تأتيكم عبر هذه الشاشة"
-  },
-  {
-   "kind": "cmos",
-   "comparison": "habibi_tts",
-   "block": "habibi_egy",
-   "item": "hab0792",
-   "systems": [
-    "masry",
-    "habibi_tts"
-   ],
-   "text": "يعني عندنا مثلاً معهد البنك الأهلي لعلوم الـ للنانو تكنولوجي، حتجد تحته مركز النانو تكنولوجي، مركز علوم المواد"
-  },
-  {
-   "kind": "cmos",
-   "comparison": "habibi_tts",
-   "block": "habibi_egy",
-   "item": "hab0823",
-   "systems": [
-    "masry",
-    "habibi_tts"
-   ],
-   "text": "مصاب الدكتور زويل مصاب للعلم والإنسانية بشكل عام"
-  },
-  {
-   "kind": "cmos",
-   "comparison": "habibi_tts",
-   "block": "habibi_egy",
-   "item": "hab0257",
-   "systems": [
-    "masry",
-    "habibi_tts"
-   ],
-   "text": "المهم، بعد شوية لاقيت إن فعلاً مستحيل إنك تقاوم، أنتو لا يمكن تتخيلوا كمية مفردات الموت"
-  },
-  {
-   "kind": "cmos",
-   "comparison": "habibi_tts",
-   "block": "fleurs_ar_eg",
-   "item": "flr01916",
-   "systems": [
-    "masry",
-    "habibi_tts"
-   ],
-   "text": "تحتوي العديد من المخبوزات الألمانية على اللوز، والبندق، وجوز الأشجار الأخرى. وغالبًا ما يتم تناول الكعك الشعبي خصيصاً مع فنجان من القهوة القوية."
-  },
-  {
-   "kind": "cmos",
-   "comparison": "habibi_tts",
-   "block": "fleurs_ar_eg",
-   "item": "flr01839",
-   "systems": [
-    "masry",
-    "habibi_tts"
-   ],
-   "text": "فكر في مسار التزلج على الجليد باعتباره مسارًا مماثل للمشي لمسافات طويلة."
-  },
-  {
-   "kind": "cmos",
-   "comparison": "habibi_tts",
-   "block": "fleurs_ar_eg",
-   "item": "flr01976",
-   "systems": [
-    "masry",
-    "habibi_tts"
-   ],
-   "text": "أدى ضاربا الكرة المتمركزين في الوسط، ساشين تيندولكار وراهول درافيد، جيدًا وأقاما شراكة أكسبت للفريق مائة نقطة."
-  },
-  {
-   "kind": "cmos",
-   "comparison": "habibi_tts",
-   "block": "fleurs_ar_eg",
-   "item": "flr01899",
-   "systems": [
-    "masry",
-    "habibi_tts"
-   ],
-   "text": "كان محمد مهتمّاً بشدة بالأمور التي تتجاوز هذه الحياة الدنيويّة. اعتاد التردّد على غار أصبح يعرف بـ\"حراء\" فوق جبل \"النور\" للتأمّل."
+   "text": "الـ feedback بتاع المدير كان positive جدًا الحمد لله",
+   "gen": "results/gen"
   },
   {
    "kind": "cmos",
    "comparison": "habibi_tts",
    "block": "blind_codeswitch",
-   "item": "cs_13",
+   "item": "cs_22",
    "systems": [
     "masry",
     "habibi_tts"
    ],
-   "text": "استنوا هعمل share screen وأوريكم الـ dashboard الجديدة"
+   "text": "هو إحنا عندنا budget للـ marketing campaign دي ولا لأ؟",
+   "gen": "results/gen"
   },
   {
    "kind": "cmos",
    "comparison": "habibi_tts",
    "block": "blind_codeswitch",
-   "item": "cs_07",
+   "item": "cs_27",
    "systems": [
     "masry",
     "habibi_tts"
    ],
-   "text": "الدكتور قال إن الـ assignment لازم يتسلم على Moodle قبل الخميس"
+   "text": "مستر أحمد عايز الـ report على Google Docs مش Word",
+   "gen": "results/gen"
   },
   {
    "kind": "cmos",
@@ -420,667 +243,32 @@
     "masry",
     "habibi_tts"
    ],
-   "text": "اعمل pull للتغييرات الأول وبعدين حل الـ conflicts"
+   "text": "اعمل pull للتغييرات الأول وبعدين حل الـ conflicts",
+   "gen": "results/gen"
   },
   {
    "kind": "cmos",
    "comparison": "habibi_tts",
    "block": "blind_codeswitch",
-   "item": "cs_30",
+   "item": "cs_19",
    "systems": [
     "masry",
     "habibi_tts"
    ],
-   "text": "Jira فيها تلاتين ticket مفتوحين ومحدش بيقفل حاجة"
+   "text": "عندي quiz بكرة في الـ data structures ولسه مذاكرتش أي حاجة",
+   "gen": "results/gen"
   },
   {
    "kind": "cmos",
    "comparison": "habibi_tts",
-   "block": "blind_robustness",
-   "item": "rob_17",
+   "block": "blind_codeswitch",
+   "item": "cs_38",
    "systems": [
     "masry",
     "habibi_tts"
    ],
-   "text": "إيه؟"
-  },
-  {
-   "kind": "cmos",
-   "comparison": "habibi_tts",
-   "block": "blind_robustness",
-   "item": "rob_20",
-   "systems": [
-    "masry",
-    "habibi_tts"
-   ],
-   "text": "يا سلام! هو ده اللي إنت عملته طول اليوم؟"
-  },
-  {
-   "kind": "cmos",
-   "comparison": "habibi_tts",
-   "block": "blind_robustness",
-   "item": "rob_26",
-   "systems": [
-    "masry",
-    "habibi_tts"
-   ],
-   "text": "بقولك ايه ما تيجي نخرج النهارده بالليل ونتعشى برا بدل القعدة دي"
-  },
-  {
-   "kind": "cmos",
-   "comparison": "attention",
-   "block": "habibi_egy",
-   "item": "hab0105",
-   "systems": [
-    "masry",
-    "masry"
-   ],
-   "text": "المية اللي عندي مهم جداً يعني أنا مش هأضيف دلوقتي خلاص بس أنتو لما تيجوا تسلقوه في البيت هتعملوا إيه"
-  },
-  {
-   "kind": "cmos",
-   "comparison": "attention",
-   "block": "habibi_egy",
-   "item": "hab0435",
-   "systems": [
-    "masry",
-    "masry"
-   ],
-   "text": "فدايماً قدرته على عمل الشر أكتر من عمل الخير يعني لو شاف حد بيصلي وحد لا قدر الله بيسرق"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_10",
-   "systems": [
-    "masry"
-   ],
-   "text": "خلّي الـ intern يكتب الـ unit tests وانت ركّز في الـ integration"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_10",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "خلّي الـ intern يكتب الـ unit tests وانت ركّز في الـ integration"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_10",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "خلّي الـ intern يكتب الـ unit tests وانت ركّز في الـ integration"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_35",
-   "systems": [
-    "masry"
-   ],
-   "text": "الـ cache مش بيتمسح وعشان كده الـ changes مش باينة"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_35",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "الـ cache مش بيتمسح وعشان كده الـ changes مش باينة"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_35",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "الـ cache مش بيتمسح وعشان كده الـ changes مش باينة"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_15",
-   "systems": [
-    "masry"
-   ],
-   "text": "الـ feedback بتاع المدير كان positive جدًا الحمد لله"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_15",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "الـ feedback بتاع المدير كان positive جدًا الحمد لله"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_15",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "الـ feedback بتاع المدير كان positive جدًا الحمد لله"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_06",
-   "systems": [
-    "masry"
-   ],
-   "text": "ابعتلي الـ link على WhatsApp عشان مش لاقي الإيميل خالص"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_06",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "ابعتلي الـ link على WhatsApp عشان مش لاقي الإيميل خالص"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_06",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "ابعتلي الـ link على WhatsApp عشان مش لاقي الإيميل خالص"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_23",
-   "systems": [
-    "masry"
-   ],
-   "text": "خلصت الـ internship في Valeo وبدور على full-time دلوقتي"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_23",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "خلصت الـ internship في Valeo وبدور على full-time دلوقتي"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_23",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "خلصت الـ internship في Valeo وبدور على full-time دلوقتي"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_16",
-   "systems": [
-    "masry"
-   ],
-   "text": "معلش كنت on mute ومسمعتش السؤال، ممكن تعيده؟"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_16",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "معلش كنت on mute ومسمعتش السؤال، ممكن تعيده؟"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_16",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "معلش كنت on mute ومسمعتش السؤال، ممكن تعيده؟"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_34",
-   "systems": [
-    "masry"
-   ],
-   "text": "حط الملف على الـ shared drive وابعتلي access"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_34",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "حط الملف على الـ shared drive وابعتلي access"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_34",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "حط الملف على الـ shared drive وابعتلي access"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_05",
-   "systems": [
-    "masry"
-   ],
-   "text": "الـ laptop بتاعي بيهنج كل ما أفتح Chrome وZoom مع بعض"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_05",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "الـ laptop بتاعي بيهنج كل ما أفتح Chrome وZoom مع بعض"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_05",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "الـ laptop بتاعي بيهنج كل ما أفتح Chrome وZoom مع بعض"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_21",
-   "systems": [
-    "masry"
-   ],
-   "text": "الـ onboarding بتاع الموظفين الجداد محتاج يتنظم أحسن من كده"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_21",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "الـ onboarding بتاع الموظفين الجداد محتاج يتنظم أحسن من كده"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_21",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "الـ onboarding بتاع الموظفين الجداد محتاج يتنظم أحسن من كده"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_02",
-   "systems": [
-    "masry"
-   ],
-   "text": "أنا لسه مخلصتش الـ slides بتاعة الـ presentation، ادوني نص ساعة كمان"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_02",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "أنا لسه مخلصتش الـ slides بتاعة الـ presentation، ادوني نص ساعة كمان"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_02",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "أنا لسه مخلصتش الـ slides بتاعة الـ presentation، ادوني نص ساعة كمان"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_18",
-   "systems": [
-    "masry"
-   ],
-   "text": "الـ API بترجع error 500 كل شوية ومش فاهم ليه"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_18",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "الـ API بترجع error 500 كل شوية ومش فاهم ليه"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_18",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "الـ API بترجع error 500 كل شوية ومش فاهم ليه"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_36",
-   "systems": [
-    "masry"
-   ],
-   "text": "الـ TA قال إن المشروع لازم يبقى فيه documentation كويسة"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_36",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "الـ TA قال إن المشروع لازم يبقى فيه documentation كويسة"
-  },
-  {
-   "kind": "codeswitch",
-   "block": "blind_codeswitch",
-   "item": "cs_36",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "الـ TA قال إن المشروع لازم يبقى فيه documentation كويسة"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_23",
-   "systems": [
-    "masry"
-   ],
-   "text": "هوصل البيت ١٠:١٥ مساءً"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_23",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "هوصل البيت ١٠:١٥ مساءً"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_23",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "هوصل البيت ١٠:١٥ مساءً"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_25",
-   "systems": [
-    "masry"
-   ],
-   "text": "صحيني ٥:٢٠ الفجر عشان ألحق الطيارة"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_25",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "صحيني ٥:٢٠ الفجر عشان ألحق الطيارة"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_25",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "صحيني ٥:٢٠ الفجر عشان ألحق الطيارة"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_34",
-   "systems": [
-    "masry"
-   ],
-   "text": "ابعتلي على الواتساب 01224567890"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_34",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "ابعتلي على الواتساب 01224567890"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_34",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "ابعتلي على الواتساب 01224567890"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_19",
-   "systems": [
-    "masry"
-   ],
-   "text": "أنا مولود سنة ٢٠٠١ يعني أصغر منك"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_19",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "أنا مولود سنة ٢٠٠١ يعني أصغر منك"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_19",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "أنا مولود سنة ٢٠٠١ يعني أصغر منك"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_10",
-   "systems": [
-    "masry"
-   ],
-   "text": "اشتريت ٢ كيلو طماطم بـ 30 جنيه"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_10",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "اشتريت ٢ كيلو طماطم بـ 30 جنيه"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_10",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "اشتريت ٢ كيلو طماطم بـ 30 جنيه"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_29",
-   "systems": [
-    "masry"
-   ],
-   "text": "حوّلتلك ٢٥٠ جنيه على فودافون كاش"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_29",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "حوّلتلك ٢٥٠ جنيه على فودافون كاش"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_29",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "حوّلتلك ٢٥٠ جنيه على فودافون كاش"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_39",
-   "systems": [
-    "masry"
-   ],
-   "text": "الأوردر هيوصل خلال 10-15 دقيقة"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_39",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "الأوردر هيوصل خلال 10-15 دقيقة"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_39",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "الأوردر هيوصل خلال 10-15 دقيقة"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_04",
-   "systems": [
-    "masry"
-   ],
-   "text": "الدقة طلعت ٩٤.٢٪ على بيانات الاختبار"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_04",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "الدقة طلعت ٩٤.٢٪ على بيانات الاختبار"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_04",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "الدقة طلعت ٩٤.٢٪ على بيانات الاختبار"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_27",
-   "systems": [
-    "masry"
-   ],
-   "text": "فاتورة الكهربا جت 450 ج.م الشهر ده"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_27",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "فاتورة الكهربا جت 450 ج.م الشهر ده"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_27",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "فاتورة الكهربا جت 450 ج.م الشهر ده"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_30",
-   "systems": [
-    "masry"
-   ],
-   "text": "كيلو الطماطم بقى بـ 37.5 جنيه"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_30",
-   "systems": [
-    "voxcpm2_base"
-   ],
-   "text": "كيلو الطماطم بقى بـ 37.5 جنيه"
-  },
-  {
-   "kind": "numbers",
-   "block": "blind_normalization",
-   "item": "norm_30",
-   "systems": [
-    "habibi_tts"
-   ],
-   "text": "كيلو الطماطم بقى بـ 37.5 جنيه"
+   "text": "إحنا محتاجين KPIs واضحة للـ quarter الجاي",
+   "gen": "results/gen"
   }
  ]
 }

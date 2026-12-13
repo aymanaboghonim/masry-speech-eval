@@ -72,7 +72,7 @@ async function api(path, body) {
 function startScreen(msg) {
   app.innerHTML = `<div class="card">
     <h2>قبل ما نبدأ</h2>
-    <p>الاختبار حوالي ٣٠ دقيقة، وفيه ٣ أجزاء. إجاباتك بتتحفظ أول بأول، فلو قفلت الصفحة تقدر ترجع تكمّل بنفس الاسم.</p>
+    <p>الاختبار حوالي ١٠ دقايق: ٢٢ مقارنة بين صوتين. إجاباتك بتتحفظ أول بأول، فلو قفلت الصفحة تقدر ترجع تكمّل بنفس الاسم.</p>
     <p class="q">اكتب اسمك (أو أي اسم، بس استخدم نفس الاسم لو رجعت تكمّل):</p>
     <input type="text" id="rater" autocomplete="off">
     <div class="row"><span class="err">${msg || ""}</span><button id="go">ابدأ</button></div></div>`;

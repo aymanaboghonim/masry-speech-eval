@@ -211,3 +211,33 @@ full table is in `results/sensitivity_text_quality.csv`.
 So the disfluent transcripts lower absolute scores slightly but do not drive the conclusions.
 They do make those items unsuitable for human naturalness judgements, which is why the pilot
 listening run was discarded.
+
+## Test set v2: clean everyday Egyptian (50 sentences)
+
+These are newly written everyday Egyptian sentences, proofread by a context-free LLM (see
+docs/methodology.md). They use the same generation settings, seed scheme, reference rotation
+and pinned scorers as v1. Outputs are in `results/v2/` (summary.csv, paired.csv, per_item.csv).
+Values are means with 95% bootstrap CIs, n = 50.
+
+| Metric | Habibi-TTS | Masry | Base VoxCPM2 |
+|---|---|---|---|
+| CER w2v (lower is better) | 0.038 [0.024, 0.054] | 0.101 [0.077, 0.128] | 0.147 [0.116, 0.181] |
+| CER Whisper | 0.035 [0.023, 0.050] | 0.159 [0.118, 0.203] | 0.205 [0.159, 0.256] |
+| SIM | 0.729 [0.708, 0.747] | 0.664 [0.634, 0.692] | 0.684 [0.659, 0.707] |
+| UTMOS22 | 2.56 [2.45, 2.67] | 2.37 [2.24, 2.49] | 2.24 [2.10, 2.38] |
+| DNSMOS OVRL | 3.12 [3.06, 3.18] | 2.71 [2.62, 2.80] | 2.55 [2.43, 2.68] |
+| Unintelligible rate | 0 | 0 | 0 |
+| RTF | 0.77 | 1.03 | 1.08 |
+
+Paired tests use Wilcoxon, with Holm correction within this group.
+- **Masry vs Habibi-TTS:** Habibi-TTS is better on every quality metric. CER w2v is +0.063
+  (p_holm < 0.001), SIM −0.065 (p_holm < 0.001), DNSMOS −0.41 (p_holm < 0.001) and UTMOS22
+  −0.19 (p_holm = 0.046).
+- **Masry vs base:** Masry is better on CER (−0.046 for both ASRs), UTMOS22 (+0.13) and DNSMOS
+  (+0.16), and worse on SIM (−0.020). Every comparison is nominally significant (p < 0.05),
+  but **none survives Holm correction** at n = 50 (p_holm 0.06–0.19).
+
+The direction matches v1. The Masry–base gap is smaller on these clean everyday sentences than
+on the v1 well-formed subset. The v2 VoxCPM generation ran in resumable chunks, because the
+memory watchdog kept stopping it under Windows memory pressure; outputs are per item and
+atomic, so this does not affect the results.
