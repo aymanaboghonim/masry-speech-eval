@@ -3,6 +3,7 @@
 #   - KV cache 6 GiB -> 512 MiB, one sequence at a time, shorter max_model_len
 #   - no unified decode CUDA graph (its pools cost VRAM)
 #   - cfg_value 1.5 / 10 timesteps, the settings of our main evaluation (configs/eval.yaml)
+# Works on 8 GB only with fp8 weights + VOXCPM2_CPU_STAGE=1 (docs/limitations.md).
 # Used by scripts/vllm_omni_smoke.sh; the upstream default needs a >=16-24 GB card.
 async_chunk: false
 dtype: bfloat16

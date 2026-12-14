@@ -47,18 +47,18 @@ attempt() {
   ( while true; do nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | head -1 >> "$peakf"; sleep 1; done ) &
   spid=$!
   systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 \
-    "$VENV/bin/vllm" serve "$MODEL" --omni --deploy-config "$cfg" --host 127.0.0.1 --port 8000 \
+    "$VENV/bin/vllm" serve "$MODEL" --omni --deploy-config "$cfg" --host 0.0.0.0 --port 8000 \
     > "$log" 2>&1 &
   srv=$!
   echo "attempt $a: server pid $srv, baseline ${base} MiB"
   while kill -0 "$srv" 2>/dev/null; do
-    { curl -sf -m 10 http://127.0.0.1:8000/health >/dev/null || grep -q "Application startup complete" "$log"; } && break
+    { curl -sf -m 10 http://$(hostname -I | awk '{print $1}'):8000/health >/dev/null || grep -q "Application startup complete" "$log"; } && break
     sleep 5; waited=$((waited + 5))
     [ $(( $(date +%s) - START )) -ge "$BUDGET_S" ] && { echo "time budget exhausted"; break; }
   done
   if grep -q "Application startup complete" "$log"; then
     echo "attempt $a: server up after ${waited}s"
-    "$VENV/bin/python" scripts/vllm_omni_client.py --n 5 >> "$log" 2>&1 \
+    "$VENV/bin/python" scripts/vllm_omni_client.py --base "http://$(hostname -I | awk '{print $1}'):8000" --n 5 >> "$log" 2>&1 \
       && grep -q '"ok": 5' artifacts/smoke/masry_vllm_omni/_run.json 2>/dev/null && rc=0
   fi
   pkill -INT -f "vllm serve $MODEL" 2>/dev/null; sleep 10; pkill -KILL -f "vllm serve $MODEL" 2>/dev/null

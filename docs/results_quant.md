@@ -68,6 +68,12 @@ Paired tests vs merged bf16 on the same 175 items (Wilcoxon signed-rank, Holm ov
    (≈ 4–5 GB cards) and real-time speed is not; avoid int4 unless quality-aware methods
    (GPTQ/AWQ-style calibration, or keeping the DiT in higher precision) are evaluated first.
 
+## vLLM-Omni (fp8) smoke
+
+On the same 8 GB GPU, vLLM-Omni serves the merged model with fp8 weights at RTF 0.24 (~4×
+faster than PyTorch bf16), 5/5 items OK, CER/SIM in the same range on 5 items. It needs two
+local workarounds; see `docs/limitations.md`.
+
 ## Caveats
 
 - One GPU, one run per system; RTF/TTFA depend on this laptop GPU, eager mode, batch size 1.

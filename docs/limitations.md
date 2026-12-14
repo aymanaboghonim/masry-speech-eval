@@ -104,33 +104,39 @@ Facts checked on 2026-12-13.
   separate agent) are clean by the same check: 1 of 122 flagged.
 
 
-## vLLM-Omni on an 8 GB GPU (2026-12-14): loads, but no audio produced
+## vLLM-Omni on an 8 GB GPU (2026-12-14): works with fp8 + two local workarounds
 
-We tried serving the merged checkpoint with vLLM-Omni 0.34.0 (vllm 0.34.0, torch 2.14,
-`scripts/vllm_omni_smoke.sh`, `configs/vllm_omni_voxcpm2_8gb.yaml`). Upstream documents
-VoxCPM2 only on 24 GB cards with a 6 GiB KV cache. Result: **no audio was generated**; the
-attempt was stopped at its time box. Attempt records: `artifacts/smoke/vllm_omni_attempts.json`
-(local), logs `results/logs/vllm_omni_*.log` (local).
+vLLM-Omni 0.34.0 (vllm 0.34.0, torch 2.14) serves the merged checkpoint on the 8 GB laptop
+GPU, but only with fp8 weights and two workarounds. Upstream documents VoxCPM2 only on 24 GB
+cards with a 6 GiB KV cache. Files: `scripts/vllm_omni_smoke.sh`, `scripts/vllm_omni_client.py`,
+`configs/vllm_omni_voxcpm2_8gb.yaml`.
 
-What we found, in order:
-1. **Stock load does not fit 8 GB.** The VoxCPM2 talker builds vLLM's paged LM *and* a full
-   native `VoxCPM` model on the GPU, then deletes the duplicate LM. Peak > 8 GB → CUDA OOM
-   during load, whatever the KV-cache size.
-2. **Local patch** (in the venv, not in this repo; original kept as `voxcpm2_talker.py.orig`):
-   with `VOXCPM2_CPU_STAGE=1`, build the native model on the CPU (inside
-   `with torch.device("cpu")`, because vLLM constructs models under a CUDA default-device
-   context), drop its duplicate `base_lm`, then move the rest to the GPU.
-   - bf16 (attempts A/B): still OOM while moving the model to the GPU (~5 GiB allocated).
-   - **fp8 weights (attempt C): loads** ("Model loading took 4.5 GiB"); peak device use
-     6.5–7.0 GB including the 256 MiB KV cache.
-3. The 8 GB config disables the unified decode CUDA graph (memory); the default
-   `enable_incremental_vae: true` requires it, so it must also be set to false.
-4. **The server never answered HTTP.** It logs "Application startup complete" on
-   127.0.0.1:8000, but `/health` and `/v1/models` time out at TCP connect, for minutes, while
-   host RAM (5.4 GB of the 8 GB cap) and loopback (a plain `http.server` on 8000 works) are fine.
-   We did not find the cause within the time box (suspects: the API-server process blocked
-   after startup under WSL2, or the multi-process socket hand-off).
+1. **Double load (upstream issue).** The VoxCPM2 talker builds vLLM's paged LM *and* a full
+   native `VoxCPM` model on the GPU before deleting the duplicate LM → CUDA OOM at load on 8 GB.
+   Local patch (venv only, original kept as `voxcpm2_talker.py.orig`): with
+   `VOXCPM2_CPU_STAGE=1`, build the native model on the CPU (inside `with torch.device("cpu")`,
+   because vLLM constructs models under a CUDA default-device context), drop its `base_lm`,
+   then move the rest to the GPU. bf16 still OOMs when moving to the GPU (~5 GiB allocated);
+   **fp8 weights load** (4.5 GiB) with a 256 MiB KV cache, `max_model_len` 1024, one sequence.
+2. **Config:** the 8 GB config disables the unified decode CUDA graph; `enable_incremental_vae`
+   must then be false too, or the engine refuses to start.
+3. **Loopback (WSL2 `networkingMode=mirrored`).** The server listens on 127.0.0.1 but TCP SYNs
+   to it are lost (connection stays SYN-SENT, no kernel drop counters, no firewall rule), while
+   a plain Python server on the same port works. Binding `--host 0.0.0.0` and calling the
+   machine's LAN IP works. Root cause not pinned down (WSL mirrored-mode handling of vLLM's
+   SO_REUSEPORT socket is the main suspect); the workaround is enough for local use.
 
-Conclusion for this hardware: the plain PyTorch path (merged bf16 or int8) is what works on
-8 GB. vLLM-Omni needs either a ≥16–24 GB card as documented, or more debugging of the
-startup hang plus an upstream fix for the double load. fp8 output quality was not measured.
+Smoke result (5 everyday sentences, same jobs/seeds/reference prompts as the PyTorch smoke):
+
+| System | ok | CER w2v | CER Whisper | SIM | RTF | TTFA (stream) | Peak GPU (device) |
+|---|---|---|---|---|---|---|---|
+| PyTorch merged bf16 | 5/5 | 0.133 | 0.216 | 0.656 | 0.95 | 0.20 s | ~6.3 GB |
+| PyTorch merged int8 | 5/5 | 0.089 | 0.113 | 0.665 | 1.28 | 0.29 s | ~4.4 GB |
+| **vLLM-Omni fp8** | 5/5 | 0.071 | 0.240 | 0.638 | **0.24** | 0.22 s | 7.0 GB |
+
+- vLLM-Omni is **~4× faster** than the PyTorch path (RTF 0.24 after the first, warm-up request,
+  which took RTF 3.7).
+- Quality on 5 items is in the same range as the PyTorch runs; 5 items cannot show a
+  difference. A full 175-item run and listening test were not done.
+- It uses almost the whole 8 GB card; anything else on the GPU (browser video, an external
+  display) can make it fail to start.
