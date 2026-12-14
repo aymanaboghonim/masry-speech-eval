@@ -1,0 +1,332 @@
+{
+ "test_id": "87dab80bbdb8",
+ "build_seed": 20261216,
+ "target": "masry_vllm_omni_fp8",
+ "other": "masry_merged_bf16",
+ "clips": {
+  "c01": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "egy_daily_14"
+  },
+  "c02": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "cs_28"
+  },
+  "c03": {
+   "system": "masry_merged_bf16",
+   "item": "egy_daily_39"
+  },
+  "c04": {
+   "system": "masry_merged_bf16",
+   "item": "egy_daily_31"
+  },
+  "c05": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "egy_daily_41"
+  },
+  "c06": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "egy_daily_34"
+  },
+  "c07": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "egy_daily_31"
+  },
+  "c08": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "egy_daily_05"
+  },
+  "c09": {
+   "system": "masry_merged_bf16",
+   "item": "cs_20"
+  },
+  "c10": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "egy_daily_29"
+  },
+  "c11": {
+   "system": "masry_merged_bf16",
+   "item": "cs_09"
+  },
+  "c12": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "egy_daily_39"
+  },
+  "c13": {
+   "system": "masry_merged_bf16",
+   "item": "cs_34"
+  },
+  "c14": {
+   "system": "masry_merged_bf16",
+   "item": "egy_daily_29"
+  },
+  "c15": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "cs_38"
+  },
+  "c16": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "cs_37"
+  },
+  "c17": {
+   "system": "masry_merged_bf16",
+   "item": "egy_daily_40"
+  },
+  "c18": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "cs_20"
+  },
+  "c19": {
+   "system": "masry_merged_bf16",
+   "item": "cs_28"
+  },
+  "c20": {
+   "system": "masry_merged_bf16",
+   "item": "cs_21"
+  },
+  "c21": {
+   "system": "masry_merged_bf16",
+   "item": "egy_daily_36"
+  },
+  "c22": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "cs_21"
+  },
+  "c23": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "egy_daily_30"
+  },
+  "c24": {
+   "system": "masry_merged_bf16",
+   "item": "cs_37"
+  },
+  "c25": {
+   "system": "masry_merged_bf16",
+   "item": "egy_daily_11"
+  },
+  "c26": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "cs_34"
+  },
+  "c27": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "egy_daily_32"
+  },
+  "c28": {
+   "system": "masry_merged_bf16",
+   "item": "egy_daily_30"
+  },
+  "c29": {
+   "system": "masry_merged_bf16",
+   "item": "egy_daily_34"
+  },
+  "c30": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "egy_daily_17"
+  },
+  "c31": {
+   "system": "masry_merged_bf16",
+   "item": "cs_33"
+  },
+  "c32": {
+   "system": "masry_merged_bf16",
+   "item": "egy_daily_41"
+  },
+  "c33": {
+   "system": "masry_merged_bf16",
+   "item": "cs_38"
+  },
+  "c34": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "egy_daily_40"
+  },
+  "c35": {
+   "system": "masry_merged_bf16",
+   "item": "egy_daily_32"
+  },
+  "c36": {
+   "system": "masry_merged_bf16",
+   "item": "egy_daily_17"
+  },
+  "c37": {
+   "system": "masry_merged_bf16",
+   "item": "egy_daily_05"
+  },
+  "c38": {
+   "system": "masry_merged_bf16",
+   "item": "egy_daily_04"
+  },
+  "c39": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "cs_09"
+  },
+  "c40": {
+   "system": "masry_merged_bf16",
+   "item": "cs_27"
+  },
+  "c41": {
+   "system": "masry_merged_bf16",
+   "item": "cs_03"
+  },
+  "c42": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "egy_daily_11"
+  },
+  "c43": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "egy_daily_36"
+  },
+  "c44": {
+   "system": "masry_merged_bf16",
+   "item": "egy_daily_14"
+  },
+  "c45": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "egy_daily_04"
+  },
+  "c46": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "cs_03"
+  },
+  "c47": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "cs_27"
+  },
+  "c48": {
+   "system": "masry_vllm_omni_fp8",
+   "item": "cs_33"
+  }
+ },
+ "trials": {
+  "t01": {
+   "item": "egy_daily_05",
+   "block": "egy_daily",
+   "comparison": "masry_merged_bf16"
+  },
+  "t02": {
+   "item": "cs_28",
+   "block": "codeswitch",
+   "comparison": "masry_merged_bf16"
+  },
+  "t03": {
+   "item": "cs_03",
+   "block": "codeswitch",
+   "comparison": "masry_merged_bf16"
+  },
+  "t04": {
+   "item": "cs_34",
+   "block": "codeswitch",
+   "comparison": "masry_merged_bf16"
+  },
+  "t05": {
+   "item": "egy_daily_39",
+   "block": "egy_daily",
+   "comparison": "masry_merged_bf16"
+  },
+  "t06": {
+   "item": "egy_daily_17",
+   "block": "egy_daily",
+   "comparison": "masry_merged_bf16"
+  },
+  "t07": {
+   "item": "egy_daily_04",
+   "block": "egy_daily",
+   "comparison": "masry_merged_bf16"
+  },
+  "t08": {
+   "item": "cs_03",
+   "block": "codeswitch",
+   "comparison": "attention"
+  },
+  "t09": {
+   "item": "egy_daily_14",
+   "block": "egy_daily",
+   "comparison": "masry_merged_bf16"
+  },
+  "t10": {
+   "item": "cs_09",
+   "block": "codeswitch",
+   "comparison": "masry_merged_bf16"
+  },
+  "t11": {
+   "item": "cs_27",
+   "block": "codeswitch",
+   "comparison": "masry_merged_bf16"
+  },
+  "t12": {
+   "item": "cs_20",
+   "block": "codeswitch",
+   "comparison": "masry_merged_bf16"
+  },
+  "t13": {
+   "item": "egy_daily_40",
+   "block": "egy_daily",
+   "comparison": "masry_merged_bf16"
+  },
+  "t14": {
+   "item": "egy_daily_29",
+   "block": "egy_daily",
+   "comparison": "masry_merged_bf16"
+  },
+  "t15": {
+   "item": "cs_37",
+   "block": "codeswitch",
+   "comparison": "masry_merged_bf16"
+  },
+  "t16": {
+   "item": "egy_daily_30",
+   "block": "egy_daily",
+   "comparison": "masry_merged_bf16"
+  },
+  "t17": {
+   "item": "egy_daily_32",
+   "block": "egy_daily",
+   "comparison": "masry_merged_bf16"
+  },
+  "t18": {
+   "item": "cs_33",
+   "block": "codeswitch",
+   "comparison": "masry_merged_bf16"
+  },
+  "t19": {
+   "item": "egy_daily_34",
+   "block": "egy_daily",
+   "comparison": "masry_merged_bf16"
+  },
+  "t20": {
+   "item": "egy_daily_11",
+   "block": "egy_daily",
+   "comparison": "masry_merged_bf16"
+  },
+  "t21": {
+   "item": "egy_daily_40",
+   "block": "egy_daily",
+   "comparison": "attention"
+  },
+  "t22": {
+   "item": "egy_daily_41",
+   "block": "egy_daily",
+   "comparison": "masry_merged_bf16"
+  },
+  "t23": {
+   "item": "cs_38",
+   "block": "codeswitch",
+   "comparison": "masry_merged_bf16"
+  },
+  "t24": {
+   "item": "egy_daily_36",
+   "block": "egy_daily",
+   "comparison": "masry_merged_bf16"
+  },
+  "t25": {
+   "item": "cs_21",
+   "block": "codeswitch",
+   "comparison": "masry_merged_bf16"
+  },
+  "t26": {
+   "item": "egy_daily_31",
+   "block": "egy_daily",
+   "comparison": "masry_merged_bf16"
+  }
+ }
+}

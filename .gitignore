@@ -67,3 +67,8 @@ artifacts/
 
 # Per-item generation records + audio of the quantization runs (re-create with scripts/run_phase2.sh)
 results/gen_quant/
+
+# vLLM-Omni listening test answers (personal data)
+listening_portable_vllm/answers/
+listening_portable_vllm/answers_late/
+results/listening_vllm/
