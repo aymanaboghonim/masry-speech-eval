@@ -37,6 +37,6 @@ LM + DiT + AudioVAE architecture).
 6. Who reviews the cards' Egyptian-Arabic example text and the known-issues wording.
 7. When the evaluation repo goes public (after the community review; history squash for the
    owner's name, see `docs/PUBLIC_RELEASE_CHECKLIST.md`).
-8. Listening test of vLLM-Omni vs PyTorch bf16 output: done with 3 native raters (one household,
-   no headphones): CMOS −0.11 [−0.50, +0.28], no audible difference; indicative. More raters
-   from the group can be added when their codes arrive.
+8. Listening test of vLLM-Omni vs PyTorch bf16 output: done with 5 raters (3 native adults: CMOS
+   +0.07 [−0.31, +0.44]; all 5: −0.09 [−0.44, +0.26]); no audible difference; indicative. More
+   raters can be added when their codes arrive.
