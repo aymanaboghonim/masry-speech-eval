@@ -92,11 +92,13 @@ Reading this carefully:
   PyTorch path's `retry_badcase`), its own decode/VAE path and 48 kHz output. Any of these can
   move the automatic metrics. We did not isolate which one does.
 - Listening (2026-12-14): a small blind A/B test (24 trials per rater, vLLM-Omni vs PyTorch bf16,
-  CMOS −3..+3, positive = vLLM-Omni preferred; all 5 raters passed both attention checks):
-  - native adults (3 raters, R1/R3/R5): **+0.07 [−0.31, +0.44]**, W/T/L 27/23/22;
-  - all 5 raters (adds a child rater and a non-native rater): −0.09 [−0.44, +0.26], W/T/L 41/38/41;
-  - per rater: 0.00, −0.38 (child), +0.04, −0.29 (non-native), +0.17. Two lean each way.
-  No audible difference. Indicative only: few raters, mostly one household, most without headphones.
+  CMOS −3..+3, positive = vLLM-Omni preferred). 7 raters took it; 6 passed both attention checks
+  (one was excluded for rating two identical clips 2 points apart):
+  - native adults (4 raters): **+0.04 [−0.27, +0.35]**, W/T/L 33/35/28;
+  - all 6 passing raters (adds a child rater and a non-native rater): −0.08 [−0.39, +0.22],
+    W/T/L 47/50/47;
+  - per rater: 0.00, −0.38 (child), +0.04, −0.29 (non-native), +0.17, −0.04. None differs from 0.
+  No audible difference. Indicative only: few raters, most without headphones.
 - It needs the whole 8 GB card plus two local workarounds; a 16–24 GB card is the supported
   setup.
 
