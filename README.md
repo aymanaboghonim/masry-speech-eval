@@ -60,6 +60,14 @@ results/            run outputs; audio is gitignored, metrics JSON is kept
 - Fixed seeds; warm-up run before timing; CUDA-synchronized timers.
 - A LoRA that loads with skipped/mismatched keys is a hard error (upstream only prints a warning).
 
+## Contributing and feedback
+
+Fixes, experiments and listening-test results are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+Use the issue templates for [bug reports](.github/ISSUE_TEMPLATE/bug_report.md),
+[experiment proposals](.github/ISSUE_TEMPLATE/experiment_proposal.md) and
+[listening-test results](.github/ISSUE_TEMPLATE/listening_result.md). Never commit rater names,
+raw listening answers, audio or model weights.
+
 ## License
 
 Code: Apache-2.0 (see [LICENSE](LICENSE)). Model weights are under their own licenses
