@@ -106,3 +106,21 @@ def load_model(spec: ModelSpec, with_lora: bool = True):
             )
     report.load_seconds = time.perf_counter() - t0
     return model, report
+
+
+def load_local(path: str | Path, device: str = "cuda", optimize: bool = False):
+    """Load a VoxCPM2 checkpoint directory (e.g. the merged Masry model from
+    ``scripts/merge_lora.py``) with the low-memory loader and no LoRA."""
+    from voxcpm import VoxCPM
+
+    t0 = time.perf_counter()
+    with patched_from_local():
+        model = VoxCPM(
+            voxcpm_model_path=str(path),
+            zipenhancer_model_path=None,
+            enable_denoiser=False,
+            optimize=optimize,
+            device=device,
+            lora_config=None,
+        )
+    return model, time.perf_counter() - t0

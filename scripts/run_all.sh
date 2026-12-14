@@ -114,6 +114,27 @@ stage_ownvoice_habibi() { wait_gpu_free && HF_HUB_OFFLINE=1 capped own_habibi "$
 stage_ownvoice_plan()   { capped own_plan uv run python scripts/own_voice.py plan; }
 stage_ownvoice()        { stage_ownvoice_vox && stage_ownvoice_habibi && stage_ownvoice_plan; }
 
+# Deployment experiments: merged checkpoint + weight-only quantization (docs/results_quant.md).
+# The merge streams tensors on the CPU (no GPU, <1 GB RSS) and pauses on low Windows commit.
+stage_merge()      { HF_HUB_OFFLINE=1 capped merge uv run python scripts/merge_lora.py; }
+# Re-fetch only the SIM checkpoint file (sha256-checked in scripts/score.py) if it is missing
+stage_simckpt()    { [ -f "$SIM_CKPT" ] || capped simckpt uv run python -c "from huggingface_hub import hf_hub_download as d; print(d('Dongchao/UniAudio', 'wavlm_large_finetune.pth', revision='835f07dcf1bdf586b0f427be59e4d48d0320f00e'))"; }
+stage_quant_deps() { capped quant_deps uv add "torchao==0.18.0" "bitsandbytes==0.51.0"; }
+stage_quant_set()  { capped quant_set uv run python scripts/build_quant_set.py; }
+# Q=bf16|int8|int4  BACKEND=torchao|bnb  N=items (0=all)  SAVE=path for the state-dict size
+stage_qsmoke()     { wait_gpu_free && HF_HUB_OFFLINE=1 capped "qsmoke_${Q}_${BACKEND:-torchao}" uv run python scripts/quant_smoke.py \
+                       --quant "$Q" --backend "${BACKEND:-torchao}" --n "${N:-3}" ${SAVE:+--save "$SAVE"}; }
+stage_qfull()      { wait_gpu_free && HF_HUB_OFFLINE=1 capped "qfull_${Q}_${BACKEND:-torchao}" uv run python scripts/quant_smoke.py \
+                       --quant "$Q" --backend "${BACKEND:-torchao}" --n 0 --jobs data/testset/quant/jobs.jsonl \
+                       --out-root results/gen_quant ${SAVE:+--save "$SAVE"}; }
+# QS_GEN / QS_SCORES: generated-audio root and scores dir; QS_LIST: scorers to run
+stage_qscore()     { local s; for s in ${QS_LIST:-asr_w2v_egy asr_whisper sim utmos22 dnsmos}; do
+                       wait_gpu_free && GEN_DIR="$QS_GEN" GT_DIR=/nonexistent SCORES_DIR="$QS_SCORES" \
+                       capped "qscore_$(basename "$QS_GEN")_$s" "$EVAL_PY" scripts/score.py "$s" || return 1; done; }
+stage_qagg()       { mkdir -p "$QA_OUT" && AGG_GEN="$QS_GEN" AGG_SCORES="$QS_SCORES" AGG_OUT="$QA_OUT" \
+                       AGG_MANIFEST="$QA_MANIFEST" capped "qagg_$(basename "$QA_OUT")" uv run python scripts/aggregate.py; }
+stage_qreport()    { capped qreport uv run python scripts/quant_report.py; }
+
 STAGES=("${@:-testset generate}")
 for s in ${STAGES[@]}; do
   "stage_$s" || { say "FAILED at stage $s"; exit 1; }

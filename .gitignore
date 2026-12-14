@@ -62,3 +62,5 @@ results/listening_portable/
 listening_portable/answers/
 listening_test/plan_own_voice.json
 listening_portable/answers_late/
+# Merged / quantized checkpoints and smoke-test audio (large; re-create with scripts/merge_lora.py)
+artifacts/
