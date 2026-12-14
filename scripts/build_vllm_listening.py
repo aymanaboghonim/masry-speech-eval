@@ -3,7 +3,8 @@
     uv run python scripts/build_vllm_listening.py --out <path.html>
 
 Same merged weights on both sides, so the question is whether the vLLM-Omni serving path
-(its own sampler and decoder; the id says fp8 but no layer was quantized) sounds different from the PyTorch path.
+(its own sampler and decoder) sounds different from the PyTorch path. The id says fp8,
+but no layer was quantized (bf16 weights).
 
 - 24 compared items: 14 everyday Egyptian sentences (of 50) + 10 code-switch (of 40), drawn
   with a fixed seed from items where both systems produced audio of <= MAX_S seconds.
