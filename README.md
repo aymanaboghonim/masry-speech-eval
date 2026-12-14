@@ -4,17 +4,22 @@ Reproducible evaluation harness for **[MLOpsMENA/Masry-Speech](https://huggingfa
 an Egyptian-Arabic, code-switching text-to-speech LoRA adapter on top of
 [openbmb/VoxCPM2](https://huggingface.co/openbmb/VoxCPM2).
 
-> **Status:** internal. Phase B (objective benchmark) is complete: see
-> **[docs/results.md](docs/results.md)**, with the caveats in [docs/limitations.md](docs/limitations.md)
-> and the independent review in [docs/review.md](docs/review.md). Not yet published.
+> **Status (2026-12-14):** evaluation complete, not yet public.
+> - **Phase 1 (done):** automatic benchmark (ASR CER, speaker similarity, MOS predictors) and a
+>   blind listening test with 6 native raters vs base VoxCPM2 and Habibi-TTS:
+>   [docs/results.md](docs/results.md).
+> - **Phase 2 (done):** merged LoRA, int8/int4 weight-only quantization, and vLLM-Omni serving on
+>   an 8 GB GPU, plus a small blind listening check of vLLM-Omni vs PyTorch:
+>   [docs/results_quant.md](docs/results_quant.md).
+> - Caveats: [docs/limitations.md](docs/limitations.md). Before going public:
+>   [docs/PUBLIC_RELEASE_CHECKLIST.md](docs/PUBLIC_RELEASE_CHECKLIST.md).
 
 ## What this repo does
 
 | Phase | Goal | Status |
 |---|---|---|
-| A | Reproducible environment, audit of the model-card setup, smoke test (loads? fits in 8 GB? sane audio? VRAM / latency / RTF) | done ([setup audit](docs/setup_audit.md)) |
-| B | Objective benchmark: intelligibility (CER/WER via ASR), speaker similarity, MOS predictors, code-switch accuracy, comparison vs base VoxCPM2 and Habibi-TTS | done ([results](docs/results.md), [methodology](docs/methodology.md)) |
-| C | Blind listening test + final report | planned |
+| 1 | Reproducible setup, objective benchmark vs base VoxCPM2 and Habibi-TTS, blind listening test | done ([results](docs/results.md), [methodology](docs/methodology.md), [setup audit](docs/setup_audit.md)) |
+| 2 | Deployment: merged checkpoint, int8/int4, vLLM-Omni on 8 GB, listening check | done ([results](docs/results_quant.md)); release drafts in [release/](release/) |
 
 ## Quick start
 
