@@ -77,8 +77,10 @@ Paired tests vs merged bf16 on the same 175 items (Wilcoxon signed-rank, Holm ov
 ... took 0.00 seconds`: vLLM-Omni 0.34.0's VoxCPM2 model builds its LM from plain `torch.nn.Linear`
 layers, which vLLM's quantization does not touch, so the flag had no effect. The numbers are
 vLLM-Omni with bf16 weights, the CPU-stage patch and the small KV-cache/`max_model_len` config.
-The system id `masry_vllm_omni_fp8` in the result files is kept for traceability. A confirmation
-run without the flag is pending.
+The system id `masry_vllm_omni_fp8` in the result files is kept for traceability. Confirmation (same day, no `quantization` key at all):
+the server loaded the model with the same `Model loading took 4.5 GiB` (peak 6.6 GB on the
+device); our host-memory watchdog then stopped it before generation, because the load needs
+~13 GB of Windows commit on this 16 GB laptop.
 
 Same 175 texts and reference prompts, served by vLLM-Omni 0.34.0 with bf16 weights on the
 same 8 GB GPU (setup and workarounds: `docs/limitations.md`). 175/175 OK.

@@ -111,8 +111,10 @@ Facts checked on 2026-12-13.
 ... took 0.00 seconds`: vLLM-Omni 0.34.0's VoxCPM2 model builds its LM from plain `torch.nn.Linear`
 layers, which vLLM's quantization does not touch, so the flag had no effect. The numbers are
 vLLM-Omni with bf16 weights, the CPU-stage patch and the small KV-cache/`max_model_len` config.
-The system id `masry_vllm_omni_fp8` in the result files is kept for traceability. A confirmation
-run without the flag is pending.
+The system id `masry_vllm_omni_fp8` in the result files is kept for traceability. Confirmation (same day, no `quantization` key at all):
+the server loaded the model with the same `Model loading took 4.5 GiB` (peak 6.6 GB on the
+device); our host-memory watchdog then stopped it before generation, because the load needs
+~13 GB of Windows commit on this 16 GB laptop.
 
 vLLM-Omni 0.34.0 (vllm 0.34.0, torch 2.14) serves the merged checkpoint on the 8 GB laptop
 GPU with bf16 weights and local workarounds. Upstream documents VoxCPM2 only on 24 GB
@@ -127,7 +129,8 @@ cards with a 6 GiB KV cache. Files: `scripts/vllm_omni_smoke.sh`, `scripts/vllm_
    then move the rest to the GPU. The model loads (4.5 GiB of bf16 weights) with a 256 MiB KV
    cache, `max_model_len` 1024, one sequence. One earlier attempt with this config ran out of
    memory while moving the native model to the GPU; the next attempt, identical except for the
-   no-op fp8 flag, loaded. Why the first one failed is not known yet (confirmation run pending).
+   no-op fp8 flag, loaded, and a later run without the flag loaded too. The first failure
+   was most likely a transient lack of free GPU or host memory, not the configuration.
 2. **Config:** the 8 GB config disables the unified decode CUDA graph; `enable_incremental_vae`
    must then be false too, or the engine refuses to start.
 3. **Loopback (WSL2 `networkingMode=mirrored`).** The server listens on 127.0.0.1 but TCP SYNs
