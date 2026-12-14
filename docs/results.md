@@ -350,7 +350,7 @@ This section replaces the single-rater result above as the listening-test result
   trials on the local server version, and those answers were mapped onto the same trial codes.
 - **Raters:** volunteer native Egyptian Arabic speakers, recruited by the project owner (R1).
 - **Attention rule** (fixed before any external rater): |score| ≤ 1 on both identical pairs.
-  One rater (R5) failed (+1, +2). He is excluded from the primary analysis and kept in the
+  One rater (R5) failed (+1, +2). This rater is excluded from the primary analysis and kept in the
   sensitivity analysis.
 - **Stopping rule:** stop at N = 6 raters who pass attention. Honest note: this rule was set
   **mid-study, after rater 4 and before raters 5–7**. It was not pre-registered before data
