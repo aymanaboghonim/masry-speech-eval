@@ -1,10 +1,11 @@
 {
- "n_rows": 700,
+ "n_rows": 875,
  "systems": [
   "masry_lora",
   "masry_merged_bf16",
   "masry_merged_int4",
-  "masry_merged_int8"
+  "masry_merged_int8",
+  "masry_vllm_omni_fp8"
  ],
  "hallucination_cer_threshold": 0.5,
  "norm_pass_cer": 0.1,

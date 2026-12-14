@@ -144,6 +144,24 @@
    "cer_w2v_mean": 0.08948155976126987,
    "cer_whisper_mean": 0.11258827589955785,
    "sim_mean": 0.6650588512420654
+  },
+  "masry_vllm_omni": {
+   "items_ok": 5,
+   "rtf_mean": 0.9352770431915655,
+   "rtf_median": 0.24357268848689273,
+   "load_seconds": null,
+   "quantize_seconds": null,
+   "weights_mib": null,
+   "peak_torch_allocated_mib": null,
+   "peak_torch_reserved_mib": null,
+   "device_used_mib_end": null,
+   "peak_host_rss_mib": null,
+   "ttfa_seconds": 0.2228988989991194,
+   "saved_state_dict_bytes": null,
+   "quantization": null,
+   "cer_w2v_mean": 0.07130459994297265,
+   "cer_whisper_mean": 0.24028413329325185,
+   "sim_mean": 0.6376125097274781
   }
  },
  "perf": {
@@ -214,6 +232,21 @@
     "config": "Int8WeightOnlyConfig(group_size=None, granularity=PerRow(dim=-1), set_inductor_config=True, version=2)",
     "quantized_linears": 435
    }
+  },
+  "masry_vllm_omni_fp8": {
+   "items_ok": 175,
+   "rtf_mean": 0.265357101483443,
+   "rtf_median": 0.24367266051141004,
+   "load_seconds": null,
+   "quantize_seconds": null,
+   "weights_mib": null,
+   "peak_torch_allocated_mib": null,
+   "peak_torch_reserved_mib": null,
+   "device_used_mib_end": null,
+   "peak_host_rss_mib": null,
+   "ttfa_seconds": 0.22025173099973472,
+   "saved_state_dict_bytes": null,
+   "quantization": null
   }
  },
  "means": [
@@ -696,6 +729,126 @@
     2.7294249543280755,
     2.8455984161071672
    ]
+  },
+  {
+   "system": "masry_vllm_omni_fp8",
+   "subset": "daily",
+   "n": 50,
+   "cer_w2v": 0.04865429460243183,
+   "cer_w2v_ci": [
+    0.03477424951410916,
+    0.06392814884490211
+   ],
+   "cer_whisper": 0.13067916722239137,
+   "cer_whisper_ci": [
+    0.08969878439535157,
+    0.17859290306924497
+   ],
+   "sim": 0.6754711961746216,
+   "sim_ci": [
+    0.6479941769838333,
+    0.7010526834577322
+   ],
+   "utmos22": 2.5564389204978943,
+   "utmos22_ci": [
+    2.4531435976624487,
+    2.6697531211376186
+   ],
+   "dnsmos_ovr": 2.925352896475918,
+   "dnsmos_ovr_ci": [
+    2.8314960100997375,
+    3.0172890905463734
+   ]
+  },
+  {
+   "system": "masry_vllm_omni_fp8",
+   "subset": "clean",
+   "n": 85,
+   "cer_w2v": 0.09545536290386959,
+   "cer_w2v_ci": [
+    0.07166889347454745,
+    0.12758095197685795
+   ],
+   "cer_whisper": 0.12445975802678706,
+   "cer_whisper_ci": [
+    0.09726066180372475,
+    0.15383491234629135
+   ],
+   "sim": 0.6576566766728373,
+   "sim_ci": [
+    0.6235286900444942,
+    0.6883653086325263
+   ],
+   "utmos22": 2.3601461059906903,
+   "utmos22_ci": [
+    2.259274609404452,
+    2.4633797398384876
+   ],
+   "dnsmos_ovr": 2.9842421290974293,
+   "dnsmos_ovr_ci": [
+    2.920955986426078,
+    3.0453625801377524
+   ]
+  },
+  {
+   "system": "masry_vllm_omni_fp8",
+   "subset": "codeswitch",
+   "n": 40,
+   "cer_w2v": 0.3785485805884311,
+   "cer_w2v_ci": [
+    0.3465687980017126,
+    0.41140835713853247
+   ],
+   "cer_whisper": 0.3260000432788611,
+   "cer_whisper_ci": [
+    0.27230850352196145,
+    0.3858417290019569
+   ],
+   "sim": 0.6868629708886147,
+   "sim_ci": [
+    0.6594291161745787,
+    0.7141970238089562
+   ],
+   "utmos22": 2.621934914588928,
+   "utmos22_ci": [
+    2.5100904512405395,
+    2.7244137478619814
+   ],
+   "dnsmos_ovr": 2.9380241797737807,
+   "dnsmos_ovr_ci": [
+    2.8383168100067335,
+    3.0377676866220615
+   ]
+  },
+  {
+   "system": "masry_vllm_omni_fp8",
+   "subset": "all",
+   "n": 175,
+   "cer_w2v": 0.14679065028850144,
+   "cer_w2v_ci": [
+    0.1229048286787991,
+    0.17269855302256212
+   ],
+   "cer_whisper": 0.1723030829974338,
+   "cer_whisper_ci": [
+    0.14566624292565725,
+    0.1983433391746188
+   ],
+   "sim": 0.6694222637798105,
+   "sim_ci": [
+    0.6516412568858692,
+    0.687697109452848
+   ],
+   "utmos22": 2.4760672092437743,
+   "utmos22_ci": [
+    2.4089212615830555,
+    2.5429737357412066
+   ],
+   "dnsmos_ovr": 2.9568525313601635,
+   "dnsmos_ovr_ci": [
+    2.9101463692359895,
+    3.0023544640331004
+   ]
   }
  ],
  "paired_vs_bf16": [
@@ -745,7 +898,7 @@
    "n": 175,
    "mean_diff": 0.059351735768085154,
    "p": 2.260389987525262e-08,
-   "p_holm": 2.7124679850303146e-07
+   "p_holm": 3.842662978792945e-07
   },
   {
    "system": "masry_merged_int4",
@@ -753,7 +906,7 @@
    "n": 175,
    "mean_diff": 0.05614444920917024,
    "p": 6.835877800091228e-07,
-   "p_holm": 7.51946558010035e-06
+   "p_holm": 1.0253816700136842e-05
   },
   {
    "system": "masry_merged_int4",
@@ -761,7 +914,7 @@
    "n": 175,
    "mean_diff": -0.06673770534140723,
    "p": 3.846427250186049e-19,
-   "p_holm": 5.3849981502604684e-18
+   "p_holm": 7.308211775353493e-18
   },
   {
    "system": "masry_merged_int4",
@@ -769,7 +922,7 @@
    "n": 175,
    "mean_diff": -0.36724606241498675,
    "p": 1.1180851920027372e-20,
-   "p_holm": 1.6771277880041057e-19
+   "p_holm": 2.2361703840054746e-19
   },
   {
    "system": "masry_merged_int4",
@@ -777,7 +930,7 @@
    "n": 175,
    "mean_diff": -0.27690134266814415,
    "p": 2.602185156918775e-14,
-   "p_holm": 3.3828407039944073e-13
+   "p_holm": 4.683933282453795e-13
   },
   {
    "system": "masry_merged_int8",
@@ -818,6 +971,46 @@
    "mean_diff": 0.003666041489066461,
    "p": 0.7759630754647838,
    "p_holm": 1.0
+  },
+  {
+   "system": "masry_vllm_omni_fp8",
+   "metric": "cer_w2v",
+   "n": 175,
+   "mean_diff": -0.021805236564788274,
+   "p": 0.003476256088759164,
+   "p_holm": 0.045191329153869135
+  },
+  {
+   "system": "masry_vllm_omni_fp8",
+   "metric": "cer_whisper",
+   "n": 175,
+   "mean_diff": -0.02717426627798464,
+   "p": 0.0915063888142083,
+   "p_holm": 1.0
+  },
+  {
+   "system": "masry_vllm_omni_fp8",
+   "metric": "sim",
+   "n": 175,
+   "mean_diff": 0.004875912645033427,
+   "p": 0.3689455761524719,
+   "p_holm": 1.0
+  },
+  {
+   "system": "masry_vllm_omni_fp8",
+   "metric": "utmos22",
+   "n": 175,
+   "mean_diff": 0.1605804797581264,
+   "p": 2.287874619803602e-06,
+   "p_holm": 3.203024467725043e-05
+  },
+  {
+   "system": "masry_vllm_omni_fp8",
+   "metric": "dnsmos_ovr",
+   "n": 175,
+   "mean_diff": 0.1713057045025765,
+   "p": 5.893898381985429e-08,
+   "p_holm": 9.430237411176686e-07
   }
  ]
 }

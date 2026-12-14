@@ -136,7 +136,8 @@ Smoke result (5 everyday sentences, same jobs/seeds/reference prompts as the PyT
 
 - vLLM-Omni is **~4× faster** than the PyTorch path (RTF 0.24 after the first, warm-up request,
   which took RTF 3.7).
-- Quality on 5 items is in the same range as the PyTorch runs; 5 items cannot show a
-  difference. A full 175-item run and listening test were not done.
+- Full 175-item run (`docs/results_quant.md`): 175/175 OK, RTF 0.27, quality equal to or
+  better than PyTorch bf16 on the automatic metrics. Not listening-tested; generation settings
+  differ from the PyTorch path (sampler, seeds, no `retry_badcase`).
 - It uses almost the whole 8 GB card; anything else on the GPU (browser video, an external
   display) can make it fail to start.

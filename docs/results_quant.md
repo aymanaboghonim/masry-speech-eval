@@ -63,16 +63,37 @@ Paired tests vs merged bf16 on the same 175 items (Wilcoxon signed-rank, Holm ov
    (about +35% relative), speaker similarity −0.07, UTMOS22 −0.37, DNSMOS −0.28. It halves VRAM
    (3.3 GB) and checkpoint size (1.8 GB) and is still slower than bf16 (RTF 1.30), and its
    streaming time-to-first-audio is the worst (0.78 s vs 0.26 s).
-4. **Recommendation:** deploy the **merged bf16** checkpoint where 7–8 GB of VRAM is
-   available (fastest, identical quality). Use **int8** where memory is the constraint
+4. **Recommendation:** for serving, **vLLM-Omni** (fp8 on 8 GB, bf16 on bigger cards) is the
+   fastest option found and scores at least as well (section below). Within plain PyTorch,
+   deploy the **merged bf16** checkpoint where 7–8 GB of VRAM is available (fastest PyTorch
+   path, identical quality). Use **int8** where memory is the constraint
    (≈ 4–5 GB cards) and real-time speed is not; avoid int4 unless quality-aware methods
    (GPTQ/AWQ-style calibration, or keeping the DiT in higher precision) are evaluated first.
 
-## vLLM-Omni (fp8) smoke
+## vLLM-Omni (fp8), full 175 items
 
-On the same 8 GB GPU, vLLM-Omni serves the merged model with fp8 weights at RTF 0.24 (~4×
-faster than PyTorch bf16), 5/5 items OK, CER/SIM in the same range on 5 items. It needs two
-local workarounds; see `docs/limitations.md`.
+Same 175 texts and reference prompts, served by vLLM-Omni 0.34.0 with fp8 weights on the
+same 8 GB GPU (setup and workarounds: `docs/limitations.md`). 175/175 OK.
+
+| System | CER w2v ↓ | CER Whisper ↓ | SIM ↑ | UTMOS22 ↑ | DNSMOS ↑ | RTF ↓ | TTFA | Peak GPU |
+|---|---|---|---|---|---|---|---|---|
+| PyTorch merged bf16 | 0.169 | 0.199 | 0.665 | 2.32 | 2.79 | 0.90 | 0.26 s | 6.1 GB allocated |
+| **vLLM-Omni fp8** | **0.147** | **0.172** | 0.669 | **2.48** | **2.96** | **0.27** | 0.22 s | 7.2 GB whole device |
+
+Paired vs merged bf16 (Wilcoxon, Holm over all 20 tests): CER w2v −0.022 (Holm p = 0.045),
+CER Whisper −0.027 (n.s.), SIM +0.005 (n.s.), **UTMOS22 +0.16 (p < 1e-4), DNSMOS +0.17
+(p < 1e-5)**. Everyday sentences gain most (CER w2v 0.049 vs 0.099).
+
+Reading this carefully:
+- vLLM-Omni is **3.3× faster** (RTF 0.27 vs 0.90) and **no worse on any metric**; on the two
+  MOS predictors and one CER it is significantly better.
+- The gain is **not** an fp8 effect. vLLM-Omni is a different implementation: its own sampler
+  (deterministic LM decoding, seed 42 for every request, instead of our per-item seeds and the
+  PyTorch path's `retry_badcase`), its own decode/VAE path and 48 kHz output. Any of these can
+  move the automatic metrics. We did not isolate which one does.
+- These are automatic proxies only; no listening test was run on vLLM-Omni outputs.
+- It needs the whole 8 GB card plus two local workarounds; a 16–24 GB card is the supported
+  setup.
 
 ## Caveats
 

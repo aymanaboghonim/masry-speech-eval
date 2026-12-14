@@ -31,11 +31,13 @@ def main() -> None:
     ap.add_argument("--n", type=int, default=5)
     ap.add_argument("--prefix", default="، ")
     ap.add_argument("--out", default="artifacts/smoke/masry_vllm_omni")
+    ap.add_argument("--system", default="masry_vllm_omni")
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     model = requests.get(f"{args.base}/v1/models", timeout=30).json()["data"][0]["id"]
-    jobs = read_jsonl(args.jobs)[: args.n]
+    jobs = read_jsonl(args.jobs)
+    jobs = jobs[: args.n] if args.n > 0 else jobs  # --n 0: all jobs
 
     def payload(j, stream=False):
         ref = base64.b64encode(Path(j["ref_path"]).read_bytes()).decode()
@@ -48,7 +50,11 @@ def main() -> None:
 
     recs = []
     for j in jobs:
-        rec = {"system": "masry_vllm_omni", **j}
+        done = out / f"{j['id']}.json"
+        if done.exists() and json.loads(done.read_text("utf-8")).get("status") == "ok":
+            recs.append(json.loads(done.read_text("utf-8")))  # resume
+            continue
+        rec = {"system": args.system, **j}
         t0 = time.perf_counter()
         try:
             r = requests.post(f"{args.base}/v1/audio/speech", json=payload(j), timeout=600)
@@ -84,7 +90,7 @@ def main() -> None:
         stream = {"error": repr(e)[:2000]}
 
     ok = [r for r in recs if r["status"] == "ok"]
-    run = {"system": "masry_vllm_omni", "model": model, "items": len(recs), "ok": len(ok),
+    run = {"system": args.system, "model": model, "items": len(recs), "ok": len(ok),
            "mean_rtf": sum(r["rtf"] for r in ok) / len(ok) if ok else None,
            "streaming": stream, "finished": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
     (out / "_run.json").write_text(json.dumps(run, indent=1), "utf-8")
