@@ -1,0 +1,24 @@
+--- a/vllm_omni/model_executor/models/voxcpm2/voxcpm2_talker.py
++++ b/vllm_omni/model_executor/models/voxcpm2/voxcpm2_talker.py
+@@ -1089,7 +1089,20 @@
+         model_path = vllm_config.model_config.model
+         self._device = omni_platform.current_omni_platform.get_torch_device()
+         VoxCPM = import_voxcpm2_core()
+-        native = VoxCPM.from_pretrained(model_path, load_denoiser=False, optimize=False)
++        # LOCAL PATCH (masry-speech-eval, 8 GB GPU): with VOXCPM2_CPU_STAGE=1 build the
++        # native model on the CPU and drop its base_lm (a duplicate of self.model) before
++        # moving it to the GPU, so the GPU never holds two copies of the 2B LM.
++        if os.environ.get("VOXCPM2_CPU_STAGE") == "1":
++            # vLLM builds the model under a default-device("cuda") context; override it.
++            with torch.device("cpu"):
++                native = VoxCPM.from_pretrained(model_path, load_denoiser=False, optimize=False, device="cpu")
++            del native.tts_model.base_lm
++            native.tts_model.base_lm = None
++            import gc; gc.collect()
++            native.tts_model.device = str(torch.device(self._device).type)
++            native.tts_model.config.device = native.tts_model.device
++        else:
++            native = VoxCPM.from_pretrained(model_path, load_denoiser=False, optimize=False)
+         self._tts: nn.Module = native.tts_model.to(self._device)
+ 
+         # Remove weight_norm from audio_vae: materialize final weights so
