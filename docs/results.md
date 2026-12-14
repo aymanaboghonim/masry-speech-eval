@@ -7,7 +7,7 @@
 - **Setup:** see `docs/methodology.md` for the test set, prompts and metric definitions, and
   `docs/limitations.md` for the caveats. Read both before quoting anything here, especially the
   open contamination question.
-- **Revision:** this file was revised after an independent review (`docs/review.md`). Choices
+- **Revision:** this file was revised after a review by a fresh-context reviewer agent (`docs/review.md`). Choices
   marked *post-hoc* were made after the first look at the results.
 
 ## Systems
@@ -332,7 +332,7 @@ not proof: ASR errors also happen on correct speech.
 
 **Patterns in base:** the word-initial and «ـت» consonants are distorted («ختي», «نجحد»).
 
-Habibi-TTS was clean on the 3 items where the rater compared it, yet she rated those pairs as
+Habibi-TTS was clean on the 3 items where the rater compared it, yet the rater rated those pairs as
 ties. This agrees with the listeners' overall preference for Masry: intelligibility is not what
 listeners are rewarding.
 

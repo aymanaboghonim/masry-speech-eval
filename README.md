@@ -4,7 +4,8 @@ Reproducible evaluation harness for **[MLOpsMENA/Masry-Speech](https://huggingfa
 an Egyptian-Arabic, code-switching text-to-speech LoRA adapter on top of
 [openbmb/VoxCPM2](https://huggingface.co/openbmb/VoxCPM2).
 
-> **Status (2026-12-14):** evaluation complete, not yet public.
+> **Status (2026-12-14):** evaluation complete. A community evaluation, run by a member of the
+> MLOpsMENA community (Ayman Aboghonim); not an official MLOpsMENA release.
 > - **Phase 1 (done):** automatic benchmark (ASR CER, speaker similarity, MOS predictors) and a
 >   blind listening test with 6 native raters vs base VoxCPM2 and Habibi-TTS:
 >   [docs/results.md](docs/results.md).
@@ -72,6 +73,20 @@ Use the issue templates for [bug reports](.github/ISSUE_TEMPLATE/bug_report.md),
 [experiment proposals](.github/ISSUE_TEMPLATE/experiment_proposal.md) and
 [listening-test results](.github/ISSUE_TEMPLATE/listening_result.md). Never commit rater names,
 raw listening answers, audio or model weights.
+
+## Data and model notices
+
+- No model weights and no audio are redistributed here; models are referenced by id and pinned
+  revision and keep their own licenses (VoxCPM2 and Masry-Speech: Apache-2.0; see
+  [docs/PUBLIC_RELEASE_CHECKLIST.md](docs/PUBLIC_RELEASE_CHECKLIST.md) for every model used).
+- Test-set texts from **FLEURS** (Google, ar_eg split) are used under
+  [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/); attribution: Conneau et al.,
+  "FLEURS: Few-shot Learning Evaluation of Universal Representations of Speech", 2022.
+- Test-set texts and reference transcripts from the EGY subset of
+  [SWivid/Habibi](https://huggingface.co/datasets/SWivid/Habibi) are used under Apache-2.0.
+- The handwritten blind sets and everyday sentences were written for this project and are
+  released with the code under Apache-2.0.
+- Listening-test raters are anonymous (R1, R2, ...); no answers, names or recordings are stored.
 
 ## License
 
