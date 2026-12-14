@@ -37,7 +37,7 @@ results: [masry-speech-eval](https://github.com/aymanaboghonim/masry-speech-eval
 |---|---|
 | Source | `MLOpsMENA/Masry-Speech-merged` (bf16, sha256 `42b292b4…c7fc`) |
 | Quantization | torchao 0.18.0 `Int8WeightOnlyConfig`, all `nn.Linear` outside `audio_vae` with `out_features % 8 == 0` (435 layers) |
-| Weights | `model.int8.safetensors`, 2.45 GB (int8 weights + scales + the remaining bf16 tensors) |
+| Weights | `model.int8.safetensors`, 2.45 GB (int8 weights + scales + the remaining bf16 tensors), sha256 `dcc653512c7085bcb49456ff409849ce1aa6ac4f0d3523bbfeb28caaea1954f0` |
 | Other files | `audiovae.pth`, `config.json`, tokenizer: unchanged from the base |
 | Loader | `load_int8.py` (this repo): needs only `voxcpm==2.0.3`, `torch`, `torchao`, `safetensors` |
 | How it was made | `scripts/build_int8_safetensors.py` in [masry-speech-eval](https://github.com/aymanaboghonim/masry-speech-eval) |
