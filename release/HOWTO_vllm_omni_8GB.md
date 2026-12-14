@@ -1,10 +1,11 @@
-# Serving Masry-Speech with vLLM-Omni on an 8 GB GPU (draft)
+# Serving Masry-Speech with vLLM-Omni on an 8 GB GPU
 
 Result on an RTX 3070 Laptop (8 GB), Windows 11 + WSL2 Ubuntu, merged Masry-Speech checkpoint,
 fp8 weights: **175/175 sentences OK, RTF 0.27 (3.3× faster than PyTorch bf16), streaming
 time-to-first-audio 0.22 s, peak 7.2 GB on the device.** Automatic metrics equal to or better than
-PyTorch bf16 (see the evaluation repo, `docs/results_quant.md`). A small blind listening test (4 native adult
-raters) heard no difference: CMOS +0.04 [−0.27, +0.35]; indicative only.
+PyTorch bf16 (see the evaluation repo, `docs/results_quant.md`). In a small blind listening test (6 raters
+passing the attention checks) listeners heard no difference: 4 native adults CMOS +0.04
+[−0.27, +0.35], all 6 −0.08 [−0.39, +0.22]; indicative only.
 
 Upstream documents VoxCPM2 on vLLM-Omni only for 24 GB cards (6 GiB KV cache). On 8 GB it needs
 fp8 weights, a small config and **one source patch**. On a 16–24 GB card use the upstream
