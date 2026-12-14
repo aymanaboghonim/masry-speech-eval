@@ -10,8 +10,8 @@ Step `check` (GPU, fresh process): load that directory with `release/int8/load_i
 (only voxcpm + torchao + safetensors), generate the same sentences with the same seeds and
 compare the audio with the `build` output (expected: identical samples).
 
-    uv run python scripts/build_int8_safetensors.py build --out artifacts/stage/Masry-Speech-merged-int8
-    uv run python scripts/build_int8_safetensors.py check --out artifacts/stage/Masry-Speech-merged-int8
+    uv run python scripts/build_int8_safetensors.py build  # writes the --out dir
+    uv run python scripts/build_int8_safetensors.py check
 """
 
 from __future__ import annotations

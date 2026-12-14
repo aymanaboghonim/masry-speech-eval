@@ -69,7 +69,7 @@ def _from_local_int8(cls, path, optimize=False, training=False, device=None, lor
     st = os.path.join(path, "model.int8.safetensors")
     with safe_open(st, framework="pt", device=dev) as f:
         metadata = f.metadata()
-        tensors = {k: f.get_tensor(k) for k in f.keys()}
+        tensors = {k: f.get_tensor(k) for k in f.keys()}  # noqa: SIM118 (safe_open is not a dict)
     sd, leftover = unflatten_tensor_state_dict(tensors, metadata)
     if leftover:
         raise RuntimeError(f"unexpected tensors in {st}: {list(leftover)[:5]}")
