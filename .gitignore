@@ -64,3 +64,6 @@ listening_test/plan_own_voice.json
 listening_portable/answers_late/
 # Merged / quantized checkpoints and smoke-test audio (large; re-create with scripts/merge_lora.py)
 artifacts/
+
+# Per-item generation records + audio of the quantization runs (re-create with scripts/run_phase2.sh)
+results/gen_quant/
