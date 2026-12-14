@@ -51,22 +51,43 @@ and the model/dataset cards (fetched 2026-12-14). Items marked *unverified* stil
 
 ## Rater data
 
-- Committed files contain only anonymous ids (R1..R8). The owner's first name appears in older
-  commits (`results/listening_v2/summary.json`, fixed to `R1` on 2026-12-14) and in three docs
-  as the native reviewer of the test sentences. No other rater's name, contact, or free-form
-  answer file has ever been committed.
-- Before going public decide whether the owner is fine being named; if not, rewrite history
-  (or publish a fresh squashed repo) and replace the name in `data/testset/handwritten.yaml`,
-  `docs/handwritten_sentences.md`, `docs/archive/handwritten_draft_by_harness_agent.yaml`.
+- Tracked files use anonymous ids only (R1..R8). On 2026-12-14 the last personal names were
+  removed from the working tree: the owner's name (listening summary, a draft header), the
+  owner's name inside the own-voice transcript, and local own-voice file paths.
+- Older commits still contain the owner's first name (never any other rater's name, contact or
+  answer file). Before going public, publish from a fresh squashed history if that matters.
+
+## Commercial use
+
+What each component allows, for anyone reusing this repository or its findings commercially.
+This evaluation redistributes **no weights and no audio**; the table is about using the models
+and data themselves.
+
+| Component | License | Commercial use |
+|---|---|---|
+| This repo's code, configs, our own test sentences | Apache-2.0 | Yes |
+| openbmb/VoxCPM2 | Apache-2.0 ("free for commercial use") | Yes; card forbids impersonation/fraud and asks to label AI audio |
+| MLOpsMENA/Masry-Speech LoRA | Apache-2.0 (gated, responsible-use agreement) | Yes, under the license; merged/quantized derivatives not to be published without the authors' agreement (courtesy) |
+| Habibi-TTS EGY model | Apache-2.0 (other Habibi models CC-BY-NC-SA-4.0) | EGY: yes. **SAU/UAE/unified Habibi models: no** (non-commercial) |
+| SWivid/Habibi dataset, EGY texts | Apache-2.0 (SAU subset CC-BY-NC-SA) | EGY: yes |
+| FLEURS texts | CC-BY-4.0 | Yes, with attribution |
+| Egyptian wav2vec2 ASR (IbrahimAmin) | Apache-2.0 | Yes (eval tool; its training data includes MGB-3, whose terms are research-oriented and unverified) |
+| Whisper large-v3-turbo | MIT | Yes |
+| UTMOS22, DNSMOS code, WavLM SV checkpoint, Vocos | MIT | Yes |
+| microsoft/wavlm-large | UniSpeech license (unverified) | Check before commercial use |
+| Training data of VoxCPM2 / Masry-Speech | not stated on the cards | Unknown; not our concern for an evaluation, but relevant for anyone deploying |
+
+Nothing non-commercial is used by the evaluation itself (we used only the Apache-2.0 EGY
+Habibi model and EGY subset).
 
 ## Must do before making it public
 
 1. **Ask MLOpsMENA (courtesy, not a license requirement):** the report evaluates their model,
    including weaknesses (numbers without the unpublished normalizer, speaker-similarity cost)
    and an open contamination question (`docs/limitations.md`). Give them the report first.
-2. Remove the local own-voice paths from `configs/listening.yaml` (replace with a placeholder).
-3. Decide on the owner's name in history (see above).
-4. Optional cleanup: absolute `/home/<user>` paths in `results/smoke/*/metrics.json`.
+2. ~~Remove the local own-voice paths~~ (done 2026-12-14).
+3. Decide on the owner's name in older commits (see above).
+4. ~~Absolute home paths in `results/smoke/`~~ (done 2026-12-14).
 5. Keep `LICENSE` (Apache-2.0) for code and our own texts, and add a "Data and model notices"
    section to the README: FLEURS CC-BY-4.0 attribution, Habibi EGY Apache-2.0, models under
    their own licenses, no weights or audio redistributed.

@@ -29,12 +29,13 @@ numbers:
 
 own_voice:                              # section d, only if the reference recording exists
   recording_candidates:
-    - /mnt/c/Users/ayman.AYMAN/Downloads/ayman_ref.wav
-    - /mnt/c/Users/ayman.AYMAN/Downloads/ayman_ref.m4a
-  transcript: "أنا اسمي أيمن، وبشتغل في مجال الذكاء الاصطناعي من كام سنة. النهارده بسجّل المقطع ده عشان نجرّب صوتي في اختبار بسيط، وإن شاء الله النتيجة تطلع حلوة."
+    # local, never committed; set your own path(s) here
+    - data/refs/own/own_ref.wav
+    - data/refs/own/own_ref.m4a
+  transcript: "أنا اسمي [الاسم]، وبشتغل في مجال الذكاء الاصطناعي من كام سنة. النهارده بسجّل المقطع ده عشان نجرّب صوتي في اختبار بسيط، وإن شاء الله النتيجة تطلع حلوة."
   # The recording says "من خمس سنين" where the script had "من كام سنة" (Egyptian wav2vec2
   # transcript of the recording, 2026-12-13); F5-TTS needs the words actually spoken.
-  transcript_used: "أنا اسمي أيمن، وبشتغل في مجال الذكاء الاصطناعي من خمس سنين. النهارده بسجّل المقطع ده عشان نجرّب صوتي في اختبار بسيط، وإن شاء الله النتيجة تطلع حلوة."
+  transcript_used: "أنا اسمي [الاسم]، وبشتغل في مجال الذكاء الاصطناعي من خمس سنين. النهارده بسجّل المقطع ده عشان نجرّب صوتي في اختبار بسيط، وإن شاء الله النتيجة تطلع حلوة."
   codeswitch_items: 3
   plain_items: 3
   systems: [masry, voxcpm2_base, habibi_tts]

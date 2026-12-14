@@ -27,7 +27,7 @@ from build_listening import loudness_match  # noqa: E402
 from masry_eval.jobs import read_jsonl  # noqa: E402
 
 CFG = Path("configs/listening.yaml")
-REF_WAV = Path("data/refs/own/ayman_ref_24k.wav")
+REF_WAV = Path("data/refs/own/own_ref_24k.wav")
 OUT = Path("results/own_voice")
 AUDIO = Path("results/listening/audio_own_voice")
 

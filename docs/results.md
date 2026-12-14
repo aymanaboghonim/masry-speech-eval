@@ -431,3 +431,16 @@ Adding R8 changes no direction and no CI's relation to 0:
 - Masry vs base overall stays positive, but R8 is the first rater not to favour Masry, so the
   rater-level sign test weakens.
 - Everyday sentences vs base remain a tie.
+
+
+### Second submission from a passing rater (not a new rater)
+
+On 2026-12-14 one more code arrived. It is a **second attempt by R3** (same name and city,
+taken about 2 hours after R3's first attempt, with headphones this time). It is not counted as a
+new rater, and the primary result is unchanged.
+- It **fails the attention rule** (−3 and 0 on the identical pairs), so it would be excluded
+  even as a new rater.
+- For the record, its scores: Masry vs Habibi-TTS +0.7 (everyday −0.2, code-switch +1.6);
+  Masry vs base +0.9 (everyday −0.6, code-switch +2.4). R3's first attempt: +1.6 and +0.3.
+- Same direction as R3's first attempt on every comparison except everyday sentences vs
+  Habibi-TTS, and much more extreme scores (many ±3), consistent with the failed check.

@@ -1,5 +1,5 @@
 # Handwritten evaluation sentences (phase B).
-# STATUS: draft by the evaluation harness, PENDING NATIVE REVIEW by Ayman.
+# STATUS: draft by the evaluation harness, PENDING NATIVE REVIEW by the project owner.
 # Do not use for reported numbers until `reviewed: true`.
 reviewed: false
 version: 0.1

@@ -174,7 +174,7 @@
         "retry_badcase": true,
         "text_prefix": "، "
       },
-      "reference": "/home/ayman/.cache/huggingface/hub/models--MLOpsMENA--Masry-Speech/snapshots/dadd9311a2d7694e77883f57e24f8a3aec91d302/audio_samples/sample_01.wav",
+      "reference": "~/.cache/huggingface/hub/models--MLOpsMENA--Masry-Speech/snapshots/dadd9311a2d7694e77883f57e24f8a3aec91d302/audio_samples/sample_01.wav",
       "status": "ok",
       "wav": "results/smoke/20261213T120242Z_smoke/d_clone_full.wav",
       "wall_seconds": 5.723199925996596,
@@ -265,9 +265,9 @@
     }
   ],
   "load": {
-    "base_path": "/home/ayman/.cache/huggingface/hub/models--openbmb--VoxCPM2/snapshots/7936080b41163874f38610f46f438e2c0757f9fd",
+    "base_path": "~/.cache/huggingface/hub/models--openbmb--VoxCPM2/snapshots/7936080b41163874f38610f46f438e2c0757f9fd",
     "base_revision": "7936080b41163874f38610f46f438e2c0757f9fd",
-    "lora_path": "/home/ayman/.cache/huggingface/hub/models--MLOpsMENA--Masry-Speech/snapshots/dadd9311a2d7694e77883f57e24f8a3aec91d302",
+    "lora_path": "~/.cache/huggingface/hub/models--MLOpsMENA--Masry-Speech/snapshots/dadd9311a2d7694e77883f57e24f8a3aec91d302",
     "lora_revision": "dadd9311a2d7694e77883f57e24f8a3aec91d302",
     "lora_config": {
       "enable_lm": true,
