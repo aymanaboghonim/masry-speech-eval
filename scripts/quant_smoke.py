@@ -60,7 +60,9 @@ def quantize_torchao(tts: nn.Module, quant: str) -> dict:
     from torchao.quantization import Int4WeightOnlyConfig, Int8WeightOnlyConfig, quantize_
 
     group = 128
-    cfg = Int8WeightOnlyConfig() if quant == "int8" else Int4WeightOnlyConfig(group_size=group)
+    # "plain" int4 needs the external mslk kernels; tile_packed_to_4d uses torch's own
+    # tinygemm int4 kernel (aten._weight_int4pack_mm), available in stock CUDA builds.
+    cfg = Int8WeightOnlyConfig() if quant == "int8" else Int4WeightOnlyConfig(group_size=group, int4_packing_format="tile_packed_to_4d")
     keep = quant_filter(group if quant == "int4" else 1)
     n = sum(1 for name, m in tts.named_modules() if keep(m, name))
     quantize_(tts, cfg, filter_fn=keep)

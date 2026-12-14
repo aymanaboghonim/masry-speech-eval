@@ -1,0 +1,46 @@
+# vLLM-Omni deploy config for VoxCPM2 on an 8 GB laptop GPU (RTX-class, ~7.4 GB usable).
+# Copied from vllm_omni/deploy/voxcpm2.yaml (vllm-omni 0.34.0) and shrunk:
+#   - KV cache 6 GiB -> 512 MiB, one sequence at a time, shorter max_model_len
+#   - no unified decode CUDA graph (its pools cost VRAM)
+#   - cfg_value 1.5 / 10 timesteps, the settings of our main evaluation (configs/eval.yaml)
+# Used by scripts/vllm_omni_smoke.sh; the upstream default needs a >=16-24 GB card.
+async_chunk: false
+dtype: bfloat16
+
+stages:
+  - stage_id: 0
+    max_num_seqs: 1
+    gpu_memory_utilization: 0.85
+    kv_cache_memory_bytes: 536870912  # 512 MiB
+    enforce_eager: true
+    trust_remote_code: true
+    enable_prefix_caching: false
+    async_scheduling: true
+    max_num_batched_tokens: 2048
+    max_model_len: 2048
+    devices: "0"
+    engine_extras:
+      hf_overrides:
+        voxcpm2_runtime_config:
+          inference_timesteps: 10
+          cfg_value: 1.5
+          cfg_cutoff_ratio: 1.0
+          enable_batched_cfm: true
+          enable_batched_vae_decode: true
+          coalesce_audio_d2h: true
+          enable_loc_dit_fused_qkv: true
+          enable_loc_dit_fused_mlp: true
+          enable_loc_dit_zero_dt_cache: true
+          enable_loc_dit_skip_qkv_contig: true
+          enable_loc_dit_reduce_overhead_no_cg: true
+          enable_unified_decode_graph: false
+          unified_decode_graph_max_batch_size: 1
+          enable_batched_fsq_fusion: true
+          enable_batched_prefill_tail: true
+    default_sampling_params:
+      temperature: 0.0
+      top_p: 1.0
+      top_k: -1
+      max_tokens: 2048
+      seed: 42
+      repetition_penalty: 1.0
