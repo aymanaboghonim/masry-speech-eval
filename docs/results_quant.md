@@ -91,7 +91,7 @@ Reading this carefully:
   (deterministic LM decoding, seed 42 for every request, instead of our per-item seeds and the
   PyTorch path's `retry_badcase`), its own decode/VAE path and 48 kHz output. Any of these can
   move the automatic metrics. We did not isolate which one does.
-- These are automatic proxies only; no listening test was run on vLLM-Omni outputs.
+- Listening (2026-12-14): a small blind A/B listening test (3 native raters, 24 trials each, vLLM-Omni vs PyTorch bf16, CMOS −3..+3, positive = vLLM-Omni preferred): rater means 0.00, −0.38 (child rater), +0.04; pooled **−0.11 [−0.50, +0.28]**, W/T/L 21/28/23; adults only +0.02 [−0.42, +0.44]. No audible difference. Indicative only: one household, no headphones, all passed the 2 attention checks.
 - It needs the whole 8 GB card plus two local workarounds; a 16–24 GB card is the supported
   setup.
 

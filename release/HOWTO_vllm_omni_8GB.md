@@ -3,7 +3,8 @@
 Result on an RTX 3070 Laptop (8 GB), Windows 11 + WSL2 Ubuntu, merged Masry-Speech checkpoint,
 fp8 weights: **175/175 sentences OK, RTF 0.27 (3.3× faster than PyTorch bf16), streaming
 time-to-first-audio 0.22 s, peak 7.2 GB on the device.** Automatic metrics equal to or better than
-PyTorch bf16 (see the evaluation repo, `docs/results_quant.md`). Not listening-tested.
+PyTorch bf16 (see the evaluation repo, `docs/results_quant.md`). A small blind listening test (3 raters, one
+household) heard no difference: CMOS −0.11 [−0.50, +0.28]; indicative only.
 
 Upstream documents VoxCPM2 on vLLM-Omni only for 24 GB cards (6 GiB KV cache). On 8 GB it needs
 fp8 weights, a small config and **one source patch**. On a 16–24 GB card use the upstream
@@ -95,7 +96,7 @@ know (not tested).
 
 - Tested: 175 sentences (everyday Egyptian, plain Arabic, code-switch), one voice prompt per
   item, 5 automatic metrics, paired tests vs PyTorch bf16; fp8 only; batch size 1.
-- Not tested: listening test of vLLM-Omni output; bf16 on a larger card; concurrency/throughput;
+- Not tested: a larger listening test of vLLM-Omni output; bf16 on a larger card; concurrency/throughput;
   native Linux; the cause of the quality gain (vLLM-Omni uses its own sampler, a fixed seed,
   no `retry_badcase`, and its own VAE path, so the difference is not attributable to fp8).
 
