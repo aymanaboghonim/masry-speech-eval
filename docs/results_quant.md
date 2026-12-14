@@ -63,22 +63,30 @@ Paired tests vs merged bf16 on the same 175 items (Wilcoxon signed-rank, Holm ov
    (about +35% relative), speaker similarity −0.07, UTMOS22 −0.37, DNSMOS −0.28. It halves VRAM
    (3.3 GB) and checkpoint size (1.8 GB) and is still slower than bf16 (RTF 1.30), and its
    streaming time-to-first-audio is the worst (0.78 s vs 0.26 s).
-4. **Recommendation:** for serving, **vLLM-Omni** (fp8 on 8 GB, bf16 on bigger cards) is the
+4. **Recommendation:** for serving, **vLLM-Omni** (bf16 weights) is the
    fastest option found and scores at least as well (section below). Within plain PyTorch,
    deploy the **merged bf16** checkpoint where 7–8 GB of VRAM is available (fastest PyTorch
    path, identical quality). Use **int8** where memory is the constraint
    (≈ 4–5 GB cards) and real-time speed is not; avoid int4 unless quality-aware methods
    (GPTQ/AWQ-style calibration, or keeping the DiT in higher precision) are evaluated first.
 
-## vLLM-Omni (fp8), full 175 items
+## vLLM-Omni (bf16 weights), full 175 items
 
-Same 175 texts and reference prompts, served by vLLM-Omni 0.34.0 with fp8 weights on the
+**Correction (2026-12-14): these runs used bf16 weights, not fp8.** The config set
+`quantization: fp8`, but the server logs show `Quantizing 0 layers` and `Online quantization
+... took 0.00 seconds`: vLLM-Omni 0.34.0's VoxCPM2 model builds its LM from plain `torch.nn.Linear`
+layers, which vLLM's quantization does not touch, so the flag had no effect. The numbers are
+vLLM-Omni with bf16 weights, the CPU-stage patch and the small KV-cache/`max_model_len` config.
+The system id `masry_vllm_omni_fp8` in the result files is kept for traceability. A confirmation
+run without the flag is pending.
+
+Same 175 texts and reference prompts, served by vLLM-Omni 0.34.0 with bf16 weights on the
 same 8 GB GPU (setup and workarounds: `docs/limitations.md`). 175/175 OK.
 
 | System | CER w2v ↓ | CER Whisper ↓ | SIM ↑ | UTMOS22 ↑ | DNSMOS ↑ | RTF ↓ | TTFA | Peak GPU |
 |---|---|---|---|---|---|---|---|---|
 | PyTorch merged bf16 | 0.169 | 0.199 | 0.665 | 2.32 | 2.79 | 0.90 | 0.26 s | 6.1 GB allocated |
-| **vLLM-Omni fp8** | **0.147** | **0.172** | 0.669 | **2.48** | **2.96** | **0.27** | 0.22 s | 7.2 GB whole device |
+| **vLLM-Omni (bf16 weights)** | **0.147** | **0.172** | 0.669 | **2.48** | **2.96** | **0.27** | 0.22 s | 7.2 GB whole device |
 
 Paired vs merged bf16 (Wilcoxon, Holm over all 20 tests): CER w2v −0.022 (Holm p = 0.045),
 CER Whisper −0.027 (n.s.), SIM +0.005 (n.s.), **UTMOS22 +0.16 (p < 1e-4), DNSMOS +0.17
@@ -87,7 +95,7 @@ CER Whisper −0.027 (n.s.), SIM +0.005 (n.s.), **UTMOS22 +0.16 (p < 1e-4), DNSM
 Reading this carefully:
 - vLLM-Omni is **3.3× faster** (RTF 0.27 vs 0.90) and **no worse on any metric**; on the two
   MOS predictors and one CER it is significantly better.
-- The gain is **not** an fp8 effect. vLLM-Omni is a different implementation: its own sampler
+- The gain is not a precision effect (both sides use bf16 weights). vLLM-Omni is a different implementation: its own sampler
   (deterministic LM decoding, seed 42 for every request, instead of our per-item seeds and the
   PyTorch path's `retry_badcase`), its own decode/VAE path and 48 kHz output. Any of these can
   move the automatic metrics. We did not isolate which one does.

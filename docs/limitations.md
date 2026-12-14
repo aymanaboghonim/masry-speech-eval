@@ -104,10 +104,18 @@ Facts checked on 2026-12-13.
   separate agent) are clean by the same check: 1 of 122 flagged.
 
 
-## vLLM-Omni on an 8 GB GPU (2026-12-14): works with fp8 + two local workarounds
+## vLLM-Omni on an 8 GB GPU (2026-12-14): works with bf16 weights + local workarounds
+
+**Correction (2026-12-14): these runs used bf16 weights, not fp8.** The config set
+`quantization: fp8`, but the server logs show `Quantizing 0 layers` and `Online quantization
+... took 0.00 seconds`: vLLM-Omni 0.34.0's VoxCPM2 model builds its LM from plain `torch.nn.Linear`
+layers, which vLLM's quantization does not touch, so the flag had no effect. The numbers are
+vLLM-Omni with bf16 weights, the CPU-stage patch and the small KV-cache/`max_model_len` config.
+The system id `masry_vllm_omni_fp8` in the result files is kept for traceability. A confirmation
+run without the flag is pending.
 
 vLLM-Omni 0.34.0 (vllm 0.34.0, torch 2.14) serves the merged checkpoint on the 8 GB laptop
-GPU, but only with fp8 weights and two workarounds. Upstream documents VoxCPM2 only on 24 GB
+GPU with bf16 weights and local workarounds. Upstream documents VoxCPM2 only on 24 GB
 cards with a 6 GiB KV cache. Files: `scripts/vllm_omni_smoke.sh`, `scripts/vllm_omni_client.py`,
 `configs/vllm_omni_voxcpm2_8gb.yaml`.
 
@@ -116,8 +124,10 @@ cards with a 6 GiB KV cache. Files: `scripts/vllm_omni_smoke.sh`, `scripts/vllm_
    Local patch (venv only, original kept as `voxcpm2_talker.py.orig`): with
    `VOXCPM2_CPU_STAGE=1`, build the native model on the CPU (inside `with torch.device("cpu")`,
    because vLLM constructs models under a CUDA default-device context), drop its `base_lm`,
-   then move the rest to the GPU. bf16 still OOMs when moving to the GPU (~5 GiB allocated);
-   **fp8 weights load** (4.5 GiB) with a 256 MiB KV cache, `max_model_len` 1024, one sequence.
+   then move the rest to the GPU. The model loads (4.5 GiB of bf16 weights) with a 256 MiB KV
+   cache, `max_model_len` 1024, one sequence. One earlier attempt with this config ran out of
+   memory while moving the native model to the GPU; the next attempt, identical except for the
+   no-op fp8 flag, loaded. Why the first one failed is not known yet (confirmation run pending).
 2. **Config:** the 8 GB config disables the unified decode CUDA graph; `enable_incremental_vae`
    must then be false too, or the engine refuses to start.
 3. **Loopback (WSL2 `networkingMode=mirrored`).** The server listens on 127.0.0.1 but TCP SYNs
@@ -132,12 +142,13 @@ Smoke result (5 everyday sentences, same jobs/seeds/reference prompts as the PyT
 |---|---|---|---|---|---|---|---|
 | PyTorch merged bf16 | 5/5 | 0.133 | 0.216 | 0.656 | 0.95 | 0.20 s | 5.9 GB allocated |
 | PyTorch merged int8 | 5/5 | 0.089 | 0.113 | 0.665 | 1.28 | 0.29 s | 3.9 GB allocated |
-| **vLLM-Omni fp8** | 5/5 | 0.071 | 0.240 | 0.638 | **0.24** | 0.22 s | 7.0 GB whole device |
+| **vLLM-Omni (bf16 weights)** | 5/5 | 0.071 | 0.240 | 0.638 | **0.24** | 0.22 s | 7.0 GB whole device |
 
 - vLLM-Omni is **~4× faster** than the PyTorch path (RTF 0.24 after the first, warm-up request,
   which took RTF 3.7).
 - Full 175-item run (`docs/results_quant.md`): 175/175 OK, RTF 0.27, quality equal to or
-  better than PyTorch bf16 on the automatic metrics. Not listening-tested; generation settings
+  better than PyTorch bf16 on the automatic metrics; a small blind listening test found no
+  audible difference (`docs/results_quant.md`). Generation settings
   differ from the PyTorch path (sampler, seeds, no `retry_badcase`).
 - It uses almost the whole 8 GB card; anything else on the GPU (browser video, an external
   display) can make it fail to start.

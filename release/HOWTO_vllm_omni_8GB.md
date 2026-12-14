@@ -1,15 +1,22 @@
 # Serving Masry-Speech with vLLM-Omni on an 8 GB GPU
 
 Result on an RTX 3070 Laptop (8 GB), Windows 11 + WSL2 Ubuntu, merged Masry-Speech checkpoint,
-fp8 weights: **175/175 sentences OK, RTF 0.27 (3.3× faster than PyTorch bf16), streaming
+bf16 weights: **175/175 sentences OK, RTF 0.27 (3.3× faster than PyTorch bf16), streaming
 time-to-first-audio 0.22 s, peak 7.2 GB on the device.** Automatic metrics equal to or better than
 PyTorch bf16 (see the evaluation repo, `docs/results_quant.md`). In a small blind listening test (6 raters
 passing the attention checks) listeners heard no difference: 4 native adults CMOS +0.04
 [−0.27, +0.35], all 6 −0.08 [−0.39, +0.22]; indicative only.
 
 Upstream documents VoxCPM2 on vLLM-Omni only for 24 GB cards (6 GiB KV cache). On 8 GB it needs
-fp8 weights, a small config and **one source patch**. On a 16–24 GB card use the upstream
-config and bf16; no patch needed.
+a small config and **one source patch**. On a 16–24 GB card use the upstream config; no patch
+needed.
+
+**Correction (2026-12-14): these runs used bf16 weights, not fp8.** The config set
+`quantization: fp8`, but the server logs show `Quantizing 0 layers` and `Online quantization
+... took 0.00 seconds`: vLLM-Omni 0.34.0's VoxCPM2 model builds its LM from plain `torch.nn.Linear`
+layers, which vLLM's quantization does not touch, so the flag had no effect. The numbers are
+vLLM-Omni with bf16 weights, the CPU-stage patch and the small KV-cache/`max_model_len` config.
+The system id `masry_vllm_omni_fp8` in the result files is kept for traceability. A confirmation run without the flag is pending.
 
 ## Versions tested
 
@@ -50,7 +57,6 @@ stages:
     kv_cache_memory_bytes: 268435456   # 256 MiB (upstream: 6 GiB)
     max_model_len: 1024
     enforce_eager: true
-    quantization: fp8                  # bf16 does not fit on 8 GB, even with the patch
     engine_extras:
       hf_overrides:
         voxcpm2_runtime_config:
@@ -96,10 +102,10 @@ know (not tested).
 ## What was and was not tested
 
 - Tested: 175 sentences (everyday Egyptian, plain Arabic, code-switch), one voice prompt per
-  item, 5 automatic metrics, paired tests vs PyTorch bf16; fp8 only; batch size 1.
+  item, 5 automatic metrics, paired tests vs PyTorch bf16; bf16 weights; batch size 1.
 - Not tested: a larger listening test of vLLM-Omni output; bf16 on a larger card; concurrency/throughput;
   native Linux; the cause of the quality gain (vLLM-Omni uses its own sampler, a fixed seed,
-  no `retry_badcase`, and its own VAE path, so the difference is not attributable to fp8).
+  no `retry_badcase`, and its own VAE path, so the difference is not attributable to precision).
 
 ## Credits
 

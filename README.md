@@ -45,9 +45,10 @@ Deployment on one RTX 3070 Laptop GPU (8 GB), 175 items, paired tests vs merged 
 | **Merged bf16** | same as LoRA (all metrics n.s.) | **0.90** | 6.1 GB allocated |
 | Merged int8 (weight-only) | same (all metrics n.s.) | 1.51 (~1.7× slower) | **4.2 GB** allocated |
 | Merged int4 | worse on every metric: rejected | 1.30 | 3.3 GB allocated |
-| **vLLM-Omni, fp8** | no worse on any metric; listeners heard no difference* | **0.27** | 7.2 GB whole device |
+| **vLLM-Omni (bf16 weights)** | no worse on any metric; listeners heard no difference* | **0.27** | 7.2 GB whole device |
 
-\* Blind A/B vs PyTorch bf16, 6 raters passing the attention checks: 4 native adults +0.04
+\* An earlier version of this page called this run fp8; the logs show no layer was quantized
+(details in [docs/results_quant.md](docs/results_quant.md)). Blind A/B vs PyTorch bf16, 6 raters passing the attention checks: 4 native adults +0.04
 [−0.27, +0.35]; all 6 −0.08 [−0.39, +0.22]. Indicative only.
 
 ## What the model card claims vs what we found
@@ -58,7 +59,7 @@ Deployment on one RTX 3070 Laptop GPU (8 GB), 175 items, paired tests vs merged 
 | English technical terms spoken naturally inside Egyptian speech | Supported by listeners: +0.97 vs base and +1.40 vs Habibi-TTS on code-switch sentences. ASR cannot measure it (neither ASR writes English in Latin script) | [listening](docs/results.md#primary-result-6-passing-raters) |
 | Zero-shot voice cloning from a short clip | Works, but the LoRA lowers speaker similarity vs base (0.696 vs 0.732) | [results](docs/results.md#what-this-says) |
 | 48 kHz audio without an external upsampler | Confirmed: output is 48 kHz | [setup audit](docs/setup_audit.md) |
-| Low latency, suitable for voice agents | About real time in PyTorch (RTF 0.92–1.01, first audio 0.24–0.34 s streaming); RTF 0.27 with vLLM-Omni | [results](docs/results.md), [deployment](docs/results_quant.md) |
+| Low latency, suitable for voice agents | About real time in PyTorch (RTF 0.92–1.01, first audio 0.24–0.34 s streaming); RTF 0.27 with vLLM-Omni (bf16 weights) | [results](docs/results.md), [deployment](docs/results_quant.md) |
 | Egyptian text normalizer (numbers, dates → spoken Egyptian) | Not published, so not reproducible; on raw digits all three systems are weak | [setup audit](docs/setup_audit.md), [results](docs/results.md#what-this-says) |
 | Base weights kept frozen (LoRA) | Confirmed: r = 32 on LM + DiT q/k/v/o, 384 tensors, 0 skipped keys | [setup audit](docs/setup_audit.md) |
 | Trained on 300+ hours of data | Cannot be verified: the training data is not described, so test-set overlap cannot be ruled out | [limitations](docs/limitations.md#training-data-and-contamination-open) |

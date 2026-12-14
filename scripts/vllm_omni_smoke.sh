@@ -3,7 +3,7 @@
 # Tries, in order, until one serves 5 items:
 #   A  bf16, configs/vllm_omni_voxcpm2_8gb.yaml (KV 512 MiB, 1 seq, eager)
 #   B  bf16, even smaller (KV 256 MiB, max_model_len 1024, gpu_memory_utilization 0.95)
-#   C  B + on-the-fly fp8 weight quantization (quantization: fp8)
+#   C  B + `quantization: fp8` (turned out to be a no-op for VoxCPM2: 0 layers quantized)
 # Each attempt: start `vllm serve --omni` in a memory-capped scope, wait for /health,
 # run scripts/vllm_omni_client.py, stop the server. Logs: results/logs/vllm_omni_<attempt>.log,
 # summary: artifacts/smoke/vllm_omni_attempts.json. Requires the venv at ~/venvs/vllm-omni
