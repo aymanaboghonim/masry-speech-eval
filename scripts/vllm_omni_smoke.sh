@@ -16,8 +16,8 @@ BUDGET_S=${BUDGET_S:-2700}
 START=$(date +%s)
 LOG_DIR=results/logs; mkdir -p "$LOG_DIR" artifacts/smoke
 SUMMARY=artifacts/smoke/vllm_omni_attempts.json
-export HF_HUB_OFFLINE=1 PYTHONUNBUFFERED=1
-echo "[]" > "$SUMMARY"
+export HF_HUB_OFFLINE=1 PYTHONUNBUFFERED=1 VOXCPM2_CPU_STAGE=1  # needs the local talker patch (docs/limitations.md)
+[ -f "$SUMMARY" ] || echo "[]" > "$SUMMARY"
 
 record() {  # record <attempt> <status> <detail>
   python3 - "$SUMMARY" "$1" "$2" "$3" "$4" <<'EOF'
@@ -52,17 +52,17 @@ attempt() {
   srv=$!
   echo "attempt $a: server pid $srv, baseline ${base} MiB"
   while kill -0 "$srv" 2>/dev/null; do
-    curl -sf http://127.0.0.1:8000/health >/dev/null && break
+    { curl -sf -m 10 http://127.0.0.1:8000/health >/dev/null || grep -q "Application startup complete" "$log"; } && break
     sleep 5; waited=$((waited + 5))
     [ $(( $(date +%s) - START )) -ge "$BUDGET_S" ] && { echo "time budget exhausted"; break; }
   done
-  if curl -sf http://127.0.0.1:8000/health >/dev/null; then
+  if grep -q "Application startup complete" "$log"; then
     echo "attempt $a: server up after ${waited}s"
     "$VENV/bin/python" scripts/vllm_omni_client.py --n 5 >> "$log" 2>&1 \
       && grep -q '"ok": 5' artifacts/smoke/masry_vllm_omni/_run.json 2>/dev/null && rc=0
   fi
   pkill -INT -f "vllm serve $MODEL" 2>/dev/null; sleep 10; pkill -KILL -f "vllm serve $MODEL" 2>/dev/null
-  pkill -KILL -f "vllm_omni" 2>/dev/null; wait "$srv" 2>/dev/null
+  pkill -KILL -f "vllm_omni.engine|StageEngineCoreProc" 2>/dev/null; wait "$srv" 2>/dev/null
   kill "$spid" 2>/dev/null
   peak=$(sort -n "$peakf" | tail -1); rm -f "$peakf"
   local detail; detail=$(grep -iE "error|out of memory|OOM|Traceback|raise|insufficient|not enough" "$log" | tail -15)
@@ -72,7 +72,7 @@ attempt() {
   return $rc
 }
 
-for a in A B C; do
+for a in ${ATTEMPTS:-A B C}; do
   [ $(( $(date +%s) - START )) -ge "$BUDGET_S" ] && { echo "time budget exhausted before $a"; break; }
   rm -rf artifacts/smoke/masry_vllm_omni
   attempt "$a" && { echo "vLLM-Omni smoke OK with attempt $a"; exit 0; }

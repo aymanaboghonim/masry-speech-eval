@@ -102,3 +102,35 @@ Facts checked on 2026-12-13.
 - FLEURS items are read Modern Standard Arabic, not Egyptian.
 - The blind sets (code-switch, normalization, robustness; written for this evaluation by a
   separate agent) are clean by the same check: 1 of 122 flagged.
+
+
+## vLLM-Omni on an 8 GB GPU (2026-12-14): loads, but no audio produced
+
+We tried serving the merged checkpoint with vLLM-Omni 0.34.0 (vllm 0.34.0, torch 2.14,
+`scripts/vllm_omni_smoke.sh`, `configs/vllm_omni_voxcpm2_8gb.yaml`). Upstream documents
+VoxCPM2 only on 24 GB cards with a 6 GiB KV cache. Result: **no audio was generated**; the
+attempt was stopped at its time box. Attempt records: `artifacts/smoke/vllm_omni_attempts.json`
+(local), logs `results/logs/vllm_omni_*.log` (local).
+
+What we found, in order:
+1. **Stock load does not fit 8 GB.** The VoxCPM2 talker builds vLLM's paged LM *and* a full
+   native `VoxCPM` model on the GPU, then deletes the duplicate LM. Peak > 8 GB → CUDA OOM
+   during load, whatever the KV-cache size.
+2. **Local patch** (in the venv, not in this repo; original kept as `voxcpm2_talker.py.orig`):
+   with `VOXCPM2_CPU_STAGE=1`, build the native model on the CPU (inside
+   `with torch.device("cpu")`, because vLLM constructs models under a CUDA default-device
+   context), drop its duplicate `base_lm`, then move the rest to the GPU.
+   - bf16 (attempts A/B): still OOM while moving the model to the GPU (~5 GiB allocated).
+   - **fp8 weights (attempt C): loads** ("Model loading took 4.5 GiB"); peak device use
+     6.5–7.0 GB including the 256 MiB KV cache.
+3. The 8 GB config disables the unified decode CUDA graph (memory); the default
+   `enable_incremental_vae: true` requires it, so it must also be set to false.
+4. **The server never answered HTTP.** It logs "Application startup complete" on
+   127.0.0.1:8000, but `/health` and `/v1/models` time out at TCP connect, for minutes, while
+   host RAM (5.4 GB of the 8 GB cap) and loopback (a plain `http.server` on 8000 works) are fine.
+   We did not find the cause within the time box (suspects: the API-server process blocked
+   after startup under WSL2, or the multi-process socket hand-off).
+
+Conclusion for this hardware: the plain PyTorch path (merged bf16 or int8) is what works on
+8 GB. vLLM-Omni needs either a ≥16–24 GB card as documented, or more debugging of the
+startup hang plus an upstream fix for the double load. fp8 output quality was not measured.
