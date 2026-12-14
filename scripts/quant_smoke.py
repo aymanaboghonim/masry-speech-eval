@@ -28,7 +28,6 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from generate import seed_everything  # noqa: E402
-
 from masry_eval import provenance  # noqa: E402
 from masry_eval.audio import wav_stats  # noqa: E402
 from masry_eval.config import GenerationSpec  # noqa: E402
@@ -62,7 +61,11 @@ def quantize_torchao(tts: nn.Module, quant: str) -> dict:
     group = 128
     # "plain" int4 needs the external mslk kernels; tile_packed_to_4d uses torch's own
     # tinygemm int4 kernel (aten._weight_int4pack_mm), available in stock CUDA builds.
-    cfg = Int8WeightOnlyConfig() if quant == "int8" else Int4WeightOnlyConfig(group_size=group, int4_packing_format="tile_packed_to_4d")
+    cfg = (
+        Int8WeightOnlyConfig()
+        if quant == "int8"
+        else Int4WeightOnlyConfig(group_size=group, int4_packing_format="tile_packed_to_4d")
+    )
     keep = quant_filter(group if quant == "int4" else 1)
     n = sum(1 for name, m in tts.named_modules() if keep(m, name))
     quantize_(tts, cfg, filter_fn=keep)
@@ -78,22 +81,35 @@ def quantize_bnb(tts: nn.Module, quant: str) -> dict:
         parent = tts.get_submodule(name.rsplit(".", 1)[0]) if "." in name else tts
         dev = m.weight.device
         if quant == "int8":
-            q = bnb.nn.Linear8bitLt(m.in_features, m.out_features, bias=m.bias is not None,
-                                    has_fp16_weights=False, threshold=6.0)
-            q.weight = bnb.nn.Int8Params(m.weight.data.cpu(), requires_grad=False,
-                                         has_fp16_weights=False)
+            q = bnb.nn.Linear8bitLt(
+                m.in_features,
+                m.out_features,
+                bias=m.bias is not None,
+                has_fp16_weights=False,
+                threshold=6.0,
+            )
+            q.weight = bnb.nn.Int8Params(
+                m.weight.data.cpu(), requires_grad=False, has_fp16_weights=False
+            )
         else:
-            q = bnb.nn.Linear4bit(m.in_features, m.out_features, bias=m.bias is not None,
-                                  compute_dtype=torch.bfloat16, quant_type="nf4")
-            q.weight = bnb.nn.Params4bit(m.weight.data.cpu(), requires_grad=False,
-                                         quant_type="nf4")
+            q = bnb.nn.Linear4bit(
+                m.in_features,
+                m.out_features,
+                bias=m.bias is not None,
+                compute_dtype=torch.bfloat16,
+                quant_type="nf4",
+            )
+            q.weight = bnb.nn.Params4bit(m.weight.data.cpu(), requires_grad=False, quant_type="nf4")
         if m.bias is not None:
             q.bias = nn.Parameter(m.bias.data, requires_grad=False)
         setattr(parent, name.rsplit(".", 1)[-1], q.to(dev))
         del m
         torch.cuda.empty_cache()
-    return {"backend": "bitsandbytes", "quant_type": "nf4" if quant == "int4" else "LLM.int8",
-            "quantized_linears": len(targets)}
+    return {
+        "backend": "bitsandbytes",
+        "quant_type": "nf4" if quant == "int4" else "LLM.int8",
+        "quantized_linears": len(targets),
+    }
 
 
 def main() -> None:
@@ -114,8 +130,13 @@ def main() -> None:
     jobs = jobs[: args.n] if args.n else jobs
     name = f"masry_merged_{args.quant}" + ("" if args.backend == "torchao" else "_bnb")
     out = Path(args.out_root) / name
-    run: dict = {"system": name, "quant": args.quant, "model_dir": args.model_dir,
-                 "generation": gen.model_dump(), "environment": provenance.collect()}
+    run: dict = {
+        "system": name,
+        "quant": args.quant,
+        "model_dir": args.model_dir,
+        "generation": gen.model_dump(),
+        "environment": provenance.collect(),
+    }
 
     if all(is_done(out, j["id"]) for j in jobs) and (out / "_run.json").exists():
         print(f"{name}: all {len(jobs)} items done")
@@ -146,8 +167,13 @@ def main() -> None:
     for _ in range(2):
         model.generate(text=gen.text_prefix + "تجربة سريعة.", cfg_value=gen.cfg_value)
     torch.cuda.reset_peak_memory_stats()
-    kw = dict(cfg_value=gen.cfg_value, inference_timesteps=gen.inference_timesteps,
-              normalize=gen.normalize, max_len=gen.max_len, retry_badcase=gen.retry_badcase)
+    kw = dict(
+        cfg_value=gen.cfg_value,
+        inference_timesteps=gen.inference_timesteps,
+        normalize=gen.normalize,
+        max_len=gen.max_len,
+        retry_badcase=gen.retry_badcase,
+    )
     items = []
     for j in jobs:
         if is_done(out, j["id"]):
@@ -156,13 +182,19 @@ def main() -> None:
         try:
             seed_everything(j["seed"])
             with cuda_timer() as t:
-                wav = model.generate(text=gen.text_prefix + j["text"],
-                                     reference_wav_path=j["ref_path"], **kw)
+                wav = model.generate(
+                    text=gen.text_prefix + j["text"], reference_wav_path=j["ref_path"], **kw
+                )
             atomic_write_wav(out / f"{j['id']}.wav", wav, sr)
             dur = len(wav) / sr
-            rec |= {"status": "ok", "sample_rate": sr, "audio_seconds": dur,
-                    "wall_seconds": t["seconds"], "rtf": rtf(t["seconds"], dur),
-                    "wav_stats": wav_stats(wav)}
+            rec |= {
+                "status": "ok",
+                "sample_rate": sr,
+                "audio_seconds": dur,
+                "wall_seconds": t["seconds"],
+                "rtf": rtf(t["seconds"], dur),
+                "wav_stats": wav_stats(wav),
+            }
         except Exception as e:
             rec |= {"status": "error", "error": repr(e), "traceback": traceback.format_exc()}
         atomic_write_json(out / f"{j['id']}.json", rec)
@@ -177,20 +209,28 @@ def main() -> None:
     ttfa = None
     n_chunks = 0
     try:
-        for _ in model.generate_streaming(text=gen.text_prefix + j["text"],
-                                          reference_wav_path=j["ref_path"], **kw):
+        for _ in model.generate_streaming(
+            text=gen.text_prefix + j["text"], reference_wav_path=j["ref_path"], **kw
+        ):
             if ttfa is None:
                 torch.cuda.synchronize()
                 ttfa = time.perf_counter() - t0
             n_chunks += 1
-        run["streaming"] = {"id": j["id"], "ttfa_seconds": ttfa, "chunks": n_chunks,
-                            "total_seconds": time.perf_counter() - t0}
+        run["streaming"] = {
+            "id": j["id"],
+            "ttfa_seconds": ttfa,
+            "chunks": n_chunks,
+            "total_seconds": time.perf_counter() - t0,
+        }
     except Exception as e:
         run["streaming"] = {"error": repr(e)}
 
     # resumable: summarize every item on disk, not just this invocation's
-    items = [json.loads((out / f"{j['id']}.json").read_text("utf-8"))
-             for j in jobs if (out / f"{j['id']}.json").exists()]
+    items = [
+        json.loads((out / f"{j['id']}.json").read_text("utf-8"))
+        for j in jobs
+        if (out / f"{j['id']}.json").exists()
+    ]
     ok = [r for r in items if r["status"] == "ok"]
     run |= {
         "items": len(items),
@@ -201,8 +241,13 @@ def main() -> None:
         "finished": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
     }
     atomic_write_json(out / "_run.json", run)
-    print(json.dumps({k: v for k, v in run.items() if k not in ("environment", "generation")},
-                     indent=1, default=str))
+    print(
+        json.dumps(
+            {k: v for k, v in run.items() if k not in ("environment", "generation")},
+            indent=1,
+            default=str,
+        )
+    )
 
 
 if __name__ == "__main__":

@@ -33,7 +33,9 @@ from scipy.stats import binomtest
 
 # Defaults: the portable Masry test. Other builds (e.g. the vLLM-Omni test) set
 # LISTEN_KEY / LISTEN_OUT / LISTEN_TARGET; "masry_score" is then the TARGET system's score.
-KEY = json.loads(Path(os.environ.get("LISTEN_KEY", "listening_portable/key.json")).read_text(encoding="utf-8"))
+KEY = json.loads(
+    Path(os.environ.get("LISTEN_KEY", "listening_portable/key.json")).read_text(encoding="utf-8")
+)
 OUT = Path(os.environ.get("LISTEN_OUT", "results/listening_portable"))
 TARGET = os.environ.get("LISTEN_TARGET", "masry")
 if "--include-failed" in sys.argv:

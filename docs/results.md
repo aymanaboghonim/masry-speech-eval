@@ -408,7 +408,7 @@ This section replaces the single-rater result above as the listening-test result
    - Report the direction as consistent (6/6) and the effect sizes with their CIs, and treat
      the rater-level significance as borderline.
 4. **Limitations:**
-   - Volunteer raters recruited by the project owner, and R1 is the owner himself.
+   - Volunteer raters recruited by the project owner, and R1 is the project owner.
    - 10 trials per comparison per rater.
    - Mixed listening conditions (some raters used no headphones).
    - The stopping rule was set mid-study.

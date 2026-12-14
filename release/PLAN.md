@@ -9,11 +9,11 @@ quick-start, link to the evaluation repo); the weights can follow.
 
 ## Proposed Hugging Face repos
 
-| Repo (name TBD) | Contents | Size | Notes |
+| Proposed repo | Contents | Size | Notes |
 |---|---|---|---|
-| `<org>/Masry-Speech-merged` | `model.safetensors` (merged bf16), `audiovae.pth`, `config.json`, tokenizer files, `README.md` (= `README_merged_bf16.md`), `merge_report.json` | ~4.7 GB | Plain VoxCPM2 layout: works with `voxcpm`, vLLM-Omni, other runtimes |
+| `MLOpsMENA/Masry-Speech-merged` | `model.safetensors` (merged bf16), `audiovae.pth`, `config.json`, tokenizer files, `README.md` (= `README_merged_bf16.md`), `merge_report.json` | ~4.7 GB | Plain VoxCPM2 layout: works with `voxcpm`, vLLM-Omni, other runtimes |
 | int8: no separate weights (recommended) | Card section + 5-line snippet quantizing the merged model at load (`README_int8.md`) | 0 | Avoids pickled torchao `.pt` files tied to one torchao version |
-| `<org>/Masry-Speech-int8` (optional) | torchao int8 state dict (2.82 GB) or safetensors export if torchao supports it for these tensor subclasses | ~2.8 GB | Only if users with 4 GB cards need to skip the bf16 download |
+| `MLOpsMENA/Masry-Speech-int8` (optional) | torchao int8 state dict (2.82 GB) or safetensors export if torchao supports it for these tensor subclasses | ~2.8 GB | Only if users with 4 GB cards need to skip the bf16 download |
 | vLLM-Omni recipe | `HOWTO_vllm_omni_8GB.md`, `vllm_omni_8gb.patch`, 8 GB deploy yaml, in the merged repo under `vllm-omni/` | KBs | Also propose the patch upstream to vLLM-Omni |
 | Evaluation repo (GitHub) | Code, results, docs | small | Stays private until community review |
 

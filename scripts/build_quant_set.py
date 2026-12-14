@@ -25,10 +25,8 @@ OUT = Path("data/testset/quant")
 
 
 def main() -> None:
-    flagged = {
-        r["id"]: r["flagged"] == "True"
-        for r in csv.DictReader(open("results/text_quality_flags.csv", encoding="utf-8"))
-    }
+    with open("results/text_quality_flags.csv", encoding="utf-8") as f:
+        flagged = {r["id"]: r["flagged"] == "True" for r in csv.DictReader(f)}
     v1_man = {it["id"]: it for it in read_jsonl("data/testset/manifest.jsonl")}
     v2_jobs = {j["id"]: j for j in read_jsonl("data/testset/v2/jobs.jsonl")}
     v2_man = {it["id"]: it for it in read_jsonl("data/testset/v2/manifest.jsonl")}

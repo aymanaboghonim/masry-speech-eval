@@ -53,9 +53,17 @@ PS = "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe"
 
 def win_free_commit_mb() -> int:
     try:
-        out = subprocess.run([PS, "-NoProfile", "-Command",
-                              "[int]((Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory/1024)"],
-                             capture_output=True, text=True, timeout=60).stdout.strip()
+        out = subprocess.run(
+            [
+                PS,
+                "-NoProfile",
+                "-Command",
+                "[int]((Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory/1024)",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=60,
+        ).stdout.strip()
         return int(out)
     except Exception:
         return 999999
@@ -116,8 +124,11 @@ def main() -> None:
     torch.set_num_threads(max(1, (os.cpu_count() or 2) // 2))
     spec = ModelSpec(**yaml.safe_load(Path(args.config).read_text("utf-8"))["model"])
     base = Path(snapshot_download(spec.base_repo, revision=spec.base_revision))
-    lora = Path(snapshot_download(spec.lora_repo, revision=spec.lora_revision,
-                                  allow_patterns=spec.lora_allow_patterns))
+    lora = Path(
+        snapshot_download(
+            spec.lora_repo, revision=spec.lora_revision, allow_patterns=spec.lora_allow_patterns
+        )
+    )
     lcfg = json.loads((lora / "lora_config.json").read_text("utf-8"))
     lcfg = lcfg.get("lora_config", lcfg)
     scaling = lcfg["alpha"] / lcfg["r"]
@@ -135,8 +146,11 @@ def main() -> None:
     meta, off = {}, 0
     for k in keys:
         n = off + (header[k]["data_offsets"][1] - header[k]["data_offsets"][0])
-        meta[k] = {"dtype": header[k]["dtype"], "shape": header[k]["shape"],
-                   "data_offsets": [off, n]}
+        meta[k] = {
+            "dtype": header[k]["dtype"],
+            "shape": header[k]["shape"],
+            "data_offsets": [off, n],
+        }
         off = n
     meta["__metadata__"] = {"format": "pt"}
     hb = json.dumps(meta, separators=(",", ":")).encode()
@@ -157,11 +171,15 @@ def main() -> None:
                 a = lw[f"{layer}.lora_A"].to(torch.bfloat16)
                 b = lw[f"{layer}.lora_B"].to(torch.bfloat16)
                 new = (t.float() + scaling * (b.float() @ a.float())).to(torch.bfloat16)
-                checks.append({
-                    "layer": layer,
-                    "delta_rel_norm": float((new.float() - t.float()).norm() / t.float().norm()),
-                    **layer_check(t, a, b, scaling, new),
-                })
+                checks.append(
+                    {
+                        "layer": layer,
+                        "delta_rel_norm": float(
+                            (new.float() - t.float()).norm() / t.float().norm()
+                        ),
+                        **layer_check(t, a, b, scaling, new),
+                    }
+                )
                 t = new
                 merged_n += 1
             data = t.contiguous().view(torch.uint8).numpy().tobytes()
@@ -195,9 +213,13 @@ def main() -> None:
 
     worst = {k: max(c[k] for c in checks) for k in checks[0] if k.startswith("max_abs")}
     rep = {
-        "base_repo": spec.base_repo, "base_revision": spec.base_revision,
-        "lora_repo": spec.lora_repo, "lora_revision": spec.lora_revision,
-        "lora_config": lcfg, "scaling": scaling, "merged_layers": merged_n,
+        "base_repo": spec.base_repo,
+        "base_revision": spec.base_revision,
+        "lora_repo": spec.lora_repo,
+        "lora_revision": spec.lora_revision,
+        "lora_config": lcfg,
+        "scaling": scaling,
+        "merged_layers": merged_n,
         "model_safetensors_bytes": (out / "model.safetensors").stat().st_size,
         "model_safetensors_sha256": sha.hexdigest(),
         "layer_check_worst": worst,

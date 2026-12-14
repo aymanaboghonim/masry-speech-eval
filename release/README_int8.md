@@ -43,14 +43,19 @@ import torch.nn as nn
 from torchao.quantization import Int8WeightOnlyConfig, quantize_
 from voxcpm import VoxCPM
 
-model = VoxCPM(voxcpm_model_path="path/to/masry-speech-merged",
-               enable_denoiser=False, optimize=False)
+model = VoxCPM(
+    voxcpm_model_path="path/to/masry-speech-merged", enable_denoiser=False, optimize=False
+)
 keep = lambda m, fqn: isinstance(m, nn.Linear) and not fqn.startswith("audio_vae")
 quantize_(model.tts_model, Int8WeightOnlyConfig(), filter_fn=keep)
 
-wav = model.generate(text="، إزيك يا حبيبي، عامل إيه النهارده؟",
-                     reference_wav_path="ref.wav",
-                     cfg_value=1.5, inference_timesteps=10, retry_badcase=True)
+wav = model.generate(
+    text="، إزيك يا حبيبي، عامل إيه النهارده؟",
+    reference_wav_path="ref.wav",
+    cfg_value=1.5,
+    inference_timesteps=10,
+    retry_badcase=True,
+)
 ```
 
 Tested with torch 2.14 + torchao 0.18.0 (`scripts/quant_smoke.py` in the evaluation repo).

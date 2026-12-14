@@ -22,7 +22,7 @@ a plain VoxCPM2 checkpoint: no LoRA code, no adapter files.
 | Merge | `W' = bf16(W + (alpha/r) · B @ A)`, computed in fp32, all 192 pairs merged |
 | Weights | `model.safetensors`, 4.58 GB, sha256 `42b292b4ad041f86310ce7882a7a65b5bd62821a42e82247693903393f53c7fc` |
 | Other files | unchanged from the base (`audiovae.pth`, `config.json`, tokenizer) |
-| How it was made | `scripts/merge_lora.py` in the evaluation repo (link TBD) |
+| How it was made | `scripts/merge_lora.py` in [masry-speech-eval](https://github.com/aymanaboghonim/masry-speech-eval) |
 
 ## Merged vs LoRA: what changes
 
@@ -40,12 +40,15 @@ a plain VoxCPM2 checkpoint: no LoRA code, no adapter files.
 from voxcpm import VoxCPM
 import soundfile as sf
 
-model = VoxCPM(voxcpm_model_path="path/to/masry-speech-merged",
-               enable_denoiser=False, optimize=False)
+model = VoxCPM(
+    voxcpm_model_path="path/to/masry-speech-merged", enable_denoiser=False, optimize=False
+)
 wav = model.generate(
-    text="، إزيك يا حبيبي، عامل إيه النهارده؟",   # leading "، " as in our evaluation
-    reference_wav_path="ref.wav",                  # optional voice prompt
-    cfg_value=1.5, inference_timesteps=10, retry_badcase=True,
+    text="، إزيك يا حبيبي، عامل إيه النهارده؟",  # leading "، " as in our evaluation
+    reference_wav_path="ref.wav",  # optional voice prompt
+    cfg_value=1.5,
+    inference_timesteps=10,
+    retry_badcase=True,
 )
 sf.write("out.wav", wav, model.tts_model.sample_rate)
 ```

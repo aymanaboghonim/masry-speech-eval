@@ -25,6 +25,7 @@ import random
 from pathlib import Path
 
 import soundfile as sf
+
 from build_listening import loudness_match
 from build_portable_listening import mp3_b64
 
@@ -66,8 +67,12 @@ def main() -> None:
     cs = sorted(i for i in texts if i.startswith("cs_") and usable(i))
     pick_daily = rng.sample(daily, N_DAILY)
     pick_cs = rng.sample(cs, N_CS)
-    plan = [{"item": i, "block": "egy_daily", "comparison": B, "systems": [A, B]} for i in pick_daily]
-    plan += [{"item": i, "block": "codeswitch", "comparison": B, "systems": [A, B]} for i in pick_cs]
+    plan = [
+        {"item": i, "block": "egy_daily", "comparison": B, "systems": [A, B]} for i in pick_daily
+    ]
+    plan += [
+        {"item": i, "block": "codeswitch", "comparison": B, "systems": [A, B]} for i in pick_cs
+    ]
     # attention: one everyday + one code-switch item, same clip both sides (random system)
     att_items = [rng.choice(pick_daily), rng.choice(pick_cs)]
     for i in att_items:
@@ -89,22 +94,42 @@ def main() -> None:
     for k, t in enumerate(plan):
         tc = f"t{k + 1:02d}"
         sa, sb = t["systems"]
-        trials.append({"t": tc, "text": texts[t["item"]], "a": code[(sa, t["item"])],
-                       "b": code[(sb, t["item"])]})
+        trials.append(
+            {
+                "t": tc,
+                "text": texts[t["item"]],
+                "a": code[(sa, t["item"])],
+                "b": code[(sb, t["item"])],
+            }
+        )
         key_trials[tc] = {"item": t["item"], "block": t["block"], "comparison": t["comparison"]}
     audio = {code[c]: mp3_b64(AUDIO / f"{c[0]}__{c[1]}.wav") for c in clips}
     test_id = hashlib.sha256(json.dumps(trials, ensure_ascii=False).encode()).hexdigest()[:12]
     data = {"test_id": test_id, "trials": trials, "audio": audio}
-    html = TEMPLATE.read_text(encoding="utf-8").replace("/*__DATA__*/null", json.dumps(data, ensure_ascii=False))
+    html = TEMPLATE.read_text(encoding="utf-8").replace(
+        "/*__DATA__*/null", json.dumps(data, ensure_ascii=False)
+    )
     Path(args.out).write_text(html, encoding="utf-8")
     KEY.parent.mkdir(parents=True, exist_ok=True)
-    KEY.write_text(json.dumps({
-        "test_id": test_id, "build_seed": SEED, "target": A, "other": B,
-        "clips": {v: {"system": k[0], "item": k[1]} for k, v in code.items()},
-        "trials": key_trials,
-    }, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"wrote {args.out} ({Path(args.out).stat().st_size / 2**20:.2f} MiB), test_id {test_id}, "
-          f"{len(trials)} trials, {len(clips)} clips, {seconds:.0f} s of audio")
+    KEY.write_text(
+        json.dumps(
+            {
+                "test_id": test_id,
+                "build_seed": SEED,
+                "target": A,
+                "other": B,
+                "clips": {v: {"system": k[0], "item": k[1]} for k, v in code.items()},
+                "trials": key_trials,
+            },
+            ensure_ascii=False,
+            indent=1,
+        ),
+        encoding="utf-8",
+    )
+    print(
+        f"wrote {args.out} ({Path(args.out).stat().st_size / 2**20:.2f} MiB), test_id {test_id}, "
+        f"{len(trials)} trials, {len(clips)} clips, {seconds:.0f} s of audio"
+    )
 
 
 if __name__ == "__main__":
