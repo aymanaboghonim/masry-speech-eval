@@ -72,3 +72,5 @@ results/gen_quant/
 listening_portable_vllm/answers/
 listening_portable_vllm/answers_late/
 results/listening_vllm/
+listening_portable_vllm/answers_*/
+results/listening_vllm*/
