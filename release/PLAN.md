@@ -1,5 +1,9 @@
 # Release plan for ready-to-run Masry-Speech variants (draft, nothing published)
 
+> **Published (2026-12-14):** https://huggingface.co/MLOpsMENA/Masry-Speech-merged and
+> https://huggingface.co/MLOpsMENA/Masry-Speech-merged-int8 (gated like Masry-Speech). No fp8 repo:
+> vLLM-Omni 0.34.0 quantizes no layer of this model (see docs/results_quant.md).
+
 ## Precondition
 
 **Ask MLOpsMENA first.** The LoRA is Apache-2.0, so a merged derivative is legally allowed,

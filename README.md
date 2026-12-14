@@ -20,6 +20,15 @@ and vLLM-Omni serving. A summary for the model authors is posted as a
   an 8 GB GPU, and a small blind listening check of vLLM-Omni.
   [docs/results_quant.md](docs/results_quant.md)
 
+## Published checkpoints
+
+Both use the same access terms (gate) as Masry-Speech and appear in its model tree.
+
+| Hugging Face repo | What it is |
+|---|---|
+| [MLOpsMENA/Masry-Speech-merged](https://huggingface.co/MLOpsMENA/Masry-Speech-merged) | LoRA merged into VoxCPM2, bf16 (4.6 GB); loads with stock `voxcpm`; includes the vLLM-Omni 8 GB recipe |
+| [MLOpsMENA/Masry-Speech-merged-int8](https://huggingface.co/MLOpsMENA/Masry-Speech-merged-int8) | int8 weight-only, safetensors (2.45 GB); loads with the included `load_int8.py` |
+
 ## Key results at a glance
 
 Quality on the 170 clean plain-Arabic items (`common_clean`; CER with an Egyptian wav2vec2 ASR,
