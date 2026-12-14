@@ -1,19 +1,39 @@
 ---
-# DRAFT model card (not published). Needs MLOpsMENA's agreement before upload.
 license: apache-2.0
-language: [ar]
+language:
+  - ar
+  - en
 base_model:
   - openbmb/VoxCPM2
   - MLOpsMENA/Masry-Speech
+base_model_relation: merge
 pipeline_tag: text-to-speech
-tags: [tts, egyptian-arabic, voxcpm2, merged-lora]
+library_name: voxcpm
+tags:
+  - text-to-speech
+  - tts
+  - egyptian-arabic
+  - voxcpm2
+  - merged-lora
+  - vllm
+  - vllm-omni
+extra_gated_prompt: "By requesting access to Masry-Speech, you agree to use this model responsibly and adhere to ethical AI guidelines."
+extra_gated_fields:
+  Name: text
+  Company or Affiliation: text
+  Intended Use: text
+  I agree to use this model ethically and avoid harmful voice generation: checkbox
 ---
 
 # Masry-Speech (merged, bf16)
 
 Egyptian Arabic text-to-speech: the [MLOpsMENA/Masry-Speech](https://huggingface.co/MLOpsMENA/Masry-Speech)
 LoRA **folded into** [openbmb/VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), so it loads as
-a plain VoxCPM2 checkpoint: no LoRA code, no adapter files.
+a plain VoxCPM2 checkpoint: no LoRA code, no adapter files. This repo also documents an int8
+option for 4–6 GB GPUs and a recipe for serving it with vLLM-Omni on an 8 GB GPU.
+
+All numbers below come from a community evaluation of Masry-Speech; code, data and full
+results: [masry-speech-eval](https://github.com/aymanaboghonim/masry-speech-eval).
 
 | | |
 |---|---|
@@ -23,6 +43,38 @@ a plain VoxCPM2 checkpoint: no LoRA code, no adapter files.
 | Weights | `model.safetensors`, 4.58 GB, sha256 `42b292b4ad041f86310ce7882a7a65b5bd62821a42e82247693903393f53c7fc` |
 | Other files | unchanged from the base (`audiovae.pth`, `config.json`, tokenizer) |
 | How it was made | `scripts/merge_lora.py` in [masry-speech-eval](https://github.com/aymanaboghonim/masry-speech-eval) |
+
+## Quick start
+
+Accept the access terms on this page first, then log in (`hf auth login`).
+
+### With voxcpm (PyTorch)
+
+```python
+from huggingface_hub import snapshot_download
+from voxcpm import VoxCPM
+import soundfile as sf
+
+path = snapshot_download("MLOpsMENA/Masry-Speech-merged")
+model = VoxCPM(voxcpm_model_path=path, enable_denoiser=False, optimize=False)
+wav = model.generate(text="، إزيك يا حبيبي، عامل إيه النهارده؟", cfg_value=1.5, inference_timesteps=10)
+sf.write("out.wav", wav, model.tts_model.sample_rate)
+```
+
+### With vLLM-Omni (faster, bf16, 8 GB with a patch)
+
+Setup (install, one-file patch, 8 GB config): [`vllm-omni/HOWTO_vllm_omni_8GB.md`](vllm-omni/HOWTO_vllm_omni_8GB.md).
+
+```bash
+VOXCPM2_CPU_STAGE=1 vllm serve /path/to/masry-speech-merged --omni \
+  --deploy-config vllm-omni/vllm_omni_voxcpm2_8gb.yaml --host 0.0.0.0 --port 8000
+
+REF=$(base64 -w0 ref.wav)   # a short clip of the voice to use
+curl -s http://$HOST:8000/v1/audio/speech -H 'Content-Type: application/json' -o out.wav -d @- <<EOF
+{"model": "/path/to/masry-speech-merged", "input": "، إزيك يا حبيبي، عامل إيه النهارده؟",
+ "voice": "default", "response_format": "wav", "ref_audio": "data:audio/wav;base64,$REF"}
+EOF
+```
 
 ## Merged vs LoRA: what changes
 
@@ -55,7 +107,6 @@ sf.write("out.wav", wav, model.tts_model.sample_rate)
 
 - `voxcpm` 2.0.3 can peak above 7 GB of host RAM while loading. A fix is proposed upstream
   (OpenBMB/VoxCPM#485); the evaluation repo has a bit-exact workaround (`src/masry_eval/lowmem.py`).
-- Faster serving: vLLM-Omni, see `HOWTO_vllm_omni_8GB.md`.
 
 ## Measured (RTX 3070 Laptop, 8 GB, PyTorch eager, batch 1)
 
@@ -70,7 +121,61 @@ sf.write("out.wav", wav, model.tts_model.sample_rate)
 Quality (175 items, mean): CER (Egyptian wav2vec2) 0.169, CER (Whisper) 0.199, SIM 0.665,
 UTMOS22 2.32, DNSMOS 2.79. Listening test of the original LoRA (6 native raters, blind CMOS):
 preferred over Habibi-TTS (+1.33) and over base VoxCPM2 (+0.62); the advantage over the base is
-mostly on code-switched sentences. Full details: evaluation repo, `docs/results.md`.
+mostly on code-switched sentences. Full details: `docs/results.md` in the evaluation repo.
+
+## Smaller GPUs: int8 weight-only (4–6 GB)
+
+Every `nn.Linear` outside the AudioVAE quantized to int8 (torchao `Int8WeightOnlyConfig`,
+per-row; 435 layers); activations stay bf16. No separate int8 weights are published: quantize
+at load time from this checkpoint (a few seconds, no pickled weights to trust, works across
+torchao versions).
+
+```python
+import torch.nn as nn
+from torchao.quantization import Int8WeightOnlyConfig, quantize_
+from voxcpm import VoxCPM
+
+model = VoxCPM(
+    voxcpm_model_path="path/to/masry-speech-merged", enable_denoiser=False, optimize=False
+)
+keep = lambda m, fqn: isinstance(m, nn.Linear) and not fqn.startswith("audio_vae")
+quantize_(model.tts_model, Int8WeightOnlyConfig(), filter_fn=keep)
+```
+
+Paired tests vs merged bf16 (175 sentences, RTX 3070 Laptop 8 GB; Wilcoxon, Holm-corrected):
+
+| | merged bf16 | **int8** | (int4, rejected) |
+|---|---|---|---|
+| CER, Egyptian wav2vec2 ↓ | 0.169 | 0.163 (n.s.) | 0.228 (worse, p < 1e-6) |
+| CER, Whisper ↓ | 0.199 | 0.209 (n.s.) | 0.256 (worse) |
+| Speaker similarity ↑ | 0.665 | 0.667 (n.s.) | 0.598 (worse) |
+| UTMOS22 ↑ | 2.32 | 2.33 (n.s.) | 1.95 (worse) |
+| DNSMOS ↑ | 2.79 | 2.79 (n.s.) | 2.51 (worse) |
+| Peak GPU memory (allocated) | 6.1 GB | **4.2 GB** | 3.3 GB |
+| RTF ↓ | **0.90** | 1.51 | 1.30 |
+
+- **No measurable quality loss**, but **~1.7× slower** than bf16 on this GPU (weight-only int8
+  dequantizes on the fly in eager mode). Use it for memory, not for speed.
+- int4 (torchao, group 128) degrades every metric and is not offered.
+- Tested with torch 2.14 + torchao 0.18.0. Loading still goes through bf16 on the CPU first;
+  quantize before moving to the GPU. Only tested on an 8 GB card, not yet on a 4 GB one.
+
+## Faster serving: vLLM-Omni on an 8 GB GPU
+
+With a small config and one source patch, this checkpoint runs on vLLM-Omni on an 8 GB GPU in
+bf16: **175/175 sentences OK, RTF 0.27 (3.3× faster than PyTorch bf16), streaming time to first
+audio 0.22 s, peak 7.2 GB on the device**. Automatic metrics are equal or better than PyTorch
+bf16. In a small blind listening test (vLLM-Omni vs PyTorch bf16, 6 raters passing the attention
+checks), listeners heard no difference: 4 native adults CMOS +0.04 [−0.27, +0.35], all 6 −0.08
+[−0.39, +0.22]; indicative only.
+
+Note: our config also set `quantization: fp8`, but vLLM-Omni 0.34.0 quantizes no layer of this
+model (its LM uses plain `torch.nn.Linear`; the server log says `Quantizing 0 layers`), so these
+results are for bf16 weights. There is no fp8 variant of this checkpoint.
+
+Recipe, patch and config: [`vllm-omni/`](vllm-omni/) (`HOWTO_vllm_omni_8GB.md`,
+`vllm_omni_8gb.patch`, `vllm_omni_voxcpm2_8gb.yaml`). On a 16–24 GB card use the upstream
+config; no patch needed.
 
 ## Known issues (inherited from the LoRA)
 
@@ -82,6 +187,7 @@ mostly on code-switched sentences. Full details: evaluation repo, `docs/results.
 ## License and responsible use
 
 - Base and LoRA are Apache-2.0, so this merge is Apache-2.0. Keep both upstream notices.
+- Access uses the same gate and terms as Masry-Speech.
 - The training data of VoxCPM2 and of Masry-Speech is not described on their cards.
 - Follow the upstream terms: no impersonation or fraud; label AI-generated audio.
 - Cloning a real person's voice needs that person's consent.
@@ -90,5 +196,5 @@ mostly on code-switched sentences. Full details: evaluation repo, `docs/results.
 
 - **Base model:** [openbmb/VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), by OpenBMB.
 - **Egyptian LoRA:** [MLOpsMENA/Masry-Speech](https://huggingface.co/MLOpsMENA/Masry-Speech), by MLOpsMENA.
-- **Evaluation, merge, quantization and vLLM-Omni recipe:** Ayman Aboghonim (published under
-  the MLOpsMENA organization).
+- **Community evaluation, merge, quantization and vLLM-Omni recipe:** Ayman Aboghonim, a member
+  of the MLOpsMENA community ([masry-speech-eval](https://github.com/aymanaboghonim/masry-speech-eval)).
