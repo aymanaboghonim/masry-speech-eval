@@ -128,11 +128,11 @@ cards with a 6 GiB KV cache. Files: `scripts/vllm_omni_smoke.sh`, `scripts/vllm_
 
 Smoke result (5 everyday sentences, same jobs/seeds/reference prompts as the PyTorch smoke):
 
-| System | ok | CER w2v | CER Whisper | SIM | RTF | TTFA (stream) | Peak GPU (device) |
+| System | ok | CER w2v | CER Whisper | SIM | RTF | TTFA (stream) | Peak GPU |
 |---|---|---|---|---|---|---|---|
-| PyTorch merged bf16 | 5/5 | 0.133 | 0.216 | 0.656 | 0.95 | 0.20 s | ~6.3 GB |
-| PyTorch merged int8 | 5/5 | 0.089 | 0.113 | 0.665 | 1.28 | 0.29 s | ~4.4 GB |
-| **vLLM-Omni fp8** | 5/5 | 0.071 | 0.240 | 0.638 | **0.24** | 0.22 s | 7.0 GB |
+| PyTorch merged bf16 | 5/5 | 0.133 | 0.216 | 0.656 | 0.95 | 0.20 s | 5.9 GB allocated |
+| PyTorch merged int8 | 5/5 | 0.089 | 0.113 | 0.665 | 1.28 | 0.29 s | 3.9 GB allocated |
+| **vLLM-Omni fp8** | 5/5 | 0.071 | 0.240 | 0.638 | **0.24** | 0.22 s | 7.0 GB whole device |
 
 - vLLM-Omni is **~4× faster** than the PyTorch path (RTF 0.24 after the first, warm-up request,
   which took RTF 3.7).
