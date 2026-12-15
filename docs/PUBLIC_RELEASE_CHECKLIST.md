@@ -1,7 +1,8 @@
 # Public release checklist
 
-Status on 2026-12-14: the repository is **private**. This file lists what to check or change
-before making it public. It was written from a scan of `git ls-files`, the full git history,
+Status: the repository has been **public** since 2026-12-14, and the merged and int8 checkpoints
+are on Hugging Face (see [release/PLAN.md](../release/PLAN.md)). This file records what was
+checked for the release. It was written from a scan of `git ls-files`, the full git history,
 and the model/dataset cards (fetched 2026-12-14). Items marked *unverified* still need a check.
 
 ## What the repository contains
@@ -24,12 +25,12 @@ and the model/dataset cards (fetched 2026-12-14). Items marked *unverified* stil
 | `egy_daily` everyday sentences | `data/testset/egy_daily_v1.yaml`, `v2/` | Written for this project | Ours |
 | MGB-3 | **not in the repo** (only a training source of the Egyptian wav2vec2 ASR we use) | research terms, *unverified* | Nothing to remove |
 
-## Models used (not redistributed; referenced by id + revision)
+## Models used (not redistributed in this repo; referenced by id + revision)
 
 | Model | License | Notes |
 |---|---|---|
 | openbmb/VoxCPM2 | Apache-2.0 | Card forbids impersonation/fraud/disinformation and asks that AI audio be labeled |
-| MLOpsMENA/Masry-Speech (LoRA) | Apache-2.0 | Gated (accept terms on HF); "use responsibly". The merged/quantized checkpoints we built are derivatives: **do not upload them** without MLOpsMENA's agreement |
+| MLOpsMENA/Masry-Speech (LoRA) | Apache-2.0 | Gated (accept terms on HF); "use responsibly". The merged and int8 derivatives are published under the MLOpsMENA org with the same access terms |
 | SWivid/Habibi-TTS | EGY model Apache-2.0 (repo tag CC-BY-NC-SA-4.0 for the SAU/UAE/unified models) | We used the EGY model only |
 | IbrahimAmin/egyptian-arabic-wav2vec2-xlsr-53 (ASR) | Apache-2.0 | Training data includes MGB-3 / YouTube; weights not redistributed |
 | openai/whisper-large-v3-turbo (ASR) | MIT | — |
@@ -55,7 +56,7 @@ and the model/dataset cards (fetched 2026-12-14). Items marked *unverified* stil
   removed from the working tree: the owner's name (listening summary, a draft header), the
   owner's name inside the own-voice transcript, and local own-voice file paths.
 - Older commits still contain the owner's first name (never any other rater's name, contact or
-  answer file). Before going public, publish from a fresh squashed history if that matters.
+  answer file). The repository was published with its full history, not squashed.
 
 ## Commercial use
 
@@ -67,7 +68,7 @@ and data themselves.
 |---|---|---|
 | This repo's code, configs, our own test sentences | Apache-2.0 | Yes |
 | openbmb/VoxCPM2 | Apache-2.0 ("free for commercial use") | Yes; card forbids impersonation/fraud and asks to label AI audio |
-| MLOpsMENA/Masry-Speech LoRA | Apache-2.0 (gated, responsible-use agreement) | Yes, under the license; merged/quantized derivatives not to be published without the authors' agreement (courtesy) |
+| MLOpsMENA/Masry-Speech LoRA | Apache-2.0 (gated, responsible-use agreement) | Yes, under the license; the merged and int8 derivatives are under the MLOpsMENA org with the same access terms |
 | Habibi-TTS EGY model | Apache-2.0 (other Habibi models CC-BY-NC-SA-4.0) | EGY: yes. **SAU/UAE/unified Habibi models: no** (non-commercial) |
 | SWivid/Habibi dataset, EGY texts | Apache-2.0 (SAU subset CC-BY-NC-SA) | EGY: yes |
 | FLEURS texts | CC-BY-4.0 | Yes, with attribution |
@@ -80,20 +81,20 @@ and data themselves.
 Nothing non-commercial is used by the evaluation itself (we used only the Apache-2.0 EGY
 Habibi model and EGY subset).
 
-## Must do before making it public
+## Release steps
 
-1. **Ask MLOpsMENA (courtesy, not a license requirement):** the report evaluates their model,
+1. **Share the findings with MLOpsMENA (courtesy, not a license requirement):** the report evaluates their model,
    including weaknesses (numbers without the unpublished normalizer, speaker-similarity cost)
-   and an open contamination question (`docs/limitations.md`). Give them the report first.
+   and an open contamination question (`docs/limitations.md`). Proposed to them as a
+   [model-card PR](https://huggingface.co/MLOpsMENA/Masry-Speech/discussions/2), open as of 2026-12-15.
 2. ~~Remove the local own-voice paths~~ (done 2026-12-14).
-3. Decide on the owner's name in older commits (see above).
+3. ~~Decide on the owner's name in older commits~~ (history published as is, see above).
 4. ~~Absolute home paths in `results/smoke/`~~ (done 2026-12-14).
-5. Keep `LICENSE` (Apache-2.0) for code and our own texts, and add a "Data and model notices"
-   section to the README: FLEURS CC-BY-4.0 attribution, Habibi EGY Apache-2.0, models under
+5. ~~Keep `LICENSE` (Apache-2.0) for code and our own texts, and add a "Data and model notices"
+   section to the README~~ (done): FLEURS CC-BY-4.0 attribution, Habibi EGY Apache-2.0, models under
    their own licenses, no weights or audio redistributed.
 
 ## Nothing blocking
 
 No secrets, no audio, no weights, no third-party data under a no-redistribution license, and no
-other person's personal data are in the repository. With the five steps above it can be
-published as a portfolio evaluation project.
+other person's personal data are in the repository.

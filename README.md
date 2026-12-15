@@ -112,7 +112,7 @@ docs/                 results, methodology, limitations, setup audit, review, re
 envs/                 separate environment for the scorers (ASR, similarity, MOS)
 listening_portable*/  blind listening-test page template and answer keys (no answers)
 listening_test/       first, server-based listening test
-release/              draft model cards and the vLLM-Omni 8 GB recipe and patch
+release/              published model cards, release status, int8 loader, and the vLLM-Omni 8 GB recipe and patch
 results/              metrics, per-item scores and reports (audio is not committed)
 scripts/              entry points: generation, scoring, aggregation, listening tests, merge, quantization
 src/masry_eval/       library: config, model loading, low-memory loader, profiling, metrics

@@ -20,7 +20,7 @@ Run `results/smoke/20261213T120242Z_smoke` (metrics.json + resolved config commi
 
 No NaNs and no clipping in any output; peak levels 0.29–0.93.
 
-## Observations (objective only; listening pending)
+## Observations (objective only; listening tests came later, see [results.md](results.md))
 
 - **Fits in 8 GB with the display attached**, but the 34 s paragraph peaked at 7.2 GB reserved
   and ~7.5 GB device-wide, leaving ~0.6 GB headroom. Longer single utterances, or batch/parallel

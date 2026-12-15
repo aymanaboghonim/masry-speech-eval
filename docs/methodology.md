@@ -176,8 +176,9 @@ The reason was that many test texts were unsuitable for judging naturalness.
 | FLEURS | all 40 by register, 2/40 by the heuristic | read Modern Standard Arabic, not Egyptian |
 | Blind sets | 1/122 | — |
 
-The automated results in docs/results.md still stand as measured on those texts. A
-clean-vs-flagged sensitivity analysis and a redesigned listening set are pending.
+The automated results in docs/results.md still stand as measured on those texts. The
+clean-vs-flagged sensitivity analysis and the redesigned listening tests were done later; see
+[results.md](results.md).
 
 ## Test set v2: clean everyday Egyptian (2026-12-13)
 
