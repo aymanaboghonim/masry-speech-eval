@@ -66,7 +66,8 @@ sf.write("out.wav", wav, model.tts_model.sample_rate)
 
 ### With vLLM-Omni (faster, bf16, 8 GB with a patch)
 
-Setup (install, one-file patch, 8 GB config): [`vllm-omni/HOWTO_vllm_omni_8GB.md`](https://huggingface.co/MLOpsMENA/Masry-Speech-merged/blob/main/vllm-omni/HOWTO_vllm_omni_8GB.md).
+Setup (install, one-file patch, 8 GB config): [`vllm-omni/HOWTO_vllm_omni_8GB.md`](https://huggingface.co/MLOpsMENA/Masry-Speech-merged/blob/main/vllm-omni/HOWTO_vllm_omni_8GB.md)
+(opens after you accept the terms; also [on GitHub](https://github.com/aymanaboghonim/masry-speech-eval/blob/main/release/HOWTO_vllm_omni_8GB.md)).
 
 ```bash
 VOXCPM2_CPU_STAGE=1 vllm serve /path/to/masry-speech-merged --omni \
