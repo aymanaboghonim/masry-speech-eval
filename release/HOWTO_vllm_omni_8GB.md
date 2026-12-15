@@ -16,7 +16,8 @@ needed.
 ... took 0.00 seconds`: vLLM-Omni 0.34.0's VoxCPM2 model builds its LM from plain `torch.nn.Linear`
 layers, which vLLM's quantization does not touch, so the flag had no effect. The numbers are
 vLLM-Omni with bf16 weights, the CPU-stage patch and the small KV-cache/`max_model_len` config.
-The system id `masry_vllm_omni_fp8` in the result files is kept for traceability. Confirmation (same day, no `quantization` key at all):
+The system id `masry_vllm_omni_fp8` in the result files is kept for traceability.
+Confirmation (same day, no `quantization` key at all):
 the server loaded the model with the same `Model loading took 4.5 GiB` (peak 6.6 GB on the
 device); our host-memory watchdog then stopped it before generation, because the load needs
 ~13 GB of Windows commit on this 16 GB laptop.
@@ -50,7 +51,8 @@ Worth proposing upstream: it lowers peak load memory for every card size.
 
 ## 3. Config
 
-Start from `configs/vllm_omni_voxcpm2_8gb.yaml` in the evaluation repo, with:
+Use `vllm_omni_voxcpm2_8gb.yaml` (next to this file on Hugging Face, or in `configs/` in the
+[evaluation repo](https://github.com/aymanaboghonim/masry-speech-eval)). Its main settings:
 
 ```yaml
 stages:
@@ -83,6 +85,7 @@ uses ~7 GB of the 8.
 ## 5. Request
 
 ```bash
+HOST=$(hostname -I | awk '{print $1}')   # this machine's IP
 REF=$(base64 -w0 ref.wav)
 curl -s http://$HOST:8000/v1/audio/speech -H 'Content-Type: application/json' -d @- -o out.wav <<EOF
 {"model": "/path/to/masry-speech-merged", "input": "، إزيك يا حبيبي، عامل إيه النهارده؟",
@@ -114,5 +117,5 @@ know (not tested).
 
 - **Base model:** [openbmb/VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), by OpenBMB.
 - **Egyptian LoRA:** [MLOpsMENA/Masry-Speech](https://huggingface.co/MLOpsMENA/Masry-Speech), by MLOpsMENA.
-- **Evaluation, merge, quantization and vLLM-Omni recipe:** Ayman Aboghonim (published under
-  the MLOpsMENA organization).
+- **Community evaluation, merge, quantization and vLLM-Omni recipe:** Ayman Aboghonim, a member
+  of the MLOpsMENA community ([masry-speech-eval](https://github.com/aymanaboghonim/masry-speech-eval)).

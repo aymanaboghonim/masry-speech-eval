@@ -39,7 +39,7 @@ results: [masry-speech-eval](https://github.com/aymanaboghonim/masry-speech-eval
 | Quantization | torchao 0.18.0 `Int8WeightOnlyConfig`, all `nn.Linear` outside `audio_vae` with `out_features % 8 == 0` (435 layers) |
 | Weights | `model.int8.safetensors`, 2.45 GB (int8 weights + scales + the remaining bf16 tensors), sha256 `dcc653512c7085bcb49456ff409849ce1aa6ac4f0d3523bbfeb28caaea1954f0` |
 | Other files | `audiovae.pth`, `config.json`, tokenizer: unchanged from the base |
-| Loader | `load_int8.py` (this repo): needs only `voxcpm==2.0.3`, `torch`, `torchao`, `safetensors` |
+| Loader | `load_int8.py` (this repo): needs only `voxcpm==2.0.3`, `torch`, `torchao`, `safetensors` (tested with torch 2.15.0, torchao 0.18.0) |
 | How it was made | `scripts/build_int8_safetensors.py` in [masry-speech-eval](https://github.com/aymanaboghonim/masry-speech-eval) |
 
 ## Quick start
@@ -67,7 +67,8 @@ sf.write("out.wav", wav, model.tts_model.sample_rate)
 ```
 
 The stock `VoxCPM(...)` constructor cannot read this file (it expects a bf16
-`model.safetensors`, which this repo deliberately does not contain); use `load_int8` (about 100 lines, worth reading before you run it).
+`model.safetensors`, which this repo deliberately does not contain); use `load_int8` (about
+100 lines, worth reading before you run it).
 
 ## Quality and cost
 
@@ -92,7 +93,7 @@ audio from quantizing the bf16 model in memory. That variant was evaluated on 17
   download size, not for speed. Not listening-tested on its own.
 - Loading this file: 10 s, 3.0 GB of weights on the GPU, 3.8 GB peak allocated while
   generating (5 sentences). While loading, the model skeleton is first built in bf16 on the
-  GPU (~4.6 GB) and then replaced by the int8 weights, so a card needs room for that briefly.
+  GPU (about 5 GB) and then replaced by the int8 weights, so a card needs room for that briefly.
   Only tested on an 8 GB card, not yet on a 4–6 GB one.
 - int4 (torchao, group 128) was also tested: it degrades every metric and is not offered.
 - vLLM-Omni does not load this file; for fast serving use the bf16 merged checkpoint with the

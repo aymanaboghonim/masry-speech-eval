@@ -1,4 +1,4 @@
-# Independent review (2026-12-13)
+# Review by a fresh-context agent (2026-12-13)
 
 **Who reviewed it:** a reviewer agent with no prior context. It was given only this
 repository at commit `6284e11`, read-only access, and CPU-only checks.

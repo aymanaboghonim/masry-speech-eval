@@ -1,5 +1,9 @@
 # Phase C: blind listening test
 
+> This is the original server-based design. The published result comes from a shorter portable
+> test (22 trials per rater); see
+> [results.md](results.md#listening-test-final-multi-rater-result-portable-test-closed).
+
 ## Why
 
 ASR cannot judge code-switching, and only loosely judges how numbers are read
@@ -61,8 +65,8 @@ uv run python scripts/export_listening.py # zip for more raters (needs only Pyth
 
 ## Known limitations
 
-- The author of the evaluation (the model owner's team) is not a neutral rater. The first
-  rater is the project owner.
+- The author of the evaluation is a member of the MLOpsMENA community, so not a neutral rater,
+  and was the first rater.
 - Native sample rates differ: VoxCPM is 48 kHz and Habibi-TTS is 24 kHz. A trained ear could
   tell the systems apart by bandwidth.
 - The audio files in the exported bundle are named by system. Raters are asked not to open

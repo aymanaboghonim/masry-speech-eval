@@ -47,6 +47,10 @@ Paired tests vs merged bf16 on the same 175 items (Wilcoxon signed-rank, Holm ov
 | int8 | −0.006 (n.s.) | +0.010 (n.s.) | +0.002 (n.s.) | +0.015 (n.s.) | +0.004 (n.s.) |
 | int4 | **+0.059** (p < 1e-6) | **+0.056** (p < 1e-5) | **−0.067** (p < 1e-17) | **−0.37** (p < 1e-18) | **−0.28** (p < 1e-12) |
 
+Published checkpoints: [merged bf16](https://huggingface.co/MLOpsMENA/Masry-Speech-merged) and
+[int8](https://huggingface.co/MLOpsMENA/Masry-Speech-merged-int8) (safetensors; its audio is
+sample-for-sample identical to the int8 variant above on 5 test sentences).
+
 ## What this says
 
 1. **Merging is lossless in practice.** The merged checkpoint is statistically
@@ -77,7 +81,8 @@ Paired tests vs merged bf16 on the same 175 items (Wilcoxon signed-rank, Holm ov
 ... took 0.00 seconds`: vLLM-Omni 0.34.0's VoxCPM2 model builds its LM from plain `torch.nn.Linear`
 layers, which vLLM's quantization does not touch, so the flag had no effect. The numbers are
 vLLM-Omni with bf16 weights, the CPU-stage patch and the small KV-cache/`max_model_len` config.
-The system id `masry_vllm_omni_fp8` in the result files is kept for traceability. Confirmation (same day, no `quantization` key at all):
+The system id `masry_vllm_omni_fp8` in the result files is kept for traceability.
+Confirmation (same day, no `quantization` key at all):
 the server loaded the model with the same `Model loading took 4.5 GiB` (peak 6.6 GB on the
 device); our host-memory watchdog then stopped it before generation, because the load needs
 ~13 GB of Windows commit on this 16 GB laptop.
@@ -105,9 +110,8 @@ Reading this carefully:
   CMOS −3..+3, positive = vLLM-Omni preferred). 7 raters took it; 6 passed both attention checks
   (one was excluded for rating two identical clips 2 points apart):
   - native adults (4 raters): **+0.04 [−0.27, +0.35]**, W/T/L 33/35/28;
-  - all 6 passing raters (adds a child rater and a non-native rater): −0.08 [−0.39, +0.22],
+  - all 6 passing raters (adds 2 raters outside that group): −0.08 [−0.39, +0.22],
     W/T/L 47/50/47;
-  - per rater: 0.00, −0.38 (child), +0.04, −0.29 (non-native), +0.17, −0.04. None differs from 0.
   No audible difference. Indicative only: few raters, most without headphones.
 - It needs the whole 8 GB card plus two local workarounds; a 16–24 GB card is the supported
   setup.
@@ -116,8 +120,8 @@ Reading this carefully:
 
 - One GPU, one run per system; RTF/TTFA depend on this laptop GPU, eager mode, batch size 1.
 - Quality metrics are automatic proxies (ASR CER, WavLM SIM, UTMOS22, DNSMOS). The main study
-  showed native listeners can disagree with them; no listening test was run on the quantized
-  models.
+  showed native listeners can disagree with them; no listening test was run on the int8 and
+  int4 models.
 - int8/int4 are weight-only (activations stay bf16); the AudioVAE is not quantized.
 - Code-switch CER (~0.4 for every system) mostly reflects ASR limits on English words, as in
   the main results.

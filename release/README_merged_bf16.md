@@ -29,8 +29,9 @@ extra_gated_fields:
 
 Egyptian Arabic text-to-speech: the [MLOpsMENA/Masry-Speech](https://huggingface.co/MLOpsMENA/Masry-Speech)
 LoRA **folded into** [openbmb/VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), so it loads as
-a plain VoxCPM2 checkpoint: no LoRA code, no adapter files. This repo also documents an int8
-option for 4–6 GB GPUs and a recipe for serving it with vLLM-Omni on an 8 GB GPU.
+a plain VoxCPM2 checkpoint: no LoRA code, no adapter files. This repo also has a recipe for
+serving it with vLLM-Omni on an 8 GB GPU. A smaller int8 version is in
+[MLOpsMENA/Masry-Speech-merged-int8](https://huggingface.co/MLOpsMENA/Masry-Speech-merged-int8).
 
 All numbers below come from a community evaluation of Masry-Speech; code, data and full
 results: [masry-speech-eval](https://github.com/aymanaboghonim/masry-speech-eval).
@@ -57,18 +58,21 @@ import soundfile as sf
 
 path = snapshot_download("MLOpsMENA/Masry-Speech-merged")
 model = VoxCPM(voxcpm_model_path=path, enable_denoiser=False, optimize=False)
-wav = model.generate(text="، إزيك يا حبيبي، عامل إيه النهارده؟", cfg_value=1.5, inference_timesteps=10)
+wav = model.generate(
+    text="، إزيك يا حبيبي، عامل إيه النهارده؟", cfg_value=1.5, inference_timesteps=10
+)
 sf.write("out.wav", wav, model.tts_model.sample_rate)
 ```
 
 ### With vLLM-Omni (faster, bf16, 8 GB with a patch)
 
-Setup (install, one-file patch, 8 GB config): [`vllm-omni/HOWTO_vllm_omni_8GB.md`](vllm-omni/HOWTO_vllm_omni_8GB.md).
+Setup (install, one-file patch, 8 GB config): [`vllm-omni/HOWTO_vllm_omni_8GB.md`](https://huggingface.co/MLOpsMENA/Masry-Speech-merged/blob/main/vllm-omni/HOWTO_vllm_omni_8GB.md).
 
 ```bash
 VOXCPM2_CPU_STAGE=1 vllm serve /path/to/masry-speech-merged --omni \
   --deploy-config vllm-omni/vllm_omni_voxcpm2_8gb.yaml --host 0.0.0.0 --port 8000
 
+HOST=$(hostname -I | awk '{print $1}')   # this machine's IP
 REF=$(base64 -w0 ref.wav)   # a short clip of the voice to use
 curl -s http://$HOST:8000/v1/audio/speech -H 'Content-Type: application/json' -o out.wav -d @- <<EOF
 {"model": "/path/to/masry-speech-merged", "input": "، إزيك يا حبيبي، عامل إيه النهارده؟",
@@ -123,12 +127,12 @@ UTMOS22 2.32, DNSMOS 2.79. Listening test of the original LoRA (6 native raters,
 preferred over Habibi-TTS (+1.33) and over base VoxCPM2 (+0.62); the advantage over the base is
 mostly on code-switched sentences. Full details: `docs/results.md` in the evaluation repo.
 
-## Smaller GPUs: int8 weight-only (4–6 GB)
+## Less GPU memory: int8 weight-only
 
 Every `nn.Linear` outside the AudioVAE quantized to int8 (torchao `Int8WeightOnlyConfig`,
-per-row; 435 layers); activations stay bf16. No separate int8 weights are published: quantize
-at load time from this checkpoint (a few seconds, no pickled weights to trust, works across
-torchao versions).
+per-row; 435 layers); activations stay bf16. Ready-made int8 weights (2.8 GB download, with a
+loader) are in [MLOpsMENA/Masry-Speech-merged-int8](https://huggingface.co/MLOpsMENA/Masry-Speech-merged-int8).
+Or quantize this checkpoint at load time:
 
 ```python
 import torch.nn as nn
@@ -138,7 +142,12 @@ from voxcpm import VoxCPM
 model = VoxCPM(
     voxcpm_model_path="path/to/masry-speech-merged", enable_denoiser=False, optimize=False
 )
-keep = lambda m, fqn: isinstance(m, nn.Linear) and not fqn.startswith("audio_vae")
+
+
+def keep(m, fqn):  # the 435 layers we evaluated (skips the AudioVAE and the 2-output stop head)
+    return isinstance(m, nn.Linear) and not fqn.startswith("audio_vae") and m.out_features % 8 == 0
+
+
 quantize_(model.tts_model, Int8WeightOnlyConfig(), filter_fn=keep)
 ```
 
@@ -157,8 +166,8 @@ Paired tests vs merged bf16 (175 sentences, RTX 3070 Laptop 8 GB; Wilcoxon, Holm
 - **No measurable quality loss**, but **~1.7× slower** than bf16 on this GPU (weight-only int8
   dequantizes on the fly in eager mode). Use it for memory, not for speed.
 - int4 (torchao, group 128) degrades every metric and is not offered.
-- Tested with torch 2.14 + torchao 0.18.0. Loading still goes through bf16 on the CPU first;
-  quantize before moving to the GPU. Only tested on an 8 GB card, not yet on a 4 GB one.
+- Tested with torch 2.15.0 + torchao 0.18.0. Either way the bf16 model is on the GPU briefly
+  while loading (about 5 GB). Only tested on an 8 GB card, not yet on a 4–6 GB one.
 
 ## Faster serving: vLLM-Omni on an 8 GB GPU
 
@@ -173,7 +182,7 @@ Note: our config also set `quantization: fp8`, but vLLM-Omni 0.34.0 quantizes no
 model (its LM uses plain `torch.nn.Linear`; the server log says `Quantizing 0 layers`), so these
 results are for bf16 weights. There is no fp8 variant of this checkpoint.
 
-Recipe, patch and config: [`vllm-omni/`](vllm-omni/) (`HOWTO_vllm_omni_8GB.md`,
+Recipe, patch and config: [`vllm-omni/`](https://huggingface.co/MLOpsMENA/Masry-Speech-merged/tree/main/vllm-omni) (`HOWTO_vllm_omni_8GB.md`,
 `vllm_omni_8gb.patch`, `vllm_omni_voxcpm2_8gb.yaml`). On a 16–24 GB card use the upstream
 config; no patch needed.
 

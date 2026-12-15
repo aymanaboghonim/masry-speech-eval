@@ -1,6 +1,7 @@
 """Load Masry-Speech-merged-int8 (torchao int8 weight-only, stored as safetensors).
 
-Needs only: voxcpm==2.0.3, torch, torchao (tested 0.18.0), safetensors.
+Needs only: voxcpm==2.0.3, torch (tested 2.15.0), torchao (tested 0.18.0),
+safetensors.
 
     from load_int8 import load_int8
     model = load_int8("path/to/Masry-Speech-merged-int8")       # a voxcpm.VoxCPM object
@@ -12,7 +13,7 @@ Linear layers as in the checkpoint are turned into torchao Int8Tensor weights, a
 saved int8 weights, scales and the remaining bf16 weights are then loaded from
 `model.int8.safetensors` (no pickle). The AudioVAE comes from `audiovae.pth` (weights_only).
 Peak GPU memory while loading is about the size of the bf16 model (~5 GB); after loading the
-weights take ~2.9 GB.
+weights take ~3.0 GB.
 """
 
 from __future__ import annotations

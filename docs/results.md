@@ -107,7 +107,8 @@ CSVs.
    - Whisper recall of the English words is 0.08–0.19, and no difference survives correction.
    - An "Arabic-only CER" in the first draft was invalid and has been withdrawn
      (`docs/review.md` #1).
-   - Whether Masry handles code-switching better needs human listening.
+   - Listeners preferred Masry on code-switch sentences; see the
+     [multi-rater listening test](#primary-result-6-passing-raters).
 5. **Numbers, dates and units (blind normalization block, n = 40).** The card's text normalizer
    is not published, so this tests raw digits.
    - Masry: best-variant CER 0.308, pass rate 17.5%.
@@ -276,6 +277,9 @@ So about 150–200 everyday sentences would confirm the Masry–base gap on ever
 
 ## Listening test v2 (blind CMOS, one rater: anecdotal)
 
+> Superseded by the [multi-rater result](#listening-test-final-multi-rater-result-portable-test-closed)
+> below; kept for the record.
+
 **Setup:** 22 trials on clean texts (`listening_test/plan.json`, seed 20261214), loudness-matched
 and blind, with order and A/B side randomized per rater. The rater was the project owner (a
 native Egyptian), on 2026-12-13, and took about 8 minutes. Answers are in
@@ -435,8 +439,8 @@ Adding R8 changes no direction and no CI's relation to 0:
 
 ### Second submission from a passing rater (not a new rater)
 
-On 2026-12-14 one more code arrived. It is a **second attempt by R3** (same name and city,
-taken about 2 hours after R3's first attempt, with headphones this time). It is not counted as a
+On 2026-12-14 one more code arrived. It is a **second attempt by R3**
+(taken about 2 hours after R3's first attempt, with headphones this time). It is not counted as a
 new rater, and the primary result is unchanged.
 - It **fails the attention rule** (−3 and 0 on the identical pairs), so it would be excluded
   even as a new rater.

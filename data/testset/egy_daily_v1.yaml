@@ -1,10 +1,10 @@
 # Everyday Egyptian sentences for listening test v2.
 # Written 2026-12-13 by an independent agent with no context about the systems under test.
-# Status: pending native review (the project owner reviews before any audio is generated).
+# Status: proofread by a context-free LLM, not by a native human (docs/methodology.md).
 name: egy_daily_v1
 written: '2026-12-13'
 author: independent agent (no context)
-status: pending_native_review
+status: llm_proofread
 items:
 - id: egy_daily_01
   text: إزيك يا حبيبي، عامل إيه النهارده؟ بقالي كتير ما شفتكش.

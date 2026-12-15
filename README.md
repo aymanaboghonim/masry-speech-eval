@@ -8,8 +8,8 @@ member of the MLOpsMENA community; it is not an official MLOpsMENA release.
 The goal is to give the community reproducible numbers, setup notes and deployment recipes. It
 covers an automatic benchmark against base VoxCPM2 and Habibi-TTS, blind listening tests with
 native speakers, and deployment on an 8 GB GPU: a merged checkpoint, int8/int4 quantization
-and vLLM-Omni serving. A summary for the model authors is posted as a
-[Hugging Face discussion](https://huggingface.co/MLOpsMENA/Masry-Speech/discussions/2).
+and vLLM-Omni serving. A summary for the model authors is proposed as a
+[pull request on the model card](https://huggingface.co/MLOpsMENA/Masry-Speech/discussions/2).
 
 ## Status (2026-12-14)
 
@@ -56,9 +56,10 @@ Deployment on one RTX 3070 Laptop GPU (8 GB), 175 items, paired tests vs merged 
 | Merged int4 | worse on every metric: rejected | 1.30 | 3.3 GB allocated |
 | **vLLM-Omni (bf16 weights)** | no worse on any metric; listeners heard no difference* | **0.27** | 7.2 GB whole device |
 
-\* An earlier version of this page called this run fp8; the logs show no layer was quantized
-(details in [docs/results_quant.md](docs/results_quant.md)). Blind A/B vs PyTorch bf16, 6 raters passing the attention checks: 4 native adults +0.04
-[−0.27, +0.35]; all 6 −0.08 [−0.39, +0.22]. Indicative only.
+\* Blind A/B vs PyTorch bf16, 6 raters passing the attention checks: 4 native adults +0.04
+[−0.27, +0.35]; all 6 −0.08 [−0.39, +0.22]. Indicative only. An earlier version of this page
+called this run fp8; the logs show no layer was quantized (details in
+[docs/results_quant.md](docs/results_quant.md)).
 
 ## What the model card claims vs what we found
 

@@ -1,4 +1,4 @@
-# Prompt given to the independent sentence-writing agent (2026-12-13)
+# Prompt given to the separate sentence-writing agent (2026-12-13)
 
 Recorded verbatim. The agent was a fresh general-purpose agent with no conversation context.
 The examples in the prompt (e.g. ٣.٥٪) were chosen by the evaluator to define **coverage**, not

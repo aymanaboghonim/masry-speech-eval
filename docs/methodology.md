@@ -7,11 +7,11 @@
 | Egyptian dialect (100) | `SWivid/Habibi` EGY test (MGB-3-derived), commit `1d247ff` | seeded sample (seed 20261213), 2–15 s | has ground-truth audio |
 | Read speech (40) | `google/fleurs` ar_eg test, commit `70bb2e8` | one row per unique sentence, seeded | mostly MSA, read by Egyptian speakers |
 | Cloning references (10) | Habibi EGY test | 3–10 s, distinct speakers, disjoint from target speakers | gender not in metadata; labeled separately |
-| Handwritten blocks (code-switch, normalization, robustness) | **blind set** written by an independent agent | all items | see below |
+| Handwritten blocks (code-switch, normalization, robustness) | **blind set** written by a separate agent with no context | all items | see below |
 
 Exact selection is reproduced by `scripts/build_testset.py --config configs/testset.yaml`.
 
-### Independence of the handwritten sentences
+### Who wrote the handwritten sentences
 
 The handwritten sentences were **not** written by the agent running the evaluation. They were
 written by a separate agent whose prompt asked only for natural Egyptian Arabic sentences in
@@ -184,12 +184,12 @@ clean-vs-flagged sensitivity analysis and the redesigned listening tests were do
 
 After the pilot listening run was discarded, the owner chose a v2 set. It has two parts:
 - the hand-written blind items (code-switch, numbers, robustness, clone-stress);
-- 50 new everyday Egyptian sentences (`data/testset/egy_daily_v1.yaml`), written by an
-  independent agent that had no context about the systems.
+- 50 new everyday Egyptian sentences (`data/testset/egy_daily_v1.yaml`), written by a
+  separate agent that had no context about the systems.
 
 **Proofreading:** all 172 texts were proofread by a **context-free LLM acting as a Cairene
 proofreader**. It saw only the texts, not the systems or the evaluation. The owner decided not
-to review the texts himself. The result is in `data/testset/review_v2_auto.json`:
+to review the texts personally. The result is in `data/testset/review_v2_auto.json`:
 - 170 ok, 2 fixed, 0 dropped;
 - `norm_23`: "مساءً" → "بالليل" (MSA word in colloquial text);
 - `rob_03`: "كانت مشوار" → "كان مشوار" (gender agreement).

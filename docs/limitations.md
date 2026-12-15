@@ -22,9 +22,9 @@ Facts checked on 2026-12-13.
   - Nano-vLLM-VoxCPM, which supports LoRA at runtime;
   - vLLM-Omni, with official VoxCPM2 support;
   - llama.cpp-omni, using GGUF.
-- All latency numbers here use the plain PyTorch `voxcpm` runtime with `optimize=False`, as the
-  model card recommends. We have not tested whether the Masry LoRA works with the faster
-  runtimes.
+- The main latency numbers (docs/results.md) use the plain PyTorch `voxcpm` runtime, mostly with
+  `optimize=False`, as the model card recommends. The merged checkpoint was also tested on
+  vLLM-Omni (below). Nano-vLLM-VoxCPM and llama.cpp-omni were not tested.
 
 ## Training data and contamination (open)
 
@@ -89,9 +89,10 @@ Facts checked on 2026-12-13.
 
 ## Future work
 
-- Run Masry-Speech on a maintained, faster runtime such as vLLM-Omni, which officially supports
-  VoxCPM2. This first needs the LoRA merged into the base weights. Then compare speed, and
-  check that the audio matches the `voxcpm` runtime (ASR CER and SIM on this test set).
+- Done since the first version: the LoRA was merged and run on vLLM-Omni
+  ([results_quant.md](results_quant.md)).
+- Test the int8 checkpoint on a 4–6 GB GPU, and vLLM-Omni on a larger card and with concurrent
+  requests.
 
 ## Test-text quality (found during the pilot listening test)
 
@@ -111,7 +112,8 @@ Facts checked on 2026-12-13.
 ... took 0.00 seconds`: vLLM-Omni 0.34.0's VoxCPM2 model builds its LM from plain `torch.nn.Linear`
 layers, which vLLM's quantization does not touch, so the flag had no effect. The numbers are
 vLLM-Omni with bf16 weights, the CPU-stage patch and the small KV-cache/`max_model_len` config.
-The system id `masry_vllm_omni_fp8` in the result files is kept for traceability. Confirmation (same day, no `quantization` key at all):
+The system id `masry_vllm_omni_fp8` in the result files is kept for traceability.
+Confirmation (same day, no `quantization` key at all):
 the server loaded the model with the same `Model loading took 4.5 GiB` (peak 6.6 GB on the
 device); our host-memory watchdog then stopped it before generation, because the load needs
 ~13 GB of Windows commit on this 16 GB laptop.
@@ -147,7 +149,8 @@ Smoke result (5 everyday sentences, same jobs/seeds/reference prompts as the PyT
 | PyTorch merged int8 | 5/5 | 0.089 | 0.113 | 0.665 | 1.28 | 0.29 s | 3.9 GB allocated |
 | **vLLM-Omni (bf16 weights)** | 5/5 | 0.071 | 0.240 | 0.638 | **0.24** | 0.22 s | 7.0 GB whole device |
 
-- vLLM-Omni is **~4× faster** than the PyTorch path (RTF 0.24 after the first, warm-up request,
+- On these 5 sentences vLLM-Omni is **~4× faster** than the PyTorch path; on the full 175 it is
+  3.3× (RTF 0.24 after the first, warm-up request,
   which took RTF 3.7).
 - Full 175-item run (`docs/results_quant.md`): 175/175 OK, RTF 0.27, quality equal to or
   better than PyTorch bf16 on the automatic metrics; a small blind listening test found no
